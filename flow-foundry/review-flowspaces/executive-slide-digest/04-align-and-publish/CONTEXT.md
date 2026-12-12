@@ -1,6 +1,6 @@
 ---
 id: executive-slide-digest-stage-04
-title: "Stage 04 — Align & Publish"
+title: "executive-slide-digest · Stage 04 — Align & Publish"
 type: stage-context
 stage: 4
 review-intensity: heavy
@@ -18,7 +18,7 @@ related:
   - "[[executive-slide-digest]]"
 ---
 
-# Stage 4 — Align & Publish (`CONTEXT.md`)
+# executive-slide-digest · Stage 4 — Align & Publish (`CONTEXT.md`)
 
 ## Inputs
 

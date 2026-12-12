@@ -1,12 +1,12 @@
 ---
 id: statik-adoption-stage-08
-title: "Stage 08 — Socialization & Rollout"
+title: "statik-adoption · Stage 08 — Socialization & Rollout"
 type: stage-context
 stage: 8
 review-intensity: heavy
 artifact-version: "1.1"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-08-01
 updated: 2026-12-12
 owner: operator
@@ -19,7 +19,7 @@ related:
   - "[[rollout-and-socialization-guide]]"
 ---
 
-# Stage 08 — Socialization & Rollout
+# statik-adoption · Stage 08 — Socialization & Rollout
 
 Covers **STATIK step 8**: socialize the design and negotiate its implementation.
 Walk each stakeholder group through how the system will work *from their point

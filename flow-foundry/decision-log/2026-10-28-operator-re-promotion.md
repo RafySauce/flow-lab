@@ -4,7 +4,7 @@ title: "Decision Log — Operator Re-Promotion of Twelve Demoted Items and Brief
 type: decision-log
 artifact-version: "1.0"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-10-28
 updated: 2026-10-28
 owner: operator

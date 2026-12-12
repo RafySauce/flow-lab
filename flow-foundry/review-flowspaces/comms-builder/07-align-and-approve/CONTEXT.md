@@ -1,6 +1,6 @@
 ---
 id: comms-builder-stage-07
-title: "Stage 07 — Align & Approve"
+title: "comms-builder · Stage 07 — Align & Approve"
 type: stage-context
 stage: 7
 review-intensity: heavy
@@ -18,7 +18,7 @@ related:
   - "[[comms-builder]]"
 ---
 
-# Stage 7 — Align & Approve (`CONTEXT.md`)
+# comms-builder · Stage 7 — Align & Approve (`CONTEXT.md`)
 
 ## Inputs
 

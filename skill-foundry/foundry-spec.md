@@ -4,7 +4,7 @@ title: "Skill Foundry — Method Spec"
 type: specification
 artifact-version: "1.6"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-02
 updated: 2026-10-09
 source: human+ai

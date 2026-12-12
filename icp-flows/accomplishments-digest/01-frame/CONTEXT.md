@@ -1,12 +1,12 @@
 ---
 id: accomplishments-digest-stage-01
-title: "Stage 01 — Frame"
+title: "accomplishments-digest · Stage 01 — Frame"
 type: stage-context
 stage: 1
 review-intensity: heavy
 artifact-version: "2.0"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-08
 updated: 2026-10-28
 owner: operator
@@ -18,7 +18,7 @@ related:
   - "[[accomplishments-digest]]"
 ---
 
-# Stage 1 — Frame (`CONTEXT.md`)
+# accomplishments-digest · Stage 1 — Frame (`CONTEXT.md`)
 
 ## Inputs
 

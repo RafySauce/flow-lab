@@ -1,12 +1,12 @@
 ---
 id: statik-adoption-stage-06
-title: "Stage 06 — Classes of Service"
+title: "statik-adoption · Stage 06 — Classes of Service"
 type: stage-context
 stage: 6
 review-intensity: light
 artifact-version: "1.1"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-08-01
 updated: 2026-12-12
 owner: operator
@@ -20,7 +20,7 @@ related:
   - "[[classes-of-service-model]]"
 ---
 
-# Stage 06 — Classes of Service
+# statik-adoption · Stage 06 — Classes of Service
 
 Covers **STATIK step 6**: discover the classes of service this system needs. A
 class of service is a set of policies governing how a work item is selected,

@@ -1,12 +1,12 @@
 ---
 id: statik-adoption-stage-07
-title: "Stage 07 — Kanban System Design"
+title: "statik-adoption · Stage 07 — Kanban System Design"
 type: stage-context
 stage: 7
 review-intensity: light
 artifact-version: "1.1"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-08-01
 updated: 2026-12-12
 owner: operator
@@ -20,7 +20,7 @@ related:
   - "[[kanban-system-design-canvas]]"
 ---
 
-# Stage 07 — Kanban System Design
+# statik-adoption · Stage 07 — Kanban System Design
 
 Covers **STATIK step 7**: assemble the actual system. A Kanban system is not a
 board — it is the board, the cards, the limits, the explicit policies, the

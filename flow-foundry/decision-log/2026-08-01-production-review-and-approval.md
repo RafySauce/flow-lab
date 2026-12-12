@@ -1,5 +1,5 @@
 ---
-id: production-review-20260801
+id: flow-foundry-production-review-20260801
 type: decision-log
 created: 2026-08-01
 title: "Production Skills & Flows Review and Approval — August 2026"

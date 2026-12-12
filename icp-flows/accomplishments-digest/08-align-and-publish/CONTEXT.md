@@ -1,12 +1,12 @@
 ---
 id: accomplishments-digest-stage-08
-title: "Stage 08 — Align & Publish"
+title: "accomplishments-digest · Stage 08 — Align & Publish"
 type: stage-context
 stage: 8
 review-intensity: heavy
 artifact-version: "2.1"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-08
 updated: 2026-12-12
 owner: operator
@@ -18,7 +18,7 @@ related:
   - "[[accomplishments-digest]]"
 ---
 
-# Stage 8 — Align & Publish (`CONTEXT.md`)
+# accomplishments-digest · Stage 8 — Align & Publish (`CONTEXT.md`)
 
 ## Inputs
 

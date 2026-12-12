@@ -1,12 +1,12 @@
 ---
 id: accomplishments-digest-stage-09
-title: "Stage 09 — Word Output"
+title: "accomplishments-digest · Stage 09 — Word Output"
 type: stage-context
 stage: 9
 review-intensity: light
 artifact-version: "2.0"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-08
 updated: 2026-10-28
 owner: operator
@@ -20,7 +20,7 @@ related:
   - "[[docx-minimal-default-style]]"
 ---
 
-# Stage 9 — Word Output (`CONTEXT.md`)
+# accomplishments-digest · Stage 9 — Word Output (`CONTEXT.md`)
 
 > Optional, additional terminal stage. Stage 8 already produces a complete,
 > published, human-approved document, and that publish does not wait on this

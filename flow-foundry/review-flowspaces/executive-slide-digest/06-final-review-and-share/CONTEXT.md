@@ -1,6 +1,6 @@
 ---
 id: executive-slide-digest-stage-06
-title: "Stage 06 — Final Review & Share"
+title: "executive-slide-digest · Stage 06 — Final Review & Share"
 type: stage-context
 stage: 6
 review-intensity: heavy
@@ -18,7 +18,7 @@ related:
   - "[[executive-slide-digest]]"
 ---
 
-# Stage 6 — Final Review & Share (`CONTEXT.md`)
+# executive-slide-digest · Stage 6 — Final Review & Share (`CONTEXT.md`)
 
 ## Inputs
 

@@ -4,7 +4,7 @@ title: "Decision Log — Bug Field Simplification and Portfolio Epic Field Confi
 type: decision-log
 artifact-version: "1.0"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-07
 updated: 2026-07-07
 owner: operator

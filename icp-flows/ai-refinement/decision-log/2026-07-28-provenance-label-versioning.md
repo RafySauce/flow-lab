@@ -4,7 +4,7 @@ title: "Decision Log — Provenance Label Versioning; Stage 01 Session-Start Add
 type: decision-log
 artifact-version: "1.0"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-28
 updated: 2026-07-28
 owner: operator

@@ -1,12 +1,12 @@
 ---
 id: portfolio-rationalization-stage-03
-title: "Stage 03 — Objective Mapping"
+title: "portfolio-rationalization · Stage 03 — Objective Mapping"
 type: stage-context
 stage: 3
 review-intensity: heavy
 artifact-version: "1.2"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-28
 updated: 2026-12-12
 owner: operator
@@ -20,7 +20,7 @@ related:
   - "[[close-score-model]]"
 ---
 
-# Stage 03 — Objective Mapping
+# portfolio-rationalization · Stage 03 — Objective Mapping
 
 ## Inputs
 

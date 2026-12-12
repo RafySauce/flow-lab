@@ -5,7 +5,7 @@ type: decision-log
 artifact-version: "1.0"
 status: replaced
 superseded-by: "decision-2026-12-12-ai-refinement-maturity-paths"
-truth-level: to-review
+truth-level: verified
 created: 2026-07-03
 updated: 2026-07-03
 owner: operator

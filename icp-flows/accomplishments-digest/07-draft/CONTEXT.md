@@ -1,12 +1,12 @@
 ---
 id: accomplishments-digest-stage-07
-title: "Stage 07 — Draft"
+title: "accomplishments-digest · Stage 07 — Draft"
 type: stage-context
 stage: 7
 review-intensity: light
 artifact-version: "2.0"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-08
 updated: 2026-10-28
 owner: operator
@@ -20,7 +20,7 @@ related:
   - "[[sp-accomplishments-drafter-revision]]"
 ---
 
-# Stage 7 — Draft (`CONTEXT.md`)
+# accomplishments-digest · Stage 7 — Draft (`CONTEXT.md`)
 
 ## Inputs
 

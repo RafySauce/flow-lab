@@ -1,6 +1,6 @@
 ---
 id: executive-slide-digest-stage-01
-title: "Stage 01 — Frame"
+title: "executive-slide-digest · Stage 01 — Frame"
 type: stage-context
 stage: 1
 review-intensity: heavy
@@ -18,7 +18,7 @@ related:
   - "[[executive-slide-digest]]"
 ---
 
-# Stage 1 — Frame (`CONTEXT.md`)
+# executive-slide-digest · Stage 1 — Frame (`CONTEXT.md`)
 
 ## Inputs
 

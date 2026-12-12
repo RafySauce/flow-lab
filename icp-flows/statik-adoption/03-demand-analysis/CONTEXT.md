@@ -1,12 +1,12 @@
 ---
 id: statik-adoption-stage-03
-title: "Stage 03 — Demand Analysis"
+title: "statik-adoption · Stage 03 — Demand Analysis"
 type: stage-context
 stage: 3
 review-intensity: light
 artifact-version: "1.1"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-08-01
 updated: 2026-12-12
 owner: operator
@@ -20,7 +20,7 @@ related:
   - "[[board-evidence-requirements]]"
 ---
 
-# Stage 03 — Demand Analysis
+# statik-adoption · Stage 03 — Demand Analysis
 
 Covers **STATIK step 3**: the nature of demand. Who asks, what they ask for, how
 often, in what pattern, and with what expectation. Work item type discovery

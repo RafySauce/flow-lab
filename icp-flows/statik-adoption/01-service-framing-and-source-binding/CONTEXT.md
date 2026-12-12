@@ -1,12 +1,12 @@
 ---
 id: statik-adoption-stage-01
-title: "Stage 01 — Service Framing & Source Binding"
+title: "statik-adoption · Stage 01 — Service Framing & Source Binding"
 type: stage-context
 stage: 1
 review-intensity: heavy
 artifact-version: "1.2"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-08-01
 updated: 2026-12-12
 owner: operator
@@ -20,7 +20,7 @@ related:
   - "[[statik-method-reference]]"
 ---
 
-# Stage 01 — Service Framing & Source Binding
+# statik-adoption · Stage 01 — Service Framing & Source Binding
 
 Covers **STATIK step 1** (understand what makes the service fit for the
 customer's purpose) plus the source binding STATIK assumes but does not specify.

@@ -4,7 +4,7 @@ title: "Source-Repo Protocol — GitLab as the Sole Source of Truth"
 type: specification
 artifact-version: "3.2"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-02
 updated: 2026-12-12
 owner: operator

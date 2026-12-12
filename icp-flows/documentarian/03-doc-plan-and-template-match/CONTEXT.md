@@ -1,12 +1,12 @@
 ---
 id: documentarian-stage-03
-title: "Stage 03 — Doc Plan & Template Match"
+title: "documentarian · Stage 03 — Doc Plan & Template Match"
 type: stage-context
 stage: 3
 review-intensity: heavy
 artifact-version: "1.1"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-15
 updated: 2026-12-12
 owner: operator
@@ -22,7 +22,7 @@ related:
   - "[[sp-doc-planner]]"
 ---
 
-# Stage 03 — Doc Plan & Template Match
+# documentarian · Stage 03 — Doc Plan & Template Match
 
 ## Inputs
 

@@ -23,7 +23,7 @@ id: bulk-child-creation
 type: skill
 artifact-version: "1.5"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-31
 updated: 2026-12-12
 owner: operator

@@ -1,6 +1,6 @@
 ---
 id: executive-slide-digest-stage-02
-title: "Stage 02 — Gather"
+title: "executive-slide-digest · Stage 02 — Gather"
 type: stage-context
 stage: 2
 review-intensity: light
@@ -18,7 +18,7 @@ related:
   - "[[executive-slide-digest]]"
 ---
 
-# Stage 2 — Gather (`CONTEXT.md`)
+# executive-slide-digest · Stage 2 — Gather (`CONTEXT.md`)
 
 ## Inputs
 

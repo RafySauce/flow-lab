@@ -1,12 +1,12 @@
 ---
 id: portfolio-rationalization-stage-01
-title: "Stage 01 — Intake & Source Binding"
+title: "portfolio-rationalization · Stage 01 — Intake & Source Binding"
 type: stage-context
 stage: 1
 review-intensity: heavy
 artifact-version: "1.3"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-28
 updated: 2026-12-12
 owner: operator
@@ -20,7 +20,7 @@ related:
   - "[[work-item-schemas]]"
 ---
 
-# Stage 01 — Intake & Source Binding
+# portfolio-rationalization · Stage 01 — Intake & Source Binding
 
 ## Inputs
 

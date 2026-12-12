@@ -4,7 +4,7 @@ title: "Decision Log — Accomplishments Digest 2.0 Replaces 1.3; Finisher and E
 type: decision-log
 artifact-version: "1.0"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-10-28
 updated: 2026-10-28
 owner: operator

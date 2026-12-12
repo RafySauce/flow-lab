@@ -4,7 +4,7 @@ title: "Skill Primer Brief — Accomplishments Drafter 2.0 (Revision)"
 type: skill-primer-brief
 artifact-version: "1.0"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-10-27
 updated: 2026-10-27
 owner: operator

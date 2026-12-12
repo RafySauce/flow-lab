@@ -4,7 +4,7 @@ title: "ServiceNow Attribution Capability Check — Accomplishments Digest"
 type: specification
 artifact-version: "1.0"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-10-27
 updated: 2026-10-27
 owner: operator

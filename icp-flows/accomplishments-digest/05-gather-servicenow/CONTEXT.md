@@ -1,12 +1,12 @@
 ---
 id: accomplishments-digest-stage-05
-title: "Stage 05 — Gather — ServiceNow"
+title: "accomplishments-digest · Stage 05 — Gather — ServiceNow"
 type: stage-context
 stage: 5
 review-intensity: light
 artifact-version: "1.0"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-10-27
 updated: 2026-10-28
 owner: operator
@@ -20,7 +20,7 @@ related:
   - "[[servicenow-ticket-ingest]]"
 ---
 
-# Stage 5 — Gather — ServiceNow (`CONTEXT.md`)
+# accomplishments-digest · Stage 5 — Gather — ServiceNow (`CONTEXT.md`)
 
 ## Inputs
 

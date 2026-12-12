@@ -1,12 +1,12 @@
 ---
 id: portfolio-rationalization-stage-05
-title: "Stage 05 — Recommendation & Disposition Packet"
+title: "portfolio-rationalization · Stage 05 — Recommendation & Disposition Packet"
 type: stage-context
 stage: 5
 review-intensity: light
 artifact-version: "1.2"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-28
 updated: 2026-12-12
 owner: operator
@@ -19,7 +19,7 @@ related:
   - "[[close-score-model]]"
 ---
 
-# Stage 05 — Recommendation & Disposition Packet
+# portfolio-rationalization · Stage 05 — Recommendation & Disposition Packet
 
 > The step the source workbook did not have. Scoring ranks items; this stage
 > turns a rank into something a named human can act on — a recommendation, the

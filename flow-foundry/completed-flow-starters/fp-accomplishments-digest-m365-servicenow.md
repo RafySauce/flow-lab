@@ -4,7 +4,7 @@ title: "Flow Primer Brief — Accomplishments Digest 2.0: Microsoft 365 & Servic
 type: flow-primer-brief
 artifact-version: "1.0"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-10-27
 updated: 2026-10-27
 owner: operator
@@ -12,7 +12,6 @@ source: human+ai
 data-class: public
 related:
   - "[[accomplishments-digest]]"
-  - "[[accomplishments-docx-finisher]]"
   - "[[doc-evidence-gatherer]]"
   - "[[servicenow-ticket-ingest]]"
   - "[[accomplishments-drafter]]"

@@ -1,6 +1,6 @@
 ---
 id: comms-builder-stage-06
-title: "Stage 06 — Meeting Materials"
+title: "comms-builder · Stage 06 — Meeting Materials"
 type: stage-context
 stage: 6
 review-intensity: light
@@ -20,7 +20,7 @@ related:
   - "[[design-system-binding]]"
 ---
 
-# Stage 6 — Meeting Materials (`CONTEXT.md`)
+# comms-builder · Stage 6 — Meeting Materials (`CONTEXT.md`)
 
 ## Inputs
 

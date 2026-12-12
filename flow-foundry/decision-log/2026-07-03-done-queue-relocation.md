@@ -4,7 +4,7 @@ title: "Decision Log — DONE Queue Relocated to icp-flows/; Invocation Gate Add
 type: decision-log
 artifact-version: "1.0"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-03
 updated: 2026-07-03
 owner: operator

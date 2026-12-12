@@ -1,12 +1,12 @@
 ---
 id: documentarian-stage-02
-title: "Stage 02 — Evidence Gathering"
+title: "documentarian · Stage 02 — Evidence Gathering"
 type: stage-context
 stage: 2
 review-intensity: light
 artifact-version: "1.2"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-15
 updated: 2026-12-12
 owner: operator
@@ -19,7 +19,7 @@ related:
   - "[[sp-doc-evidence-gatherer]]"
 ---
 
-# Stage 02 — Evidence Gathering
+# documentarian · Stage 02 — Evidence Gathering
 
 ## Inputs
 

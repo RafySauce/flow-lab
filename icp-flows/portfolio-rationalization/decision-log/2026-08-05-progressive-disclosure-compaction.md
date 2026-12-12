@@ -1,10 +1,10 @@
 ---
-id: decision-2026-08-05-progressive-disclosure-compaction
+id: decision-2026-08-05-portfolio-rationalization-progressive-disclosure-compaction
 title: "Decision Log — Progressive-Disclosure Compaction (HUB.md)"
 type: decision-log
 artifact-version: "1.0"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-08-05
 updated: 2026-08-05
 owner: operator

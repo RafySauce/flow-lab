@@ -1,12 +1,12 @@
 ---
 id: portfolio-rationalization-stage-02
-title: "Stage 02 — Portfolio Profiling"
+title: "portfolio-rationalization · Stage 02 — Portfolio Profiling"
 type: stage-context
 stage: 2
 review-intensity: light
 artifact-version: "1.3"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-28
 updated: 2026-12-12
 owner: operator
@@ -20,7 +20,7 @@ related:
   - "[[work-item-schemas]]"
 ---
 
-# Stage 02 — Portfolio Profiling
+# portfolio-rationalization · Stage 02 — Portfolio Profiling
 
 > The diagnostic layer. Its job is **not** to decide what should be closed —
 > it is to show the operator what they are looking at, from several angles,

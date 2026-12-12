@@ -1,12 +1,12 @@
 ---
 id: statik-adoption-stage-05
-title: "Stage 05 — Workflow Modeling"
+title: "statik-adoption · Stage 05 — Workflow Modeling"
 type: stage-context
 stage: 5
 review-intensity: heavy
 artifact-version: "1.1"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-08-01
 updated: 2026-12-12
 owner: operator
@@ -20,7 +20,7 @@ related:
   - "[[statik-method-reference]]"
 ---
 
-# Stage 05 — Workflow Modeling
+# statik-adoption · Stage 05 — Workflow Modeling
 
 Covers **STATIK step 5**: model the workflow each work item type actually passes
 through, as a sequence of knowledge-discovery activities, and set the commitment

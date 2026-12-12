@@ -1,6 +1,6 @@
 ---
 id: comms-builder-stage-01
-title: "Stage 01 — Frame & Triage"
+title: "comms-builder · Stage 01 — Frame & Triage"
 type: stage-context
 stage: 1
 review-intensity: heavy
@@ -19,7 +19,7 @@ related:
   - "[[comms-types-and-lanes]]"
 ---
 
-# Stage 1 — Frame & Triage (`CONTEXT.md`)
+# comms-builder · Stage 1 — Frame & Triage (`CONTEXT.md`)
 
 ## Inputs
 
