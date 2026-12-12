@@ -4,11 +4,11 @@ title: "Stage 01 — Intake & Routing"
 type: stage-context
 stage: 1
 review-intensity: heavy
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
-truth-level: verified
+truth-level: to-review
 created: 2026-07-15
-updated: 2026-07-15
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -24,14 +24,12 @@ related:
 
 ## Inputs
 
-| Input | Source | Required |
-|---|---|---|
-| Trigger phrase ("Run Documentarian", "Document this work", "Start a doc run") | User | Yes |
-| Job type (agent-proposed from source material when available, otherwise user-selected): `closeout`, `modernize`, `sad-update`, `tree-audit`, `meeting` | User + agent | Yes |
-| Doc-type registry (the six governed doc types and their templates) | `../reference/doc-type-registry.md` | Yes |
-| Documentation standards baseline | `../reference/documentation-standards.md` | Yes |
-| Source material — a closing Jira item or key, a Confluence space/tree link, a delivered feature reference, or a meeting transcript/summary | User | No |
-| Target surface preference (Confluence space; ServiceNow KB if the document is KB-destined) | User | No |
+- Trigger phrase ("Run Documentarian", "Document this work", "Start a doc run"). Source: User. Required: Yes.
+- Job type (agent-proposed from source material when available, otherwise user-selected): `closeout`, `modernize`, `sad-update`, `tree-audit`, `meeting`. Source: User + agent. Required: Yes.
+- Doc-type registry (the six governed doc types and their templates). Source: `../reference/doc-type-registry.md`. Required: Yes.
+- Documentation standards baseline. Source: `../reference/documentation-standards.md`. Required: Yes.
+- Source material — a closing Jira item or key, a Confluence space/tree link, a delivered feature reference, or a meeting transcript/summary. Source: User. Required: No.
+- Target surface preference (Confluence space; ServiceNow KB if the document is KB-destined). Source: User. Required: No.
 
 ## Process
 
@@ -82,14 +80,12 @@ content below is specific to this flowspace; the registry itself lives at
 
 ## Outputs
 
-| Output | Consumed by | Format |
-|---|---|---|
-| Acknowledged responsibility flag | Stage 02 | boolean |
-| Selected job type + rationale (if agent-proposed) | Stages 02–07 | text + type tag |
-| Screened source material references | Stage 02 | links / text |
-| Loaded doc-type registry reference | Stages 03–06 | path reference |
-| Target surface + ServiceNow staged-path acceptance (if applicable) | Stages 03, 06 | text |
-| Grounding status (grounded / ungrounded) | Stage 03 | boolean |
+- Acknowledged responsibility flag. Consumed by: Stage 02. Format: boolean.
+- Selected job type + rationale (if agent-proposed). Consumed by: Stages 02–07. Format: text + type tag.
+- Screened source material references. Consumed by: Stage 02. Format: links / text.
+- Loaded doc-type registry reference. Consumed by: Stages 03–06. Format: path reference.
+- Target surface + ServiceNow staged-path acceptance (if applicable). Consumed by: Stages 03, 06. Format: text.
+- Grounding status (grounded / ungrounded). Consumed by: Stage 03. Format: boolean.
 
 ## Verify
 

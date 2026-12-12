@@ -4,11 +4,11 @@ title: "Stage 05 — Standards Validation"
 type: stage-context
 stage: 5
 review-intensity: light
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: to-review
 created: 2026-07-15
-updated: 2026-10-21
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -26,12 +26,10 @@ related:
 
 ## Inputs
 
-| Input | Source | Required |
-|---|---|---|
-| Drafted document or section diff for the current work-order line | Stage 04 | Yes |
-| Open-section marker list (filled/deferred status) | Stage 04 | Yes |
-| Doc-type schema (required sections, metadata fields) for the line's type | `../reference/doc-type-registry.md` | Yes |
-| Documentation standards baseline | `../reference/documentation-standards.md` | Yes |
+- Drafted document or section diff for the current work-order line. Source: Stage 04. Required: Yes.
+- Open-section marker list (filled/deferred status). Source: Stage 04. Required: Yes.
+- Doc-type schema (required sections, metadata fields) for the line's type. Source: `../reference/doc-type-registry.md`. Required: Yes.
+- Documentation standards baseline. Source: `../reference/documentation-standards.md`. Required: Yes.
 
 ## Process
 
@@ -77,12 +75,10 @@ Validation reports; it never edits and never resolves an open section.
 
 ## Outputs
 
-| Output | Consumed by | Format |
-|---|---|---|
-| Validation findings report (pass/fail per check, findings listed) | Stage 06, user | structured checklist |
-| Enumerated deferred open-section list | Stage 06 (waiver gate) | list |
-| Validated document/diff (unchanged content — validation never edits) | Stage 06 | as received from Stage 04 |
-| Commit packet (split-engine run, once every line is validated) | User → Rovo's Stages 06–07 | Markdown, per `../reference/commit-packet.md` |
+- Validation findings report (pass/fail per check, findings listed). Consumed by: Stage 06, user. Format: structured checklist.
+- Enumerated deferred open-section list. Consumed by: Stage 06 (waiver gate). Format: list.
+- Validated document/diff (unchanged content — validation never edits). Consumed by: Stage 06. Format: as received from Stage 04.
+- Commit packet (split-engine run, once every line is validated). Consumed by: User → Rovo's Stages 06–07. Format: Markdown, per `../reference/commit-packet.md`.
 
 ## Verify
 
