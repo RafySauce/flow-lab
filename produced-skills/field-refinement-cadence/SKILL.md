@@ -5,26 +5,26 @@ description: >
   field ordering, per-field drafting with explicit user confirmation,
   cross-field conflict detection, acceptance-criteria starter reframing,
   elicited (never fabricated) due-date commitment, and 10-word summary
-  enforcement. Cadence is conditionally scoped: one field at a time in
-  full-interactive mode and for any fast-track field that couldn't be
-  confidently extracted; consolidated presentation for fast-track's
-  confidently-extracted fields. Invoke at Stage 04 of the ai-refinement
+  enforcement. Cadence follows the maturity path: fields drafted from
+  evidence with citations and confirmed at the path checkpoint by default,
+  one field at a time for a user with the step-through preference, and
+  Scaffold field states (drafted, provisional, open question). Invoke at Stage 04 of the ai-refinement
   flowspace. Do NOT use to elicit problem context (context-elicitation) or as
   the final validation gate (workitem-validation).
 # --- provenance (house layer) ---
 id: field-refinement-cadence
 type: skill
-artifact-version: "1.6"
+artifact-version: "1.7"
 status: living
-truth-level: verified
+truth-level: to-review
 created: 2026-07-03
-updated: 2026-10-09
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: skill-foundry
 generated-by-version: "1.1"
 data-class: public
-related: ["[[sp-field-refinement-cadence]]", "[[ai-refinement]]", "[[work-item-schemas]]"]
+related: ["[[sp-field-refinement-cadence]]", "[[ai-refinement]]", "[[work-item-schemas]]", "[[ai-refinement-maturity-paths]]"]
 ---
 
 # Field Refinement Cadence
@@ -33,15 +33,15 @@ The disciplined middle of the `ai-refinement` pipeline: it takes the confirmed
 framing and scope package from Stages 02–03 and refines the remaining schema
 fields — each drafted, constrained, and individually confirmed — so the ticket
 is built from accountable field-level decisions rather than reviewed as an
-undifferentiated blob. **Cadence is conditionally scoped, not one fixed mode:**
-in full-interactive mode, every field is walked one at a time; in fast-track
-mode (selected at Stage 01), fields the agent can confidently draft from
-source material are extracted with citation and grouped for the Stage 03–05
-consolidated checkpoint, while fields it can't confidently draft — plus
-`due_date`, always, without exception — still walk the one-at-a-time queue
-below. The accountability mechanism (an individual, explicit confirmation per
-field) never disappears; fast-track changes only where that confirmation
-happens, not whether it happens. It hands a complete field set to
+undifferentiated blob. **Cadence follows the maturity path selected at
+Stage 01** (`../../icp-flows/ai-refinement/reference/maturity-paths.md`).
+By default every field is drafted from the evidence with a citation and
+presented at the path checkpoint (scaffold review or draft review), and
+gaps the evidence can't fill are asked in one batch. A user with the
+step-through preference walks the fields one at a time instead. The due
+date is a named confirm either way. The accountability mechanism (an
+explicit confirmation per field) never disappears; the cadence changes only
+where that confirmation happens. It hands a complete field set to
 `workitem-validation`, which gates; this skill drafts.
 
 ## Flow Diagram
@@ -86,25 +86,22 @@ flowchart LR
    after summary, then app_code, then root_cause, since root_cause is drafted
    against the reproduction/expected/actual content description just
    confirmed and cannot precede it. Never ask the user to choose an
-   order; the ordering is the skill's job. **In fast-track mode**, this
-   ordering governs presentation grouping, not elicitation sequence: fields
-   drafted with confidence from source material are grouped, with citations,
-   for the Stage 03–05 consolidated checkpoint; only fields not confidently
-   draftable — plus `due_date`, always — enter the one-at-a-time queue in
-   Method step 2, in the stated order.
-2. **One field at a time, for whichever fields reach this step.** In
-   full-interactive mode, every field reaches it. In fast-track mode, only
-   fields that couldn't be confidently drafted from source material, plus
-   `due_date` (a hard carve-out, see step 5), reach it — confidently-drafted
-   fields are presented at the consolidated checkpoint instead (with their
-   citations, so the user can verify the source). For each field that does
-   reach this step: present its name, constraints (e.g., summary ≤ 10 words),
-   and any pre-filled content from Stages 02–03; draft or refine the value;
-   obtain explicit confirmation before advancing. `confirm_each_step: true` is
-   non-negotiable for these fields — batching their confirmations to save
-   turns defeats the accountability mechanism; fast-track's consolidated
-   checkpoint is a different, still-individual confirmation per field, not a
-   batching of this step. Content confirmed upstream is placed, not rewritten;
+   order; the ordering is the skill's job. With the default checkpoint
+   cadence, this ordering governs presentation at the path checkpoint, not
+   elicitation sequence.
+2. **Draft to the path's field states.** Draft every required field from
+   the evidence with a citation, and leave each one in a state the path
+   accepts: on Refine, drafted; on Scaffold, drafted, provisional, or an
+   open question, per the maturity-paths rules (open questions are written
+   as questions, and nothing is left silently blank). Ask what the evidence
+   can't support in one batch. Completeness is judged by the required
+   fields, not by word count: keep small items small, but never drop a key
+   detail. With the **step-through preference**, walk the fields one at a
+   time instead: present each field's name, constraints (e.g., summary ≤ 10
+   words), and any pre-filled content; draft or refine; confirm before
+   advancing. `confirm_each_step: true` holds in either cadence: every field
+   is confirmed, inline or at the checkpoint, and the checkpoint lists each
+   field so its confirmation is still per field. Content confirmed upstream is placed, not rewritten;
    propose changes to it only as a flagged deviation.
 3. **Cross-field conflict detection.** After each draft, check for
    contradictions: due date earlier than a blocking dependency's resolution;
@@ -129,11 +126,12 @@ flowchart LR
    user's meaning; change the form. Present reframed criteria in the persona's
    `communication_style` (precise, analytical, structured, direct) regardless
    of mode.
-5. **Due-date elicitation — hard carve-out, every mode, no exception.** Never
-   auto-generate or infer a due date, in full-interactive or fast-track — it
-   is always a user commitment, obtained, not derived. Present the confirmed
-   acceptance criteria back to the user as an effort reference, then ask
-   directly: "When can you commit to completing this work?" If the source
+5. **Due-date confirmation — a named confirm on every path, no exception.**
+   Never silently assign a due date — it is always a user commitment,
+   confirmed on its own line, not derived. Present the acceptance criteria
+   (candidates, on Scaffold) as an effort reference, propose a date where
+   the evidence offers one, and have the user confirm or supply one: "When
+   can you commit to completing this work?" If the source
    material states a deadline (e.g., a vendor advisory's expiration, or a
    date in a structured requirements document), surface it as a reference
    point, not an answer — the user still confirms the date explicitly; a date
@@ -142,7 +140,8 @@ flowchart LR
    same time and validate it closes on or before the confirmed due date; a
    timebox that doesn't close in time is a conflict, surfaced and resolved
    before advancing (step 3). A date the user never explicitly confirmed does
-   not leave this step, regardless of mode. This is the flowspace's
+   not leave this step, on any path. On Scaffold the user may confirm it as
+   provisional. This is the flowspace's
    `due_date_elicitation` house amendment
    (`../../icp-flows/ai-refinement/reference/ai-refinement-hybrid.md`).
 6. **Summary enforcement.** Validate ≤ 10 words; if exceeded, propose a
@@ -151,14 +150,14 @@ flowchart LR
 ## Inputs and grounding
 
 Reads: confirmed outputs of Stages 02–03, the work-item schema from Stage 01,
-the selected mode (fast-track / full-interactive) from Stage 01, and the field
+the selected maturity path and cadence (checkpoint / step-through) from Stage 01, and the field
 definitions (summary limit, AC starters) and house amendments in the
 flowspace's `reference/ai-refinement-hybrid.md`. Grounding rules: never invent
 field content the user hasn't supplied, confirmed upstream, or cited from
 source material — draft from what exists and ask for what's missing; never
 silently alter a confirmed upstream value; a due date is elicited from the
 user, never derived or defaulted, even when source material states a
-candidate deadline, and even in fast-track mode; every fast-track-extracted
+candidate deadline; every source-drafted
 field carries a citation to where it came from — extraction without a
 citation is treated the same as fabrication.
 
@@ -186,12 +185,10 @@ A single output of this skill is acceptable when:
 
 1. Every required field for the selected type has a value; no placeholder text.
 2. Fields were presented in the stated order (summary first, AC next-to-last,
-   due date always last) — check the transcript; in fast-track mode,
-   extracted fields were grouped for the consolidated checkpoint and only
-   fallback/carve-out fields entered the one-at-a-time queue.
-3. Each field carries an individual explicit confirmation — inline (step 2)
-   or at the consolidated checkpoint (fast-track extracted fields); either
-   way, no field lacks its own confirmation.
+   due date always last) — check the transcript.
+3. Each field carries an explicit confirmation — at the path checkpoint, or
+   inline with step-through; no field lacks its own confirmation, and the
+   due date was a named confirm.
 4. All acceptance criteria use an approved starter; the summary is ≤ 10 words.
 5. All four conflict categories were checked, with any hits surfaced and
    resolved (or carried into the conflict report), not deferred silently.
@@ -201,8 +198,8 @@ A single output of this skill is acceptable when:
    after acceptance criteria were presented — never a value the skill
    generated or defaulted, in any mode; for spikes, the timebox closes on or
    before it.
-8. Every fast-track-extracted field carries a source citation in the
-   transcript.
+8. Every source-drafted field carries a citation in the transcript, and
+   every required field is in a state the selected path accepts.
 9. All user-facing presentation (field constraints, AC reframing, due-date
    ask) reads as precise, analytical, structured, and direct.
 10. For `bug`, `app_code` and `root_cause` both carry non-placeholder values,
@@ -211,6 +208,17 @@ A single output of this skill is acceptable when:
     surfaced and resolved, never carried forward silently.
 
 ## Changelog
+
+- **1.7** (2026-12-12) — Maturity paths supersede fast-track mode
+  (ai-refinement HUB 1.28). Cadence now follows the path: drafted with
+  citations and confirmed at the path checkpoint by default, one field at a
+  time for the step-through preference. Step 2 adds Scaffold field states
+  (drafted, provisional, open question) and judges completeness by required
+  fields, not word count. Due-date elicitation becomes a named confirm that
+  may be provisional at Scaffold, and the agent may propose a date from
+  evidence for confirmation. `truth-level` moves from `verified` to
+  `to-review`. See
+  `../../icp-flows/ai-refinement/decision-log/2026-12-12-maturity-paths-supersede-fast-track.md`.
 
 - **1.6** (2026-08-21) — `bug` gains two required custom fields, `app_code`
   and `root_cause` (work-item-schemas registry 1.7 → 1.8, operator

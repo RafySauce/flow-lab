@@ -4,11 +4,11 @@ title: "Stage 02 — Context & Problem Framing"
 type: stage-context
 stage: 2
 review-intensity: heavy
-artifact-version: "1.9"
+artifact-version: "1.10"
 status: living
-truth-level: verified
+truth-level: to-review
 created: 2026-07-03
-updated: 2026-10-09
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -29,7 +29,7 @@ related:
 | Acknowledged responsibility flag | Stage 01 | Yes |
 | Selected work item type + schema | Stage 01 | Yes |
 | Active persona contract (communication_style binding) | Stage 01 | Yes |
-| Selected mode (fast-track / full-interactive) + rationale | Stage 01 | Yes |
+| Selected maturity path + cadence (checkpoint / step-through) | Stage 01 | Yes |
 | User's raw problem description / context | User | Yes |
 | Screened source material + input-type tag (any of the ten HUB "Common source inputs" types) | Stage 01 | No |
 | Selected creation mode (bulk / single-item) | Stage 01 | Yes |
@@ -73,12 +73,12 @@ related:
    where they matter (an engineering item with no SAD found means integration
    context rests entirely on elicitation).
 
-   **In fast-track mode:** draft the problem statement, business outcomes /
-   question-to-answer, and customer/business value directly from the source
-   material, citing where in the document each draft came from, instead of
-   asking the four questions above one at a time. Any of the four the agent
-   can't answer with reasonable confidence from the material falls back to
-   being asked directly — never left blank or guessed.
+   **Drafting from sources (every path):** draft the problem statement,
+   business outcomes / question-to-answer, and customer/business value from
+   the anchor, the source material, and the document set, citing where each
+   draft came from. Ask only what the evidence can't support, in one batch.
+   Never leave a field blank or guess. With the step-through preference, ask
+   the four questions one at a time instead.
 2. **Stakeholder sweep** — if a stakeholder register is loaded (Stage 01's
    grounding check), walk it and tag the entries whose needs or limits define
    this item (producers, consumers, constraint-setters, operators, adjacents,
@@ -91,10 +91,13 @@ related:
    confirmation decide. If Stage 01 flagged
    **ungrounded mode** (no register loaded for this domain), ask the user
    directly who is affected and what they need instead of walking a register —
-   degraded but functional. **This step is a hard carve-out: it is always run
-   interactively, in every mode, register or no register.** Fast-track never
-   extracts or skips the stakeholder sweep — misidentifying who a work item
-   affects costs more downstream than a wording tweak would. **Save it:** when the user supplied the stakeholders themselves (their own
+   degraded but functional. **The sweep is never skipped.** Infer as much as
+   the register and the evidence allow. For Feature, Solution Epic, and
+   Portfolio Epic the result is a **named confirm**: the user answers it on
+   its own line at the checkpoint, because misidentifying who a large item
+   affects costs more downstream than a wording tweak would. For Story,
+   Task, Spike, and Bug the inferred result is shown as an ordinary line,
+   covered by the checkpoint's blanket accept. **Save it:** when the user supplied the stakeholders themselves (their own
    register, one built from the template, or direct answers in ungrounded
    mode), save them to the engine's memory if the session has one, so the next
    run can load them — then tell the user plainly that it was saved and what
@@ -103,11 +106,11 @@ related:
    bundled register is never re-saved.
 3. **Challenge vague inputs** — apply the skill's pushback patterns when answers
    are too abstract. The persona's `challenge_incomplete_requirements` behavior
-   drives this. Applies in every mode: a fast-track-extracted draft that reads
-   as vague or generic gets pushed back on, not accepted because it was
-   extracted rather than elicited.
-4. **Draft problem statement** — synthesize user responses (or source-material
-   extraction, in fast-track) into a clear problem statement.
+   drives this. Applies on every path: a source-drafted field that reads as
+   vague or generic gets pushed back on, not accepted because it was
+   drafted rather than elicited.
+4. **Draft problem statement** — synthesize user responses and source-material
+   drafts into a clear problem statement.
 5. **Draft business outcomes** — if the work item type is `solution_epic` or
    `portfolio_epic`, produce measurable outcomes.
    If the type is `spike`, crystallize the elicited problem into the single
@@ -115,12 +118,20 @@ related:
    answerable question; if it needs "and", recommend splitting the spike).
 6. **Draft customer/business value** — produce a value statement that connects
    the problem to what the tagged stakeholders value.
-7. **Confirm framing** — present the drafted fields and the stakeholder tag list
-   to the user for approval before proceeding. In full-interactive mode this is
-   its own checkpoint; in fast-track mode it still happens here at Stage 02 —
-   the Stage 03–05 consolidation (see those stages' Review sections) does not
-   reach back to fold Stage 02 in, since this stage's review stays heavy in
-   every mode (see Review, below).
+7. **Confirm framing** — where the framing is reviewed depends on the path
+   (`../reference/maturity-paths.md`):
+   - **Refine, Solution or Portfolio Epic:** this is the **framing review**,
+     its own checkpoint, before any drafting in Stages 03–04.
+   - **Explore:** go to step 8. The framing is part of the placement review.
+   - **Every other case:** the framing is carried forward and reviewed as its
+     own section of the path checkpoint at Stage 05, with the stakeholder
+     confirms named there.
+8. **Explore exit** — on the Explore path, write the placement note (the
+   need, the recommendation, suggested type and parent, related and
+   possible duplicate work, facts, assumptions, and unknowns, and the next
+   path) and run the **placement review**. The run then stops, advances to
+   Scaffold or Refine with the same context, or hands off to another flow
+   such as `documentarian`. Nothing is written to Jira.
 
 **In bulk creation mode**, this stage folds into `bulk-child-creation`'s
 batch-draft pass (Band ③) rather than running per item. Two consequences, both
@@ -177,18 +188,19 @@ instead. Running these checks leaves a one-line result in the run's decision log
 - [ ] Customer/business value links to the stated problem and tagged stakeholders
 - [ ] Every stakeholder tag resolves to a register entry (grounded) or an
       explicit user answer (ungrounded)
-- [ ] User explicitly confirmed each drafted field
+- [ ] The user confirmed the drafted fields at the checkpoint the path
+      defines (framing review, placement review, or path checkpoint)
 - [ ] If source material was provided, the problem was elicited — the drafted
       problem statement is not a transcription of the request or action list
-      (nor, in fast-track mode, an unreviewed copy of the source text)
+      (nor an unreviewed copy of the source text)
 - [ ] Any stakeholder candidates seeded from supporting-context documents
       (SAD integration points, prior-record parties) are cited to their
       source document and were confirmed via the sweep — never silently
       accepted from a document
-- [ ] If fast-track mode extracted any field, its source citation is in the
-      transcript and the user confirmed it explicitly
-- [ ] The stakeholder sweep (step 2) ran interactively regardless of mode —
-      never fast-track-extracted or skipped
+- [ ] Every source-drafted field carries its citation in the transcript
+- [ ] The stakeholder sweep (step 2) ran and was never skipped: a named
+      confirm for Feature and above, an inferred line shown to the user
+      for smaller types
 - [ ] No PII or confidential data was introduced
 - [ ] Context-remaining marker was stated at stage exit, with the correct
       threshold advisory (or handoff, past 80%) attached if usage warranted it
@@ -197,10 +209,10 @@ instead. Running these checks leaves a one-line result in the run's decision log
 
 - **Reviewer:** operator (or delegate)
 - **Intensity:** heavy, unconditionally — problem framing errors cascade into
-  every downstream field. This does not compress in fast-track mode; the
-  Stage 03–05 consolidated checkpoint (Stage 05's Review section) never folds
-  Stage 02 in.
-- **Evidence:** user confirmation of each drafted field in-session and a
+  every downstream field. The framing is always reviewed in full and as its
+  own section: at the framing review (Solution and Portfolio Epics on
+  Refine), the placement review (Explore), or the path checkpoint otherwise.
+- **Evidence:** user confirmation of the framing at that checkpoint and a
   one-line entry in the run's decision log.
 
 ## Data boundary

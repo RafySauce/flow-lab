@@ -4,7 +4,7 @@ title: "Stage 03 — Scope & Dependencies"
 type: stage-context
 stage: 3
 review-intensity: light
-artifact-version: "1.8"
+artifact-version: "1.9"
 status: living
 truth-level: to-review
 created: 2026-07-03
@@ -31,7 +31,7 @@ related:
 | Stakeholder tag list | Stage 02 | Yes |
 | Work item type + schema | Stage 01 | Yes |
 | Active persona contract | Stage 01 | Yes |
-| Selected mode (fast-track / full-interactive) | Stage 01 | Yes |
+| Selected maturity path + cadence (checkpoint / step-through) | Stage 01 | Yes |
 | Selected creation mode (bulk / single-item) | Stage 01 | Yes |
 | Stakeholder-register grounding status (grounded / ungrounded) | Stage 01 | Yes |
 | Stakeholder register (coalitions, conflict axes, escalation rules), if loaded | `../reference/platform-stakeholder-register.md` or the user's own register | If grounded |
@@ -63,11 +63,13 @@ related:
    (Stage 01's grounding check): ask the user directly whether any known
    parties or priorities are in tension over this item, and record what they
    say in the same shape (a named tension + a decision-owner) without
-   pretending a coalition/axis taxonomy exists to draw from. **This step is a
-   hard carve-out: it always runs interactively, in every mode.** Fast-track
-   never extracts or skips it — a triggered axis needs a named decision-owner
-   and a recorded rationale before Stage 06 commits, and that call is not one
-   to infer from a document.
+   pretending a coalition/axis taxonomy exists to draw from. **This step is never
+   skipped.** Infer what the register and evidence allow. For Feature,
+   Solution Epic, and Portfolio Epic the annotation is a **named confirm** at
+   the checkpoint: a triggered axis needs a named decision-owner and a
+   recorded rationale before Stage 06 commits, and that call is not one to
+   take from a document alone. For Story, Task, Spike, and Bug the inferred
+   annotation is shown as an ordinary line.
 5. **Route unresolved conflicts** — per the register's escalation rules
    (grounded) or a direct question to the user about who should decide
    (ungrounded): producer ⟷ constraint-setter conflicts that can't settle
@@ -89,14 +91,19 @@ related:
    landing in schema fields (the spike schema carries none — see
    `../reference/work-item-schemas.md`).
 
-   **In fast-track mode:** steps 1, 2, 3, 6, and 7 (scope boundaries,
-   dependencies, split detection, risks) may be drafted from the source
-   material with citation, falling back to direct elicitation for anything
-   not extractable with confidence. Steps 4 and 5 (coalition/conflict-axis
-   annotation and escalation routing) never fast-track — see step 4's hard
-   carve-out. In full-interactive mode this step is its own light-review
-   checkpoint; in fast-track mode it folds into the Stage 03–05 consolidated
-   checkpoint defined in Stage 05's Review section.
+   **Drafting and review (every path):** steps 1, 2, 3, 6, and 7 (scope
+   boundaries, dependencies, split detection, risks) are drafted from the
+   evidence with citation, and only what the evidence can't support is
+   asked, in one batch. The scope package is not approved here: it is
+   reviewed at the path checkpoint at Stage 05 (scaffold review or draft
+   review, `../reference/maturity-paths.md`). With the step-through
+   preference, it is confirmed here instead.
+
+   **On the Scaffold path** this stage runs light: either part of `scope`
+   and the dependency list may hold open questions, written as questions,
+   where the answer isn't known yet. Record known dependencies only, and
+   propose a candidate child breakdown where step 6 finds one. Step 7 is
+   skipped. Steps 4 and 5 still run for Feature and above.
 
 **In bulk creation mode**, this stage folds into `bulk-child-creation`'s
 batch-draft pass (Band ③). The coalition/conflict-axis annotation runs **once
@@ -144,15 +151,16 @@ party. Running these checks leaves a one-line result in the run's decision log.
 - [ ] Coalition and conflict-axis annotations reference register entries
       (grounded) or the user's direct answer (ungrounded)
 - [ ] Every triggered conflict axis has a named decision-owner or an escalation advisory
-- [ ] Coalition/conflict-axis annotation (step 4) ran interactively regardless
-      of mode — never fast-track-extracted or skipped
+- [ ] Coalition/conflict-axis annotation (step 4) ran and was never skipped:
+      a named confirm for Feature and above, an inferred line otherwise
 - [ ] Scope-split detection was evaluated
 - [ ] Any dependency or risk seeded from a supporting-context document (SAD
       integration seam, prior-process record) is cited to that document and
       was user-confirmed — never silently accepted from a document
-- [ ] If fast-track mode extracted any field, its source citation is in the
-      transcript and the user confirmed it explicitly
-- [ ] User explicitly confirmed the scope package
+- [ ] Every source-drafted field carries its citation in the transcript
+- [ ] The scope package was confirmed at the path checkpoint (or here,
+      with step-through); on Scaffold, open questions are written as
+      questions, never left blank
 - [ ] No PII or confidential data introduced
 - [ ] Context-remaining marker was stated at stage exit, with the correct
       threshold advisory (or handoff, past 80%) attached if usage warranted it
@@ -161,10 +169,9 @@ party. Running these checks leaves a one-line result in the run's decision log.
 
 - **Reviewer:** operator (or delegate)
 - **Intensity:** light — scope and dependencies are confirmable with a quick
-  pass if the problem framing in Stage 02 was solid. In full-interactive mode
-  this is its own checkpoint; in fast-track mode it folds into the Stage
-  03–05 consolidated draft-and-review checkpoint (see Stage 05's Review
-  section, which is the canonical definition of that consolidation).
+  pass if the problem framing in Stage 02 was solid. Reviewed at the path
+  checkpoint run at Stage 05, not separately, unless the user prefers
+  step-through.
 - **Evidence:** user confirmation of the scope package in-session and a one-line
   entry in the run's decision log.
 

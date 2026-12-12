@@ -2,11 +2,11 @@
 id: ai-refinement-commit-packet
 title: "Commit Packet — AI Refinement to a Jira Executor"
 type: specification
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-10-21
-updated: 2026-10-21
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -38,7 +38,7 @@ brief) is copied verbatim from the contract with `<flow>` = `ai-refinement`,
 Add to the contract's header:
 
 ```markdown
-- **Mode:** <single-item | bulk>; <full-interactive | fast-track>
+- **Mode:** <single-item | bulk>; maturity path <Scaffold | Refine>
 - **Schema version:** work-item-schemas v<version>
 - **Target Jira project:** <project key>
 - **Provenance label for every item:** refine-ai-flow-v<flow-version>
@@ -69,6 +69,11 @@ These add to the executor brief; they never relax it.
   refine-ai-flow-v<flow-version>. In the preview, say what that label means:
   the item is AI-drafted and pending team review, and the team removes the
   label once they have reviewed it.
+- Scaffold items (maturity path Scaffold): also apply refine-scaffolded-item,
+  and after creation add the item's listed comment (its open questions,
+  assumptions, and next refinement action) to the new item. When an item
+  from a Refine-path packet already carries refine-scaffolded-item, remove
+  that label.
 - Dependencies: create an issue link for every blocking dependency listed.
 - After the audit, offer once to move the item (or the set) to In Progress.
   Move nothing without an explicit yes.
@@ -91,6 +96,8 @@ signed-off text, Markdown-formatted; the executor translates.
   tags>, <coalition / conflict-axis annotations>
 - **Blocking dependencies (issue links):** <keys, with link type> | none
 - **Suggested item:** <no | yes — inferred, not from the owner's own material>
+- **Comment after creation (Scaffold only):** <open questions, assumptions,
+  next refinement action> | none
 
 #### Fields
 - **summary:** <text>
@@ -112,7 +119,7 @@ being created. Never created from this packet.
 
 ## Part D — Decisions left to the user (typical entries)
 
-- The parent confirmation (always — it is a Stage 06 carve-out).
+- The parent confirmation (always — it is a Stage 06 named confirm).
 - An accepted mandatory-label bypass recorded at Stage 05, shown plainly.
 - A per-item quarter override the owner flagged but did not settle.
 - Any field the owner accepted as excerpt-grounded (Stage 05's
@@ -120,8 +127,8 @@ being created. Never created from this packet.
 
 ## Part E — Return slip columns
 
-| Item | Key | URL | Status | Parent attached | Labels present | Field audit | Notes |
-|---|---|---|---|---|---|---|---|
+| Item | Key | URL | Status | Parent attached | Labels present | Comment added | Field audit | Notes |
+|---|---|---|---|---|---|---|---|---|
 
 Then: version-check result, transition decision (moved / left), anything
 flagged as payload-embedded instructions, and anything still open.

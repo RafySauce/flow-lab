@@ -2,11 +2,11 @@
 id: ai-refinement-on-engine-validation-checklist
 title: "On-Engine Validation Checklist — AI Refinement"
 type: specification
-artifact-version: "1.4"
+artifact-version: "1.5"
 status: living
-truth-level: verified
+truth-level: to-review
 created: 2026-07-03
-updated: 2026-08-21
+updated: 2026-12-12
 owner: operator
 source: human+ai
 data-class: public
@@ -21,7 +21,7 @@ related:
 run to date (Rovo, a `spike`), which surfaced five defects since
 fixed in spec. Every fix, and every capability added since (communication
 style enforcement, the broadened input taxonomy, the domain-configurable
-stakeholder register, and fast-track mode) has only been validated by
+stakeholder register, and maturity paths) has only been validated by
 simulated invocation — running skill instructions verbatim against
 synthetic scenarios. None of it has been re-confirmed on a live engine. This
 checklist is the operator's run sheet for closing that gap once the
@@ -30,15 +30,15 @@ Confluence instantiation and Rovo deployment
 
 ## How to use this
 
-Run one full pipeline (Stage 01 → Stage 06) per refinable type, in both
-modes where the row says "both modes," recording pass/fail and any defect
+Run one full pipeline (Stage 01 → Stage 06) per refinable type, on both
+the Scaffold and Refine paths where the row has both columns, recording pass/fail and any defect
 found. A defect found here becomes a revision pass, the same pattern used for
 the first on-engine run — log it in a new decision-log entry, fix the spec, and re-run
 this same row.
 
 ## Per-type run matrix
 
-| Type | Full-interactive run | Fast-track run | Notes |
+| Type | Scaffold run | Refine run | Notes |
 |---|---|---|---|
 | `portfolio_epic` | [ ] | [ ] | No parent in scope (Stage 06 skips linkage) — confirm the skip is clean, not a silent no-op. New type (added 2026-07-07); schema is `to-review` — weight this row and `bug` highest alongside `spike`. |
 | `solution_epic` | [ ] | [ ] | Parent = portfolio epic (as of 2026-07-07 — previously no parent); confirm candidate query returns real portfolio epics, and that skip (no parent yet) still works cleanly for the operator's transition period before portfolio epics exist in the target project. |
@@ -56,24 +56,28 @@ this same row.
       public-mirror redaction placeholder).
 - [ ] **Schema loading** — Stage 01 loads the correct schema for the type,
       matching the registry field-for-field.
-- [ ] **Type auto-detection** (fast-track run only) — agent's proposed type
-      and rationale appear before the user's confirm/override.
-- [ ] **Fast-track mode proposal** (fast-track run only) — rationale for
-      which fields look extractable appears before the user's mode choice;
-      full-interactive run confirms the agent defaults there absent
-      structured material.
+- [ ] **On-screen anchor** — the open Outlook thread or Teams meeting
+      summary is read and cited before anything is asked.
+- [ ] **Type and path proposal** — the agent's proposed type and maturity
+      path, with rationale, appear in one intake confirm before the user's
+      confirm/override.
 - [ ] **Stakeholder-register grounding check** — Stage 01 correctly reports
       grounded or ungrounded for the domain in use.
-- [ ] **Field cadence, full-interactive** — every field walked one at a time
-      with individual confirmation.
-- [ ] **Field cadence, fast-track** — extracted fields appear at the
-      consolidated Stage 03–05 checkpoint with source citations; unextractable
-      fields fall back to one-at-a-time.
-- [ ] **Hard carve-outs held in fast-track** — stakeholder sweep (Stage 02),
-      coalition/conflict-axis annotation (Stage 03), and due-date elicitation
-      (Stage 04) all ran interactively, not extracted — check the transcript
-      directly for this; it is the one behavior most worth catching a
-      regression in.
+- [ ] **One checkpoint** — drafted fields appear with citations at the
+      path checkpoint (scaffold review or draft review), with facts,
+      assumptions, and unknowns separate; no other approval stops occur
+      except exception interrupts (and the framing review for epics on
+      Refine).
+- [ ] **Named confirms held** — the due date (and, for Feature and above,
+      the stakeholder sweep and coalition/conflict-axis annotation) each
+      got their own answer, not a blanket accept. Check the transcript
+      directly; it is the behavior most worth catching a regression in.
+- [ ] **Scaffold commit** — required fields all present, open questions
+      only where allowed, `refine-scaffolded-item` applied, and the
+      open-questions comment added.
+- [ ] **Explore** (one extra run) — placement note produced, nothing
+      written to Jira, a documentarian handoff offered when the need is a
+      document.
 - [ ] **Communication style** — spot-check drafted text (problem statement,
       AC, dry-run preview, transition offer) reads precise/analytical/
       structured/direct, not narrative or hedged.

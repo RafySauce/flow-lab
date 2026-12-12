@@ -2,7 +2,7 @@
 id: work-item-schemas
 title: "Work Item Schemas — Refinable Set (House Extension)"
 type: specification
-artifact-version: "1.9"
+artifact-version: "1.10"
 status: living
 truth-level: to-review
 created: 2026-07-03
@@ -136,6 +136,16 @@ a fabricated field passes this registry's checks exactly as well as a real one.
 A mixed-type set is permitted (a feature's children may legitimately include
 stories, tasks, and a spike); each row loads its own type's schema from below.
 See `../decision-log/2026-07-31-bulk-creation-mode.md`.
+
+## Maturity paths (cross-cutting; house extension, 2026-12-12)
+
+The required-field lists below hold on every path that commits. What changes
+by path is the state each field may be in, not which fields are required.
+On the Scaffold path every required field is present, but some may be
+provisional or hold open questions, written as questions. The canonical
+rules, including which fields may hold what, are in `maturity-paths.md`
+("Field completeness"). A committed scaffold also carries the
+`refine-scaffolded-item` label (WR-11), a Jira label, not a schema field.
 
 ## Hierarchy levels and field capability (cross-cutting; house extension, 2026-08-05)
 

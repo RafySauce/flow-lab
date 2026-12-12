@@ -14,11 +14,11 @@ description: >
 # --- provenance (house layer) ---
 id: workitem-validation
 type: skill
-artifact-version: "1.4"
+artifact-version: "1.5"
 status: living
-truth-level: verified
+truth-level: to-review
 created: 2026-07-03
-updated: 2026-10-09
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -74,8 +74,12 @@ flowchart LR
 ## Method
 
 1. **Completeness scan.** Walk the schema's required-field list for the
-   selected type; every field must be non-empty and non-placeholder. A missing
-   field is a halt, never a silent skip. **Research-confidence disclosure:**
+   selected type; every field must be non-empty and non-placeholder, in a
+   state the selected maturity path accepts. On Refine every field is
+   drafted. On Scaffold, a provisional value or an open question written as
+   a question counts as present, but only in the fields the maturity-paths
+   rules allow it in (`../../icp-flows/ai-refinement/reference/maturity-paths.md`).
+   A missing field is a halt, never a silent skip. **Research-confidence disclosure:**
    for any required field grounded in Stage 01's supporting-context research,
    check the backing document's `research_confidence` tag
    (`content_access_verification`,
@@ -174,6 +178,7 @@ A single output of this skill is acceptable when:
 
 ## Changelog
 
+- **1.5** (2026-12-12) — Maturity paths (ai-refinement HUB 1.28): the completeness scan checks each required field against the selected path's accepted states, so a Scaffold's provisional values and open questions pass only in the fields that allow them. `truth-level` moves from `verified` to `to-review`. See `icp-flows/ai-refinement/decision-log/2026-12-12-maturity-paths-supersede-fast-track.md`.
 - **1.4** (2026-08-05) — Method step 1's completeness scan gains a
   research-confidence disclosure: any required field grounded in a document
   Stage 01 tagged `excerpt-only` or `inaccessible`

@@ -2,7 +2,7 @@
 id: ai-refinement-hybrid
 title: "AI Refinement — Hybrid Definition (Markdown + YAML)"
 type: clipping
-artifact-version: "1.9"
+artifact-version: "1.10"
 status: living
 truth-level: to-review
 created: 2026-07-03
@@ -369,10 +369,8 @@ house_amendments:
       with a stated item count, a per-row type reading, and the reasoning;
       it is never selected on the user's behalf, and the user may force
       single-item refinement regardless. Bulk creation mode is a separate
-      axis from fast-track, not a widening of it: fast-track governs how
-      deeply one item is elicited, bulk governs how many items one pass
-      produces, and the two compose when the supplied context is rich
-      enough. Because a single approval creates many items at once, bulk
+      axis from maturity: maturity governs how far one item is taken,
+      bulk governs how many items one pass produces, and the two compose. Because a single approval creates many items at once, bulk
       mode never runs without an explicit acknowledgment that is separate
       from and additional to Stage 01's general responsibility notice, and
       separate from the mode selection itself — the user answers the mode

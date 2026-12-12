@@ -2,11 +2,11 @@
 id: session-continuation-handoff
 title: "Session-Continuation Handoff — Resuming AI Refinement in a Fresh Session"
 type: specification
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
-truth-level: verified
+truth-level: to-review
 created: 2026-08-05
-updated: 2026-10-09
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -64,7 +64,7 @@ context, e.g. Confluence space / chat>)
 
 ## State
 
-**Session mode:** <full-interactive | fast-track | bulk creation>. Work-item
+**Session mode:** maturity path <Explore | Scaffold | Refine | Commit>; cadence <checkpoint | step-through>; <single-item | bulk creation>. Work-item
 type(s) in play: <type(s)>. Stakeholder register loaded: <yes/no, domain>.
 
 **Completed this session** — one line per item already committed:
