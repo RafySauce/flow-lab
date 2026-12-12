@@ -4,11 +4,11 @@ title: "Stage 01 — Service Framing & Source Binding"
 type: stage-context
 stage: 1
 review-intensity: heavy
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: to-review
 created: 2026-08-01
-updated: 2026-08-01
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -29,17 +29,15 @@ happen together.
 
 ## Inputs
 
-| Input | Source | Required |
-|---|---|---|
-| Trigger phrase ("Run STATIK", "design a Kanban system for this service", "I want to introduce Kanban here") | Service owner / delivery manager / coach | Yes |
-| Service name and one-sentence description of what it delivers | Operator | Yes |
-| Source mode declaration — live Jira, Jira export, live ServiceNow, ServiceNow export, or conversation-only | Operator | Yes |
-| Jira board / project key / saved filter identifying the service's work | Operator | Only in live-Jira mode |
-| Export file with the columns listed in `reference/board-evidence-requirements.md` §2 | Operator | Only in Jira export mode |
-| ServiceNow table (`incident`, `sc_request`/`sc_req_item`, or a named custom table) and encoded query/view identifying the service's work | Operator | Only in live-ServiceNow mode |
-| ServiceNow export file with the columns listed in `reference/board-evidence-requirements.md` §7 | Operator | Only in ServiceNow export mode |
-| Existing service definition, SLA, or OLA documentation | Confluence or operator paste | No — recorded as a gap if absent |
-| Names of the customer groups the service delivers to | Operator | Yes |
+- Trigger phrase ("Run STATIK", "design a Kanban system for this service", "I want to introduce Kanban here"). Source: Service owner / delivery manager / coach. Required: Yes.
+- Service name and one-sentence description of what it delivers. Source: Operator. Required: Yes.
+- Source mode declaration — live Jira, Jira export, live ServiceNow, ServiceNow export, or conversation-only. Source: Operator. Required: Yes.
+- Jira board / project key / saved filter identifying the service's work. Source: Operator. Required: Only in live-Jira mode.
+- Export file with the columns listed in `reference/board-evidence-requirements.md` §2. Source: Operator. Required: Only in Jira export mode.
+- ServiceNow table (`incident`, `sc_request`/`sc_req_item`, or a named custom table) and encoded query/view identifying the service's work. Source: Operator. Required: Only in live-ServiceNow mode.
+- ServiceNow export file with the columns listed in `reference/board-evidence-requirements.md` §7. Source: Operator. Required: Only in ServiceNow export mode.
+- Existing service definition, SLA, or OLA documentation. Source: Confluence or operator paste. Required: No — recorded as a gap if absent.
+- Names of the customer groups the service delivers to. Source: Operator. Required: Yes.
 
 ## Process
 
@@ -105,13 +103,11 @@ happen together.
 
 ## Outputs
 
-| Artifact | Shape | Lands in |
-|---|---|---|
-| Service frame | Service name, one-sentence delivery statement, and a table of customer groups each tagged `recipient` or `dependant` with what they come for | `work/01-service-frame.md` |
-| Fitness criteria set | 3–7 criteria, each with: the criterion, the customer group holding it, the axis (lead time / predictability / quality / safety / regulatory), and how it could be measured — or `unmeasurable` with the reason | `work/01-fitness-criteria.md` |
-| Bound item set + field-availability report | `jira-portfolio-ingest`'s or `servicenow-ticket-ingest`'s canonical outputs (identical shape), unmodified, tagged with the source system bound | `work/01-bound-set.md` |
-| History-availability finding | One of `full transition history` / `created and resolved only` / `not checked` / `n-a (conversation-only)`, with what was checked | `work/01-history-availability.md` |
-| Mode declaration | A table, one row per STATIK step 1–8: step, `evidence-grounded` or `conversation-only`, and the one-line reason (which floor was met or missed) | `work/01-mode-declaration.md` |
+- Service frame. Shape: Service name, one-sentence delivery statement, and a table of customer groups each tagged `recipient` or `dependant` with what they come for. Lands in: `work/01-service-frame.md`.
+- Fitness criteria set. Shape: 3–7 criteria, each with: the criterion, the customer group holding it, the axis (lead time / predictability / quality / safety / regulatory), and how it could be measured — or `unmeasurable` with the reason. Lands in: `work/01-fitness-criteria.md`.
+- Bound item set + field-availability report. Shape: `jira-portfolio-ingest`'s or `servicenow-ticket-ingest`'s canonical outputs (identical shape), unmodified, tagged with the source system bound. Lands in: `work/01-bound-set.md`.
+- History-availability finding. Shape: One of `full transition history` / `created and resolved only` / `not checked` / `n-a (conversation-only)`, with what was checked. Lands in: `work/01-history-availability.md`.
+- Mode declaration. Shape: A table, one row per STATIK step 1–8: step, `evidence-grounded` or `conversation-only`, and the one-line reason (which floor was met or missed). Lands in: `work/01-mode-declaration.md`.
 
 ## Verify
 

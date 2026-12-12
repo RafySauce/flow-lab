@@ -4,11 +4,11 @@ title: "Stage 04 — Capability Analysis"
 type: stage-context
 stage: 4
 review-intensity: light
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-08-01
-updated: 2026-08-01
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -30,15 +30,13 @@ couple of weeks" meets the record.
 
 ## Inputs
 
-| Input | Source | Required |
-|---|---|---|
-| Work item type set, with `below floor` and `unmeasured` marks | `work/03-work-item-types.md` | Yes |
-| Demand profile per type | `work/03-demand-profile.md` | Yes |
-| Customer expectation per type | `work/03-expectations.md` | Yes |
-| Amended fitness criteria | `work/01-fitness-criteria.md` + `work/02-criteria-amendments.md` | Yes |
-| History-availability finding | `work/01-history-availability.md` | Yes |
-| Bound item set | `work/01-bound-set.md` | Only in evidence-grounded mode |
-| Mode declaration (step 4 row) | `work/01-mode-declaration.md` | Yes |
+- Work item type set, with `below floor` and `unmeasured` marks. Source: `work/03-work-item-types.md`. Required: Yes.
+- Demand profile per type. Source: `work/03-demand-profile.md`. Required: Yes.
+- Customer expectation per type. Source: `work/03-expectations.md`. Required: Yes.
+- Amended fitness criteria. Source: `work/01-fitness-criteria.md` + `work/02-criteria-amendments.md`. Required: Yes.
+- History-availability finding. Source: `work/01-history-availability.md`. Required: Yes.
+- Bound item set. Source: `work/01-bound-set.md`. Required: Only in evidence-grounded mode.
+- Mode declaration (step 4 row). Source: `work/01-mode-declaration.md`. Required: Yes.
 
 ## Process
 
@@ -100,13 +98,11 @@ couple of weeks" meets the record.
 
 ## Outputs
 
-| Artifact | Shape | Lands in |
-|---|---|---|
-| Capability profile per type | Lead-time percentiles (50/85/95) or labelled observations; throughput; arrival-vs-throughput comparison; predictability ratio; due-date performance or `unavailable`; observation count and window | `work/04-capability-profile.md` |
-| Per-state residency | Working/waiting time per state per type, and flow efficiency — or an explicit `unavailable` block naming what was lost and why | `work/04-state-residency.md` |
-| Fitness verdict table | One row per fitness criterion per type: criterion, expectation, measured figure, `meets`/`misses`/`unmeasurable` | `work/04-fitness-verdicts.md` |
-| Measurement-basis declaration | The start point used (creation), the window, and the flag for recomputation if Stage 05 sets a different commitment point | `work/04-measurement-basis.md` |
-| Type-split candidates | Types with bimodal distributions, with the evidence, as candidate loop-backs to Stage 03 | `work/04-split-candidates.md` |
+- Capability profile per type. Shape: Lead-time percentiles (50/85/95) or labelled observations; throughput; arrival-vs-throughput comparison; predictability ratio; due-date performance or `unavailable`; observation count and window. Lands in: `work/04-capability-profile.md`.
+- Per-state residency. Shape: Working/waiting time per state per type, and flow efficiency — or an explicit `unavailable` block naming what was lost and why. Lands in: `work/04-state-residency.md`.
+- Fitness verdict table. Shape: One row per fitness criterion per type: criterion, expectation, measured figure, `meets`/`misses`/`unmeasurable`. Lands in: `work/04-fitness-verdicts.md`.
+- Measurement-basis declaration. Shape: The start point used (creation), the window, and the flag for recomputation if Stage 05 sets a different commitment point. Lands in: `work/04-measurement-basis.md`.
+- Type-split candidates. Shape: Types with bimodal distributions, with the evidence, as candidate loop-backs to Stage 03. Lands in: `work/04-split-candidates.md`.
 
 ## Verify
 

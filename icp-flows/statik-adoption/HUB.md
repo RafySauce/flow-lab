@@ -2,11 +2,11 @@
 id: statik-adoption
 title: "STATIK Adoption — Evidence-Grounded Kanban System Design"
 type: flowspace
-artifact-version: "1.3"
+artifact-version: "1.4"
 status: living
 truth-level: to-review
 created: 2026-08-01
-updated: 2026-08-05
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -86,16 +86,14 @@ flowchart LR
 
 ## Stage table
 
-| # | Stage | Review intensity | Max data-class | Sanctioned engines | Layer-3 |
-|---|---|---|---|---|---|
-| 1 | Service Framing & Source Binding | heavy | internal | Rovo, Copilot | `jira-portfolio-ingest` (verified, `produced-skills/`) or `servicenow-ticket-ingest` (verified — 1.1, `produced-skills/`) for board/ticket binding + inline service framing and fitness-criteria elicitation |
-| 2 | Sources of Dissatisfaction | heavy¹ | internal | Rovo, Copilot | `fitness-and-dissatisfaction-profiler` (verified, `produced-skills/`) |
-| 3 | Demand Analysis | light | internal | Rovo, Copilot | `demand-profiler` (verified, `produced-skills/`) |
-| 4 | Capability Analysis | light | internal | Rovo, Copilot | `flow-capability-analyzer` (verified, `produced-skills/`) |
-| 5 | Workflow Modeling | heavy² | internal | Rovo, Copilot | `workflow-modeler` (verified, `produced-skills/`) |
-| 6 | Classes of Service | light | internal | Rovo, Copilot | `class-of-service-designer` (verified, `produced-skills/`) |
-| 7 | Kanban System Design | light | internal | Rovo, Copilot | `kanban-system-designer` (verified, `produced-skills/`) |
-| 8 | Socialization & Rollout | heavy | internal | Rovo, Copilot | inline (one-off) — structure in `reference/rollout-and-socialization-guide.md` |
+- **Stage 1: Service Framing & Source Binding.** Review intensity: heavy. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `jira-portfolio-ingest` (verified, `produced-skills/`) or `servicenow-ticket-ingest` (verified — 1.1, `produced-skills/`) for board/ticket binding + inline service framing and fitness-criteria elicitation.
+- **Stage 2: Sources of Dissatisfaction.** Review intensity: heavy¹. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `fitness-and-dissatisfaction-profiler` (verified, `produced-skills/`).
+- **Stage 3: Demand Analysis.** Review intensity: light. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `demand-profiler` (verified, `produced-skills/`).
+- **Stage 4: Capability Analysis.** Review intensity: light. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `flow-capability-analyzer` (verified, `produced-skills/`).
+- **Stage 5: Workflow Modeling.** Review intensity: heavy². Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `workflow-modeler` (verified, `produced-skills/`).
+- **Stage 6: Classes of Service.** Review intensity: light. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `class-of-service-designer` (verified, `produced-skills/`).
+- **Stage 7: Kanban System Design.** Review intensity: light. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `kanban-system-designer` (verified, `produced-skills/`).
+- **Stage 8: Socialization & Rollout.** Review intensity: heavy. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: inline (one-off) — structure in `reference/rollout-and-socialization-guide.md`.
 
 ¹ **Breaks the U-curve default with cause.** Every fitness criterion the rest of
 the flow measures against originates here. A missed source of dissatisfaction is
@@ -107,17 +105,65 @@ call that silently redefines every lead-time number Stage 04 produced, and no
 downstream stage can detect that it was set wrong. The board's configured
 statuses are one team's historical guess at the workflow, not the workflow.
 
+## Workflow-wide requirements
+
+These rules apply across stages. Whatever runs this flow carries every
+entry for the whole run, from where it is set to where it is checked. A
+skipped entry is a defect, even when the stage file that applies it was not
+retrieved.
+
+- **WR-01 One service per run.** Each run designs the system for one named
+  service. A bound board that serves more than one service halts the run,
+  because two services are two runs. Set and checked: Stage 01.
+- **WR-02 Board evidence proposes, humans ratify.** Every board-derived
+  finding arrives as a proposal with its derivation shown. A human accepts,
+  amends or rejects it before it becomes a design input. Issue types are not
+  work item types, statuses are not activities, and priority is not a class
+  of service. Applies: Stages 03 to 07.
+- **WR-03 Mode declaration travels.** Stage 01 declares, per STATIK step,
+  whether that step is evidence-grounded or conversation-only. No later
+  stage claims empirical support the declaration does not give it. Set:
+  Stage 01. Checked: every stage's Verify.
+- **WR-04 Data class and attribution.** Internal at most, screened at Stage
+  01. Dissatisfaction is attributed to a source, never to a person, and
+  internal and external sources are kept separate. Set: Stage 01. Applies:
+  Stage 02 onward.
+- **WR-05 Evidence floors.** Report a lead-time distribution only with at
+  least 30 completed items of that type, and demand only across at least
+  one full arrival cycle. Below a floor, report observations, labelled as
+  such. Source: `reference/board-evidence-requirements.md`. Applies: Stages
+  03 and 04.
+- **WR-06 Evidence trace.** Every design element names the finding that
+  motivated it, or is flagged `convention — no evidence trace`. Set: Stage
+  07. Source: `reference/kanban-system-design-canvas.md`.
+- **WR-07 Loop back, don't patch.** A loop-back re-runs the target stage
+  and every stage after it. Superseded output stays in the run record with
+  the reason it was superseded. Source: Iteration, below.
+- **WR-08 Read-only.** The flow writes to no external system. A human
+  configures the board and publishes the design. Applies: every stage.
+- **WR-09 Done means agreed.** A run ends when the stakeholders agree to the
+  design at Stage 08, not when the design is drawn.
+
+## Runtime block
+
+- **Workflow requires:** WR-01 to WR-09 above.
+- **Profile requires:** none. The service and its board are named per run.
+- **Profile uses:** `jira-projects`, `team-code`, `cadence`,
+  `checkpoint-style`, `output-prefs`. These are read if present and never
+  asked for. A profile value never binds a board without the user's
+  confirmation.
+- **Harvest profile:** not adopted. Stage 01 binds sources through
+  `jira-portfolio-ingest` or `servicenow-ticket-ingest`.
+
 ## Iteration
 
 STATIK is explicitly iterative — later steps routinely invalidate earlier ones,
 and that is the method working, not the flow failing. Three loop-backs are
 expected often enough to be named rather than discovered:
 
-| From | Back to | Trigger |
-|---|---|---|
-| 4 | 3 | Capability analysis shows a "type" has two clearly different lead-time distributions — it was really two types |
-| 5 | 4 | The ratified commitment point differs from the one Stage 04 assumed, so every lead-time figure needs recomputing from the new start |
-| 6 | 2 | A dissatisfaction source has no class of service that would address it — the elicitation missed something, or the source is not about flow at all |
+- **4.** Back to: 3. Trigger: Capability analysis shows a "type" has two clearly different lead-time distributions — it was really two types.
+- **5.** Back to: 4. Trigger: The ratified commitment point differs from the one Stage 04 assumed, so every lead-time figure needs recomputing from the new start.
+- **6.** Back to: 2. Trigger: A dissatisfaction source has no class of service that would address it — the elicitation missed something, or the source is not about flow at all.
 
 A loop-back re-runs the target stage and every stage after it. It does **not**
 silently patch the earlier stage's output in place: the superseded version stays
@@ -199,15 +245,13 @@ end-to-end live-test pass. Still open: no on-engine invocation for any of
 the six, and this flowspace design itself remains `to-review`. Evidence:
 `skill-foundry/decision-log/2026-08-01-statik-adoption-skill-batch-promotion.md`.
 
-| Skill | Primer brief | Target stage | Status |
-|---|---|---|---|
-| `fitness-and-dissatisfaction-profiler` | `sp-fitness-and-dissatisfaction-profiler` | 1–2 | verified — 1.0; gated 2026-08-01 on a simulated run; on-engine test pending |
-| `demand-profiler` | `sp-demand-profiler` | 3 | verified — 1.0; gated 2026-08-01 on a simulated run; on-engine test pending |
-| `flow-capability-analyzer` | `sp-flow-capability-analyzer` | 4 | verified — 1.0; gated 2026-08-01 on a simulated run; on-engine test pending |
-| `workflow-modeler` | `sp-workflow-modeler` | 5 | verified — 1.0; gated 2026-08-01 on a simulated run; on-engine test pending |
-| `class-of-service-designer` | `sp-class-of-service-designer` | 6 | verified — 1.0; gated 2026-08-01 on a simulated run; on-engine test pending |
-| `kanban-system-designer` | `sp-kanban-system-designer` | 7 | verified — 1.0; gated 2026-08-01 on a simulated run; on-engine test pending |
-| `servicenow-ticket-ingest` | `sp-servicenow-ticket-ingest` | 1 (ServiceNow-tracked services) | verified — 1.1; built and gated 2026-08-01 on a simulated run, re-promoted 2026-10-28 on operator instruction (`flow-foundry/decision-log/2026-10-28-operator-re-promotion.md`); on-engine test pending |
+- **`fitness-and-dissatisfaction-profiler`.** Primer brief: `sp-fitness-and-dissatisfaction-profiler`. Target stage: 1–2. Status: verified — 1.0; gated 2026-08-01 on a simulated run; on-engine test pending.
+- **`demand-profiler`.** Primer brief: `sp-demand-profiler`. Target stage: 3. Status: verified — 1.0; gated 2026-08-01 on a simulated run; on-engine test pending.
+- **`flow-capability-analyzer`.** Primer brief: `sp-flow-capability-analyzer`. Target stage: 4. Status: verified — 1.0; gated 2026-08-01 on a simulated run; on-engine test pending.
+- **`workflow-modeler`.** Primer brief: `sp-workflow-modeler`. Target stage: 5. Status: verified — 1.0; gated 2026-08-01 on a simulated run; on-engine test pending.
+- **`class-of-service-designer`.** Primer brief: `sp-class-of-service-designer`. Target stage: 6. Status: verified — 1.0; gated 2026-08-01 on a simulated run; on-engine test pending.
+- **`kanban-system-designer`.** Primer brief: `sp-kanban-system-designer`. Target stage: 7. Status: verified — 1.0; gated 2026-08-01 on a simulated run; on-engine test pending.
+- **`servicenow-ticket-ingest`.** Primer brief: `sp-servicenow-ticket-ingest`. Target stage: 1 (ServiceNow-tracked services). Status: verified — 1.1; built and gated 2026-08-01 on a simulated run, re-promoted 2026-10-28 on operator instruction (`flow-foundry/decision-log/2026-10-28-operator-re-promotion.md`); on-engine test pending.
 
 **ServiceNow ingest — built and promoted 2026-08-01.** Stage 01 now accepts
 a live-ServiceNow or export source mode (`reference/board-evidence-requirements.md`

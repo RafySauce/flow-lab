@@ -4,11 +4,11 @@ title: "Stage 07 — Kanban System Design"
 type: stage-context
 stage: 7
 review-intensity: light
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-08-01
-updated: 2026-08-01
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -34,15 +34,13 @@ able to defend it when challenged.
 
 ## Inputs
 
-| Input | Source | Required |
-|---|---|---|
-| Workflow model, activity/queue marks, commitment and delivery points | `work/05-workflow-model.md`, `work/05-commitment-point.md`, `work/05-delivery-point.md` | Yes |
-| Class of service set and per-class policies | `work/06-classes-of-service.md`, `work/06-class-policies.md` | Yes |
-| Capacity allocation proposal | `work/06-capacity-allocation.md` | Yes |
-| Capability profile and per-state residency | `work/04-capability-profile.md`, `work/04-state-residency.md` | Yes |
-| Demand profile per type, incl. arrival variability | `work/03-demand-profile.md` | Yes |
-| Both dissatisfaction sets | `work/02-dissatisfaction-*.md` | Yes |
-| Fitness verdicts | `work/04-fitness-verdicts.md` | Yes |
+- Workflow model, activity/queue marks, commitment and delivery points. Source: `work/05-workflow-model.md`, `work/05-commitment-point.md`, `work/05-delivery-point.md`. Required: Yes.
+- Class of service set and per-class policies. Source: `work/06-classes-of-service.md`, `work/06-class-policies.md`. Required: Yes.
+- Capacity allocation proposal. Source: `work/06-capacity-allocation.md`. Required: Yes.
+- Capability profile and per-state residency. Source: `work/04-capability-profile.md`, `work/04-state-residency.md`. Required: Yes.
+- Demand profile per type, incl. arrival variability. Source: `work/03-demand-profile.md`. Required: Yes.
+- Both dissatisfaction sets. Source: `work/02-dissatisfaction-*.md`. Required: Yes.
+- Fitness verdicts. Source: `work/04-fitness-verdicts.md`. Required: Yes.
 
 ## Process
 
@@ -112,16 +110,14 @@ able to defend it when challenged.
 
 ## Outputs
 
-| Artifact | Shape | Lands in |
-|---|---|---|
-| Board design | Columns in order, each marked activity/queue/buffer, with the commitment and delivery points marked and the options queue upstream | `work/07-board-design.md` |
-| WIP limits | Per column: limit, derivation figures, and `derived` or `starting point — to be tuned` | `work/07-wip-limits.md` |
-| Ticket design | Card fields with the per-state pull decision each supports | `work/07-ticket-design.md` |
-| Explicit policies | Per-column definition of done and pull criteria; blocked-item policy; class policies; capacity allocation | `work/07-policies.md` |
-| Cadence design | Per cadence: purpose, frequency, roles, and the decision it is empowered to make | `work/07-cadences.md` |
-| Metric set | Per metric: what it shows, the fitness criterion it tracks, and where it is reviewed | `work/07-metrics.md` |
-| Evidence trace table | Every design element with the specific finding motivating it, or flagged `convention — no evidence trace` | `work/07-evidence-trace.md` |
-| Unaddressed dissatisfaction list | Recorded dissatisfactions no design element addresses | `work/07-unaddressed.md` |
+- Board design. Shape: Columns in order, each marked activity/queue/buffer, with the commitment and delivery points marked and the options queue upstream. Lands in: `work/07-board-design.md`.
+- WIP limits. Shape: Per column: limit, derivation figures, and `derived` or `starting point — to be tuned`. Lands in: `work/07-wip-limits.md`.
+- Ticket design. Shape: Card fields with the per-state pull decision each supports. Lands in: `work/07-ticket-design.md`.
+- Explicit policies. Shape: Per-column definition of done and pull criteria; blocked-item policy; class policies; capacity allocation. Lands in: `work/07-policies.md`.
+- Cadence design. Shape: Per cadence: purpose, frequency, roles, and the decision it is empowered to make. Lands in: `work/07-cadences.md`.
+- Metric set. Shape: Per metric: what it shows, the fitness criterion it tracks, and where it is reviewed. Lands in: `work/07-metrics.md`.
+- Evidence trace table. Shape: Every design element with the specific finding motivating it, or flagged `convention — no evidence trace`. Lands in: `work/07-evidence-trace.md`.
+- Unaddressed dissatisfaction list. Shape: Recorded dissatisfactions no design element addresses. Lands in: `work/07-unaddressed.md`.
 
 ## Verify
 

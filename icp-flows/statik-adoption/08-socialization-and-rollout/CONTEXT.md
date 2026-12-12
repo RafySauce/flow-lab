@@ -4,11 +4,11 @@ title: "Stage 08 — Socialization & Rollout"
 type: stage-context
 stage: 8
 review-intensity: heavy
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-08-01
-updated: 2026-08-01
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -38,15 +38,13 @@ agree.
 
 ## Inputs
 
-| Input | Source | Required |
-|---|---|---|
-| Full system design | `work/07-*.md` (board, limits, ticket, policies, cadences, metrics) | Yes |
-| Evidence trace table | `work/07-evidence-trace.md` | Yes |
-| Both dissatisfaction sets, with sources | `work/02-dissatisfaction-*.md` | Yes |
-| Fitness verdicts | `work/04-fitness-verdicts.md` | Yes |
-| Unaddressed dissatisfaction lists | `work/06-unaddressed.md`, `work/07-unaddressed.md` | Yes |
-| Service frame with customer groups | `work/01-service-frame.md` | Yes |
-| Mode declaration | `work/01-mode-declaration.md` | Yes |
+- Full system design. Source: `work/07-*.md` (board, limits, ticket, policies, cadences, metrics). Required: Yes.
+- Evidence trace table. Source: `work/07-evidence-trace.md`. Required: Yes.
+- Both dissatisfaction sets, with sources. Source: `work/02-dissatisfaction-*.md`. Required: Yes.
+- Fitness verdicts. Source: `work/04-fitness-verdicts.md`. Required: Yes.
+- Unaddressed dissatisfaction lists. Source: `work/06-unaddressed.md`, `work/07-unaddressed.md`. Required: Yes.
+- Service frame with customer groups. Source: `work/01-service-frame.md`. Required: Yes.
+- Mode declaration. Source: `work/01-mode-declaration.md`. Required: Yes.
 
 ## Process
 
@@ -116,14 +114,12 @@ material lives in `reference/rollout-and-socialization-guide.md`.
 
 ## Outputs
 
-| Artifact | Shape | Lands in |
-|---|---|---|
-| Per-group design views | One per stakeholder group: their dissatisfaction, the elements addressing it, what changes for them, evidence basis stated per finding | `work/08-group-views/` |
-| Objection register | Per objection: group, objection, predicted consequence, design element it bears on, classification (evidence / design / interest), and resolution | `work/08-objection-register.md` |
-| Design change record | Every change made, the objection that caused it, and the Stage 07 artifact updated | `work/08-change-record.md` |
-| Agreement record | Per group: the three-part agreement test result, and any named risk with its owner | `work/08-agreement-record.md` |
-| Rollout plan | Day-one scope, configuration owner, first operations review agenda, and the named re-run trigger | `work/08-rollout-plan.md` |
-| Final system design | The Stage 07 artifact set as amended, marked as the agreed version | `work/07-*.md` (updated in place, with the change record as the audit trail) |
+- Per-group design views. Shape: One per stakeholder group: their dissatisfaction, the elements addressing it, what changes for them, evidence basis stated per finding. Lands in: `work/08-group-views/`.
+- Objection register. Shape: Per objection: group, objection, predicted consequence, design element it bears on, classification (evidence / design / interest), and resolution. Lands in: `work/08-objection-register.md`.
+- Design change record. Shape: Every change made, the objection that caused it, and the Stage 07 artifact updated. Lands in: `work/08-change-record.md`.
+- Agreement record. Shape: Per group: the three-part agreement test result, and any named risk with its owner. Lands in: `work/08-agreement-record.md`.
+- Rollout plan. Shape: Day-one scope, configuration owner, first operations review agenda, and the named re-run trigger. Lands in: `work/08-rollout-plan.md`.
+- Final system design. Shape: The Stage 07 artifact set as amended, marked as the agreed version. Lands in: `work/07-*.md` (updated in place, with the change record as the audit trail).
 
 ## Verify
 
