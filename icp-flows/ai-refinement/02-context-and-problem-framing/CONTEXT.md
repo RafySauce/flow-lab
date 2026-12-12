@@ -4,7 +4,7 @@ title: "Stage 02 — Context & Problem Framing"
 type: stage-context
 stage: 2
 review-intensity: heavy
-artifact-version: "1.11"
+artifact-version: "1.12"
 status: living
 truth-level: to-review
 created: 2026-07-03
@@ -34,6 +34,7 @@ related:
 | Screened source material + input-type tag (any of the ten HUB "Common source inputs" types) | Stage 01 | No |
 | Selected creation mode (bulk / single-item) | Stage 01 | Yes |
 | Supporting-context document set (typed + screened) + research record (sought/found/not found) | Stage 01 | No |
+| Context snapshot, when Stage 01 ran `context-harvest` (replaces the two rows above it as the source; this stage searches nothing new, and any need beyond the snapshot is logged under its Unknowns as a snapshot gap) | Stage 01 | No |
 | Work-focus classification (engineering/enhancement, operations, or mixed) + rationale | Stage 01 | No |
 | Stakeholder register (role-types, "what they value most"), if loaded | `../reference/platform-stakeholder-register.md` or the user's own register | If grounded |
 | Stakeholder-register grounding status (grounded / ungrounded) | Stage 01 | Yes |

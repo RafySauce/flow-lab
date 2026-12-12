@@ -4,7 +4,7 @@ title: "Stage 01 — Intake & Guardrails"
 type: stage-context
 stage: 1
 review-intensity: heavy
-artifact-version: "1.20"
+artifact-version: "1.21"
 status: living
 truth-level: to-review
 created: 2026-07-03
@@ -18,6 +18,7 @@ related:
   - "[[ai-refinement]]"
   - "[[ai-refinement-rules]]"
   - "[[supporting-context-research]]"
+  - "[[context-harvest]]"
   - "[[work-item-schemas]]"
   - "[[value-decomposition]]"
   - "[[bulk-child-creation]]"
@@ -139,7 +140,13 @@ is set-shaped and the user accepts bulk creation mode
    proceeds to step 8 as before.
 8. **Supporting-context research.** This is the pipeline's active look for grounding
    documents (`supporting_context_research`, `../reference/ai-refinement-rules.md`).
-   Run it in full from `../reference/supporting-context-research.md`.
+   **Where the engine has the `context-harvest` skill deployed,** run it
+   with this HUB's harvest profile (runtime block) instead of the full
+   text. Its context snapshot is this step's document set and research
+   record: sources map to the document set, Unknowns to the not-found
+   entries, and access levels to `research_confidence` (`live` is
+   `verified`). Stages 02 and 03 then work from the snapshot. Otherwise,
+   run it in full from `../reference/supporting-context-research.md`.
    In brief: prompt for held material, infer the work focus, propose a
    recency-defaulted, read-only research scope that the user confirms before
    any search runs, resolve space keys and probe content access (each

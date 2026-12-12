@@ -167,7 +167,7 @@ house_rules:
     rule: >
       Every item this pipeline commits carries refine-ai-flow-v<version>
       (literal prefix, lowercase; <version> is this flowspace's own
-      artifact-version, e.g. refine-ai-flow-v1.29) as a provenance label,
+      artifact-version, e.g. refine-ai-flow-v1.30) as a provenance label,
       applied at Stage 06 regardless of type or mode. This label needs no
       live query — the version is the flowspace's own, known at session
       start — and it replaces the earlier static refine-ai-built label

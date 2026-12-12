@@ -2,7 +2,7 @@
 id: ai-refinement
 title: "AI-Augmented Refinement — Jira Work Item Pipeline"
 type: flowspace
-artifact-version: "1.29"
+artifact-version: "1.30"
 status: living
 truth-level: to-review
 created: 2026-07-03
@@ -125,7 +125,7 @@ retrieved. The full rule text lives at each entry's source.
 
 - **WR-01 Provenance label.** Every item this flow creates or updates
   carries `refine-ai-flow-v<version>`, where `<version>` is this HUB's
-  `artifact-version` (for this version, `refine-ai-flow-v1.29`). The label
+  `artifact-version` (for this version, `refine-ai-flow-v1.30`). The label
   means "AI-produced, pending team review", and the team removes it when
   their review is done. Every type and every mode, including bulk and
   split-engine runs. Set: Stage 01 (shown at session start). Gated: Stage
@@ -468,6 +468,9 @@ Still open:
   `reference/supporting-context-research.md`, and scope became one field.
   Not run on-engine. Rationale:
   `decision-log/2026-12-12-sharepoint-ready-restructure.md`.
+- **Context harvest (2026-12-12).** Stage 01 step 8 runs `context-harvest`
+  (to-review) where deployed. Not run on-engine. Rationale: skill-foundry
+  decision log, 2026-12-12 context-harvest build.
 - **Hybrid clipping retired (2026-12-12).** Rules now live in
   `reference/ai-refinement-rules.md` and schemas only in
   `reference/work-item-schemas.md`. Rationale:
