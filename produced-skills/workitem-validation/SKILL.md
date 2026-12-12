@@ -14,7 +14,7 @@ description: >
 # --- provenance (house layer) ---
 id: workitem-validation
 type: skill
-artifact-version: "1.5"
+artifact-version: "1.6"
 status: living
 truth-level: to-review
 created: 2026-07-03
@@ -83,7 +83,7 @@ flowchart LR
    for any required field grounded in Stage 01's supporting-context research,
    check the backing document's `research_confidence` tag
    (`content_access_verification`,
-   `../../icp-flows/ai-refinement/reference/ai-refinement-hybrid.md`); any
+   `../../icp-flows/ai-refinement/reference/ai-refinement-rules.md`); any
    `excerpt-only` or `inaccessible` document backing a required field is
    named in the validation report, alongside the field it backs, rather than
    treated as if the grounding were fully verified. This is a disclosure,
@@ -129,7 +129,7 @@ flowchart LR
 
 Reads: Stage 04's refined field set and conflict report (if any), the
 work-item schema from Stage 01, the formatting rules in the flowspace's
-`reference/ai-refinement-hybrid.md`, Stage 01's resolved team_code and
+`reference/ai-refinement-rules.md`, Stage 01's resolved team_code and
 session planning quarter, Stage 01's `research_confidence` tags on the
 supporting-context document set, and `work-item-schemas.md`'s cross-cutting
 note on which types the planning label gates. Grounding rules: the report claims only
@@ -178,6 +178,7 @@ A single output of this skill is acceptable when:
 
 ## Changelog
 
+- **1.6** (2026-12-12) — Rule citations point to `ai-refinement-rules.md`; the hybrid clipping is retired.
 - **1.5** (2026-12-12) — Maturity paths (ai-refinement HUB 1.28): the completeness scan checks each required field against the selected path's accepted states, so a Scaffold's provisional values and open questions pass only in the fields that allow them. `truth-level` moves from `verified` to `to-review`. See `icp-flows/ai-refinement/decision-log/2026-12-12-maturity-paths-supersede-fast-track.md`.
 - **1.4** (2026-08-05) — Method step 1's completeness scan gains a
   research-confidence disclosure: any required field grounded in a document

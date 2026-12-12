@@ -22,7 +22,7 @@ description: >
 # --- provenance (house layer) ---
 id: jira-commit
 type: skill
-artifact-version: "1.13"
+artifact-version: "1.14"
 status: living
 truth-level: to-review
 created: 2026-07-03
@@ -276,8 +276,7 @@ flowchart LR
 Reads: the Stage 05 signed-off payload, Stage 03's classified dependency list,
 Stage 02's stakeholder tags, the hierarchy position from Stage 01, and the
 selected type's schema from the flowspace's `reference/work-item-schemas.md`
-(the authoritative required-field registry — for `solution_epic` and `feature`
-the source clipping remains authoritative on divergence). Grounding rules:
+(the authoritative required-field registry for every type). Grounding rules:
 commit exactly the signed-off payload — any mutation after sign-off invalidates
 the run, except the format translation this skill itself applies at the commit
 boundary (markup only, never content); the field set comes from the registry
@@ -378,6 +377,7 @@ A single output of this skill is acceptable when:
 
 ## Changelog
 
+- **1.14** (2026-12-12) — Registry is the only schema authority (hybrid clipping retired).
 - **1.13** (2026-12-12) — One `scope` field replaces in/out scope (ai-refinement `scope_single_field`).
 - **1.12** (2026-08-21) — `bug` gains two required custom fields, `app_code`
   and `root_cause` (work-item-schemas registry 1.7 → 1.8, operator

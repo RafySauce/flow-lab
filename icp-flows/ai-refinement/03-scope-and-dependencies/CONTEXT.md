@@ -4,7 +4,7 @@ title: "Stage 03 — Scope & Dependencies"
 type: stage-context
 stage: 3
 review-intensity: light
-artifact-version: "1.9"
+artifact-version: "1.10"
 status: living
 truth-level: to-review
 created: 2026-07-03
@@ -118,7 +118,7 @@ across the set, since a bulk set's items frequently depend on each other, and
 the resulting links are created at Stage 06 exactly as in a single-item run.
 
 **Context-budget marker.** Per the `session_budget_checkpoint` house amendment
-(`../reference/ai-refinement-hybrid.md`), self-query and state context-window
+(`../reference/ai-refinement-rules.md`), self-query and state context-window
 usage at this stage's exit: "Stage 03 — context remaining: ~<percent>%."
 Informational only at 50%; an escalating quality-degradation advisory at 60%
 and 70%; past 80%, stop proposing further stages and produce the handoff

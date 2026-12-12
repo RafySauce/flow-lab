@@ -12,7 +12,7 @@ description: >
 # --- provenance (house layer) ---
 id: context-elicitation
 type: skill
-artifact-version: "1.8"
+artifact-version: "1.9"
 status: living
 truth-level: to-review
 created: 2026-07-03
@@ -131,7 +131,7 @@ flowchart LR
    needs this" → "which register entries, specifically?" This is the persona's
    `challenge_incomplete_requirements` behavior, delivered in the persona's
    `communication_style` — precise, analytical, structured, direct, per the
-   house amendment in `../../icp-flows/ai-refinement/reference/ai-refinement-hybrid.md`
+   house amendment in `../../icp-flows/ai-refinement/reference/ai-refinement-rules.md`
    — never hedged or softened past the point of being a clear reframe.
 4. **Draft the fields.** Synthesize into a problem statement (specific, not
    generic); measurable `business_outcomes` if the type is `solution_epic` or
@@ -215,6 +215,7 @@ A single output of this skill is acceptable when:
 
 ## Changelog
 
+- **1.9** (2026-12-12) — Rule citations point to `ai-refinement-rules.md`; the hybrid clipping is retired.
 - **1.8** (2026-12-12) — Maturity paths supersede fast-track mode
   (ai-refinement HUB 1.28). Drafting from the anchor and sources with
   citations is the default on every path; step-through asks one at a time.

@@ -4,7 +4,7 @@ title: "Stage 06 — Jira Commit & Close"
 type: stage-context
 stage: 6
 review-intensity: heavy
-artifact-version: "1.15"
+artifact-version: "1.16"
 status: living
 truth-level: to-review
 created: 2026-07-03
@@ -67,7 +67,7 @@ producing engine.
    same underlying Jira REST operation varies by platform and engine
    integration; a name guessed from convention is a wasted round-trip, not a
    reasonable default. This is the flowspace's `commit_boundary_hardening`
-   house amendment (`../reference/ai-refinement-hybrid.md`).
+   house amendment (`../reference/ai-refinement-rules.md`).
 1. **Field mapping, registry-driven, format-translated, capability-tested** —
    translate the refined field key-value pairs into Jira field IDs, the field
    set read from the selected type's schema in
@@ -93,7 +93,7 @@ producing engine.
      defect; Stage 05's "no bold, no emojis" pass does not translate
      structural markup, so this stage owns the translation. This is the
      flowspace's `format_translation_gate` house amendment
-     (`../reference/ai-refinement-hybrid.md`).
+     (`../reference/ai-refinement-rules.md`).
 2. **Hierarchy linkage — a named confirm, never skipped; batch-scoped in
    bulk mode only.** Resolve parent-child relationships. Parent mapping is default
    behavior for every type this stage commits except `portfolio_epic` (top of
@@ -114,7 +114,7 @@ producing engine.
    the hierarchy, or ask the operator how to restructure — rather than
    surfacing only the raw API error. This is the flowspace's
    `commit_boundary_hardening` house amendment
-   (`../reference/ai-refinement-hybrid.md`).
+   (`../reference/ai-refinement-rules.md`).
 
    **In bulk creation mode** the confirmation is taken once for the batch
    rather than once per item, and validated at the end of the pass rather than
@@ -144,14 +144,14 @@ producing engine.
      after the user's explicit confirmation — never from an unconfirmed
      Stage 01 hierarchy position. This is the flowspace's
      `parent_mapping_confirmation` house amendment
-     (`../reference/ai-refinement-hybrid.md`).
+     (`../reference/ai-refinement-rules.md`).
    - Validate that the parent exists in Jira.
 3. **Dependency linkage** — create Jira issue links for blocking dependencies identified in Stage 03.
 4. **Labeling** — apply the Stage 02 stakeholder tags and Stage 03 coalition /
    conflict-axis annotations as Jira labels (or the instance's designated
    fields), so the item is taggable per the stakeholder register's usage
    rules. Additionally apply the flowspace's `mandatory_labels` house
-   amendment (`../reference/ai-refinement-hybrid.md`): `refine-ai-flow-v
+   amendment (`../reference/ai-refinement-rules.md`): `refine-ai-flow-v
    <version>` (this flowspace's own `artifact-version`, stated by Stage 01
    at session start — no query) on every item, and — for `feature`, `story`,
    `task`, `spike`, `bug` only — the session's resolved
@@ -236,12 +236,12 @@ producing engine.
    commit complete; a gap found here is a defect to fix (a follow-up update
    call), not a note for later. This is the flowspace's
    `commit_boundary_hardening` house amendment
-   (`../reference/ai-refinement-hybrid.md`).
+   (`../reference/ai-refinement-rules.md`).
 8. **Offer status transition** — ask whether to move the item to In Progress
    (or the board's equivalent active status); execute via the engine's native
    Jira capabilities on confirmation, leave the default status on decline.
    This is the flowspace's `post_commit_transition_offer` house amendment
-   (`../reference/ai-refinement-hybrid.md`). In bulk mode the offer is made
+   (`../reference/ai-refinement-rules.md`). In bulk mode the offer is made
    once for the batch, not once per item — still offered once, still no
    transition without an explicit "yes," and a set whose items should start in
    different states is transitioned individually in Jira rather than here.
@@ -253,7 +253,7 @@ producing engine.
    underspecified or fallout item into its own Band ② run, since those are the
    items most likely to need real refinement rather than another batch.
 10. **Context-budget marker** — per the `session_budget_checkpoint` house
-    amendment (`../reference/ai-refinement-hybrid.md`), self-query and state
+    amendment (`../reference/ai-refinement-rules.md`), self-query and state
     context-window usage at this stage's exit (and after every bulk-creation
     sub-batch, per `bulk-child-creation` step 10): "Stage 06 — context
     remaining: ~<percent>%." Informational only at 50%; an escalating

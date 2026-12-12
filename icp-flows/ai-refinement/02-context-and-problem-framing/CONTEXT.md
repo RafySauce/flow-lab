@@ -4,7 +4,7 @@ title: "Stage 02 — Context & Problem Framing"
 type: stage-context
 stage: 2
 review-intensity: heavy
-artifact-version: "1.10"
+artifact-version: "1.11"
 status: living
 truth-level: to-review
 created: 2026-07-03
@@ -154,7 +154,7 @@ An item the pass reports as **underspecified** may be routed into an ordinary
 Band ② run, where this stage applies in full and unchanged.
 
 **Context-budget marker.** Per the `session_budget_checkpoint` house amendment
-(`../reference/ai-refinement-hybrid.md`), self-query and state context-window
+(`../reference/ai-refinement-rules.md`), self-query and state context-window
 usage at this stage's exit: "Stage 02 — context remaining: ~<percent>%."
 Informational only at 50%; an escalating quality-degradation advisory at 60%
 and 70%; past 80%, stop proposing further stages and produce the handoff
