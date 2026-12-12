@@ -2,11 +2,11 @@
 id: accomplishments-digest
 title: "Accomplishments Digest — Multi-Source Performance-Review Prep"
 type: flowspace
-artifact-version: "2.0"
+artifact-version: "2.1"
 status: living
 truth-level: to-review
 created: 2026-07-08
-updated: 2026-10-28
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -68,23 +68,73 @@ flowchart LR
 
 ## Stage table
 
-| # | Stage | Review intensity | Max data-class | Sanctioned engines | Layer-3 |
-|---|---|---|---|---|---|
-| 1 | Frame | heavy | internal | Rovo, Copilot | inline — human judgment + capability probe, no skill |
-| 2 | Gather — Jira | light | internal | Rovo (Copilot if sanctioned) | `jira-accomplishments-gatherer` (verified — 1.1, `produced-skills/`) |
-| 3 | Gather — Confluence & Collaboration | light | internal | Rovo (Copilot if sanctioned) | `confluence-contribution-gatherer` (verified — 1.1, `produced-skills/`) |
-| 4 | Gather — Microsoft 365 | light | internal (after screen) | runtime — any engine sanctioned for Graph | `m365-accomplishments-gatherer` (1.0, to-review, `skill-foundry/review-skills/`) |
-| 5 | Gather — ServiceNow | light | internal | runtime — any engine sanctioned for ServiceNow; export mode on any | `servicenow-accomplishments-gatherer` (1.0, to-review, `skill-foundry/review-skills/`) |
-| 6 | Correlate | heavy | internal | any sanctioned for internal | `accomplishments-correlator` (1.0, to-review, `skill-foundry/review-skills/`) |
-| 7 | Draft | light | internal | any sanctioned for internal | `accomplishments-drafter` (verified 1.0 in `produced-skills/`; 2.0 revision to-review in `skill-foundry/review-skills/`) |
-| 8 | Align & Publish | heavy | internal | Rovo, Copilot | inline — human judgment, no skill |
-| 9 | Word Output (optional) | light | internal | runtime — any that can produce `.docx` | `accomplishments-docx-stylizer` (verified 1.0 in `produced-skills/`; 2.0 revision to-review in `skill-foundry/review-skills/`) |
+- **Stage 1: Frame.** Review intensity: heavy. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: inline — human judgment + capability probe, no skill.
+- **Stage 2: Gather — Jira.** Review intensity: light. Max data-class: internal. Sanctioned engines: Rovo (Copilot if sanctioned). Layer-3: `jira-accomplishments-gatherer` (verified — 1.1, `produced-skills/`).
+- **Stage 3: Gather — Confluence & Collaboration.** Review intensity: light. Max data-class: internal. Sanctioned engines: Rovo (Copilot if sanctioned). Layer-3: `confluence-contribution-gatherer` (verified — 1.1, `produced-skills/`).
+- **Stage 4: Gather — Microsoft 365.** Review intensity: light. Max data-class: internal (after screen). Sanctioned engines: runtime — any engine sanctioned for Graph. Layer-3: `m365-accomplishments-gatherer` (1.0, to-review, `skill-foundry/review-skills/`).
+- **Stage 5: Gather — ServiceNow.** Review intensity: light. Max data-class: internal. Sanctioned engines: runtime — any engine sanctioned for ServiceNow; export mode on any. Layer-3: `servicenow-accomplishments-gatherer` (1.0, to-review, `skill-foundry/review-skills/`).
+- **Stage 6: Correlate.** Review intensity: heavy. Max data-class: internal. Sanctioned engines: any sanctioned for internal. Layer-3: `accomplishments-correlator` (1.0, to-review, `skill-foundry/review-skills/`).
+- **Stage 7: Draft.** Review intensity: light. Max data-class: internal. Sanctioned engines: any sanctioned for internal. Layer-3: `accomplishments-drafter` (verified 1.0 in `produced-skills/`; 2.0 revision to-review in `skill-foundry/review-skills/`).
+- **Stage 8: Align & Publish.** Review intensity: heavy. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: inline — human judgment, no skill.
+- **Stage 9: Word Output (optional).** Review intensity: light. Max data-class: internal. Sanctioned engines: runtime — any that can produce `.docx`. Layer-3: `accomplishments-docx-stylizer` (verified 1.0 in `produced-skills/`; 2.0 revision to-review in `skill-foundry/review-skills/`).
 
 **Engine selection is at runtime (2.0).** No single engine carries the whole
 run. Stage 1 probes what the running engine can reach, and each gather stage
 runs or declares a skip on that basis. Stage 9 checks for `.docx` output
 capability and then asks the engineer: build from the default style, or use
 their own template.
+
+## Workflow-wide requirements
+
+These rules apply across stages. Whatever runs this flow carries every
+entry for the whole run, from where it is set to where it is checked. A
+skipped entry is a defect, even when the stage file that applies it was not
+retrieved.
+
+- **WR-01 Framing brief travels.** Stage 1 sets the period, the audience,
+  the engineer's own top contributions, the sources in scope and the
+  identities, and every later stage reads them from the brief. Set: Stage
+  1. Checked: Stage 8.
+- **WR-02 Exclusion list as filters.** Exclusions are applied as search
+  filters before content is read. HR, medical, personal and compensation
+  threads are always excluded from mail and chat. Every gather digest
+  lists the filters it applied, and the list must match Stage 1's one for
+  one. A missing filter stops the run so Stage 1 can be re-run. Set: Stage
+  1. Checked: Stages 2 to 5, Stage 7 (mechanically), Stage 8 (human read),
+  Stage 9.
+- **WR-03 Data class and screen.** Internal at most after screening. Mail
+  and chat get the strictest screen, and anything above internal halts the
+  run for re-scoping. Never a whole-mailbox sweep. Applies: Stages 4 and 5.
+- **WR-04 Other people.** Colleagues appear only as context (thankers,
+  requesters, collaborators). Never evaluate a colleague, never compare the
+  engineer's volume with peers, and never quote a colleague's words in a way that
+  reads as judging them. Source: the Stage 4 and Stage 5 data boundaries.
+  Applies: every stage that handles evidence.
+- **WR-05 Merge before prose.** The engineer confirms the accomplishment
+  groups before any prose is written. Set: Stage 6. Applies: Stage 7.
+- **WR-06 The engineer's account.** The draft carries the engineer's own
+  read on impact, never a substitute guess. Outcomes are grouped by theme,
+  never one section per tool, and a bare count is never a headline. Applies:
+  Stages 7 and 8.
+- **WR-07 Share only on confirmation.** Nothing is published or shared
+  before the engineer's explicit confirmation at Stage 8. Stage 9 styles
+  only the approved Stage 8 document, never the draft. Set: Stage 8.
+- **WR-08 Declared skips.** A source the engine can't reach is a declared
+  skip in its digest, never a silent gap. Set: Stage 1 (capability probe).
+  Applies: Stages 2 to 5.
+
+## Runtime block
+
+- **Workflow requires:** WR-01 to WR-08 above.
+- **Profile requires:** none. The period and framing are set per run.
+- **Profile uses:** `jira-projects`, `confluence-spaces`, `role`,
+  `cadence` (suggests the review period), `output-prefs`. These are read if
+  present and never asked for. They seed the framing brief, and the
+  engineer confirms it.
+- **Harvest profile:** snapshot format and freshness lines only, per step 3
+  of the context-harvest rollout
+  (`skill-foundry/backlog-skill-starters/sp-context-harvest.md`). The
+  gather stages keep their own boundaries. Not adopted yet.
 
 ## Source-repo
 
@@ -139,15 +189,13 @@ Correlate stage, runtime engine selection, and Word styling as a stage
 skill. It also retires the companion `accomplishments-docx-finisher` flow.
 Rationale: `decision-log/2026-10-27-m365-servicenow-revision.md`.
 
-| Skill | Brief | Target stage | Status |
-|---|---|---|---|
-| `jira-accomplishments-gatherer` | `sp-jira-accomplishments-gatherer` | 2 | verified — 1.1 (chat-session degrade path, 2026-07-27); re-promoted 2026-10-28 on operator instruction (`flow-foundry/decision-log/2026-10-28-operator-re-promotion.md`); deployment pending |
-| `confluence-contribution-gatherer` | `sp-confluence-contribution-gatherer` | 3 | verified — 1.1 (chat-session degrade path, 2026-07-27); re-promoted 2026-10-28 on operator instruction (`flow-foundry/decision-log/2026-10-28-operator-re-promotion.md`); deployment pending |
-| `m365-accomplishments-gatherer` | `sp-m365-accomplishments-gatherer` | 4 | built 1.0 — staged to-review, awaiting gate |
-| `servicenow-accomplishments-gatherer` | `sp-servicenow-accomplishments-gatherer` | 5 | built 1.0 — staged to-review, awaiting gate |
-| `accomplishments-correlator` | `sp-accomplishments-correlator` | 6 | built 1.0 — staged to-review, awaiting gate |
-| `accomplishments-drafter` | `sp-accomplishments-drafter-revision` | 7 | verified 1.0; 2.0 revision staged to-review, awaiting gate (correlation-map input, Operational load) |
-| `accomplishments-docx-stylizer` | `sp-accomplishments-docx-stylizer-revision` | 9 | verified 1.0; 2.0 revision staged to-review, awaiting gate (direct input, build-or-template ask, engine-agnostic) |
+- **`jira-accomplishments-gatherer`.** Brief: `sp-jira-accomplishments-gatherer`. Target stage: 2. Status: verified — 1.1 (chat-session degrade path, 2026-07-27); re-promoted 2026-10-28 on operator instruction (`flow-foundry/decision-log/2026-10-28-operator-re-promotion.md`); deployment pending.
+- **`confluence-contribution-gatherer`.** Brief: `sp-confluence-contribution-gatherer`. Target stage: 3. Status: verified — 1.1 (chat-session degrade path, 2026-07-27); re-promoted 2026-10-28 on operator instruction (`flow-foundry/decision-log/2026-10-28-operator-re-promotion.md`); deployment pending.
+- **`m365-accomplishments-gatherer`.** Brief: `sp-m365-accomplishments-gatherer`. Target stage: 4. Status: built 1.0 — staged to-review, awaiting gate.
+- **`servicenow-accomplishments-gatherer`.** Brief: `sp-servicenow-accomplishments-gatherer`. Target stage: 5. Status: built 1.0 — staged to-review, awaiting gate.
+- **`accomplishments-correlator`.** Brief: `sp-accomplishments-correlator`. Target stage: 6. Status: built 1.0 — staged to-review, awaiting gate.
+- **`accomplishments-drafter`.** Brief: `sp-accomplishments-drafter-revision`. Target stage: 7. Status: verified 1.0; 2.0 revision staged to-review, awaiting gate (correlation-map input, Operational load).
+- **`accomplishments-docx-stylizer`.** Brief: `sp-accomplishments-docx-stylizer-revision`. Target stage: 9. Status: verified 1.0; 2.0 revision staged to-review, awaiting gate (direct input, build-or-template ask, engine-agnostic).
 
 All five skills were built on 2026-10-27 and staged in
 `skill-foundry/review-skills/` at `to-review`; build rationale is in
