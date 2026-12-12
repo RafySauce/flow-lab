@@ -98,8 +98,13 @@ sentence with a fixed prefix and a month stamp:
    - Missing (this flow requires it): `cadence`. Ask once, inline.
    - Stale (over 6 months): `jira-projects`. Still used, and flagged at the
      checkpoint.
-5. A missing required field is asked once, inline, used for this run, and
-   offered as a save at the end. The run never blocks on setup.
+5. For a missing required field, first look in the connectors (for example,
+   the Jira projects the user works in most, or their Confluence spaces).
+   A value found there is shown as a *suggested* value with its source, and
+   the user confirms it in the same reply as the header. Only when no
+   connector has it does the skill ask, once, inline. Either way the value is
+   used for this run and offered as a save at the end. The run never blocks
+   on setup.
 
 ### 4. Save pattern (confirmed by the user, because agents can't write memory)
 
@@ -233,7 +238,7 @@ setup skill using Copilot memory. Decision 2 of the runtime decision brief.
 - Answered 2026-12-12: new memories show up right away, so the skill can
   confirm a save in the same session.
 - Mitigated 2026-12-12: if a read misses a line, the connector look-up in
-  step 3.5 fills the gap with a suggested value. It is still worth one quick
+  read step 5 fills the gap with a suggested value. It is still worth one quick
   test with 10 lines, to see whether Work IQ returns them all.
 - [NEEDS INPUT] Does a multi-line "Remember the following" prompt save one
   memory or one per line? If one, then correcting a key means re-saving the batch.
