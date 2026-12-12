@@ -4,11 +4,11 @@ title: "Stage 02 — Evidence Gathering"
 type: stage-context
 stage: 2
 review-intensity: light
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: to-review
 created: 2026-07-15
-updated: 2026-10-21
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -23,13 +23,11 @@ related:
 
 ## Inputs
 
-| Input | Source | Required |
-|---|---|---|
-| Selected job type + rationale | Stage 01 | Yes |
-| Screened source material references (item keys, space/tree links, feature reference, transcript) | Stage 01 | Yes |
-| Acknowledged responsibility flag | Stage 01 | Yes |
-| Jira project(s) and Confluence space(s) to read | User (confirmed against Stage 01 source references) | Yes |
-| Microsoft 365 sources to read — SharePoint/OneDrive files, Outlook mail, Teams meeting recaps/transcripts, Teams chats and channels | User (confirmed scope, step 0) | If the engine is Copilot with a live connector |
+- Selected job type + rationale. Source: Stage 01. Required: Yes.
+- Screened source material references (item keys, space/tree links, feature reference, transcript). Source: Stage 01. Required: Yes.
+- Acknowledged responsibility flag. Source: Stage 01. Required: Yes.
+- Jira project(s) and Confluence space(s) to read. Source: User (confirmed against Stage 01 source references). Required: Yes.
+- Microsoft 365 sources to read — SharePoint/OneDrive files, Outlook mail, Teams meeting recaps/transcripts, Teams chats and channels. Source: User (confirmed scope, step 0). Required: If the engine is Copilot with a live connector.
 
 ## Process
 
@@ -100,11 +98,9 @@ This stage is read-only on every platform it touches.
 
 ## Outputs
 
-| Output | Consumed by | Format |
-|---|---|---|
-| Evidence dossier (header: job type, confirmed scope, surfaces swept; body: cited entries in the job type's mode shape, each with its source surface) | Stage 03 | structured markdown |
-| Open evidence questions list | Stage 03 | list, each with what's missing and why |
-| Mentioned-Jira-items list with existence confirmed (meeting mode) | Stages 03, 06 | list of keys + summaries |
+- Evidence dossier (header: job type, confirmed scope, surfaces swept; body: cited entries in the job type's mode shape, each with its source surface). Consumed by: Stage 03. Format: structured markdown.
+- Open evidence questions list. Consumed by: Stage 03. Format: list, each with what's missing and why.
+- Mentioned-Jira-items list with existence confirmed (meeting mode). Consumed by: Stages 03, 06. Format: list of keys + summaries.
 
 ## Verify
 

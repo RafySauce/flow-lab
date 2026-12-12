@@ -4,11 +4,11 @@ title: "Stage 04 — Draft & Update"
 type: stage-context
 stage: 4
 review-intensity: light
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
-truth-level: verified
+truth-level: to-review
 created: 2026-07-15
-updated: 2026-07-15
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -26,14 +26,12 @@ related:
 
 ## Inputs
 
-| Input | Source | Required |
-|---|---|---|
-| One work-order line (the current document: action, doc type, template ref, target page, open-section plan, Jira-link plan) | Stage 03 | Yes |
-| Evidence dossier entries the line cites | Stage 02 (via the line's citations) | Yes |
-| Doc-type template for the matched type | `../reference/doc-type-registry.md` | Yes |
-| Open-section marker protocol | `../reference/collaborative-sections-protocol.md` | Yes |
-| Existing page content (update lines) | Confluence (read) | If applicable |
-| Existing diagram source (sad-update lines) | Confluence page / source-repo | If applicable |
+- One work-order line (the current document: action, doc type, template ref, target page, open-section plan, Jira-link plan). Source: Stage 03. Required: Yes.
+- Evidence dossier entries the line cites. Source: Stage 02 (via the line's citations). Required: Yes.
+- Doc-type template for the matched type. Source: `../reference/doc-type-registry.md`. Required: Yes.
+- Open-section marker protocol. Source: `../reference/collaborative-sections-protocol.md`. Required: Yes.
+- Existing page content (update lines). Source: Confluence (read). Required: If applicable.
+- Existing diagram source (sad-update lines). Source: Confluence page / source-repo. Required: If applicable.
 
 ## Process
 
@@ -75,11 +73,9 @@ One pass = one work-order line. Band ③ loops this stage per line.
 
 ## Outputs
 
-| Output | Consumed by | Format |
-|---|---|---|
-| Drafted document (create lines) or section diff (update lines), template-shaped, citations attached | Stage 05 | markdown against the registry template |
-| Open-section marker list (id, owner, what's needed, status: filled/deferred) | Stages 05, 06 | list |
-| Updated diagram source + human-redraw flags (sad-update lines) | Stage 05 | diagram source + list |
+- Drafted document (create lines) or section diff (update lines), template-shaped, citations attached. Consumed by: Stage 05. Format: markdown against the registry template.
+- Open-section marker list (id, owner, what's needed, status: filled/deferred). Consumed by: Stages 05, 06. Format: list.
+- Updated diagram source + human-redraw flags (sad-update lines). Consumed by: Stage 05. Format: diagram source + list.
 
 ## Verify
 
