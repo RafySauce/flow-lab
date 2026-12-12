@@ -4,11 +4,11 @@ title: "Stage 03 — Scope & Dependencies"
 type: stage-context
 stage: 3
 review-intensity: light
-artifact-version: "1.7"
+artifact-version: "1.8"
 status: living
-truth-level: verified
+truth-level: to-review
 created: 2026-07-03
-updated: 2026-10-09
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -43,8 +43,8 @@ related:
 `Layer-3: scope-dependency-mapper` (skill spec in
 `produced-skills/scope-dependency-mapper/`, `verified`)
 
-1. **Define in-scope** — based on the confirmed problem statement, enumerate what this work item explicitly covers.
-2. **Define out-of-scope** — explicitly state what is excluded and why, to prevent scope creep.
+1. **Define the in-scope part** of the one `scope` field (`scope_single_field`) — based on the confirmed problem statement, enumerate what this work item explicitly covers.
+2. **Define the out-of-scope part** of the same field — explicitly state what is excluded and why, to prevent scope creep.
 3. **Identify dependencies** — classify each as:
    - **Blocking** — cannot proceed without resolution
    - **Informational** — awareness needed, no hard block
@@ -103,7 +103,7 @@ batch-draft pass (Band ③). The coalition/conflict-axis annotation runs **once
 for the batch** rather than per item — the set shares a parent and a context,
 so per-item annotation produces N identical tag sets — and applies to every
 item, with a genuinely differing item surfaced individually rather than
-absorbed. Each item's own `in_scope` and `out_of_scope` are drafted from its
+absorbed. Each item's own `scope` (both parts) is drafted from its
 row content under the mode's stop-at-the-evidence rule: a row that carries no
 basis for a scope boundary is reported as underspecified with that field named,
 never filled with a plausible-sounding boundary. Dependency classification runs
@@ -122,8 +122,7 @@ proceeding.
 
 | Output | Consumed by | Format |
 |---|---|---|
-| Confirmed in-scope statement | Stage 04 | Plain text |
-| Confirmed out-of-scope statement | Stage 04 | Plain text |
+| Confirmed `scope` (In scope and Out of scope parts) | Stage 04 | Plain text, two labeled parts |
 | Classified dependency list | Stages 04, 06 | List with type tags |
 | Coalition / conflict-axis annotations (+ decision-owner per triggered axis) | Stages 04, 06 | Tagged list |
 | Risk list (if applicable) | Stage 04 | Plain text |
@@ -132,15 +131,15 @@ proceeding.
 
 ## Verify
 
-Cross-stage trace: the in-scope statement must be derivable from Stage 02's
+Cross-stage trace: the in-scope part must be derivable from Stage 02's
 confirmed problem statement (no scope item without a corresponding problem
 element), and every conflict-axis annotation must involve at least one
 stakeholder from Stage 02's tag list — the failures these catch are scope creep
 past the framed problem and conflict annotations invented without a tagged
 party. Running these checks leaves a one-line result in the run's decision log.
 
-- [ ] In-scope is specific and bounded
-- [ ] Out-of-scope explicitly names at least one exclusion
+- [ ] `scope` has both labeled parts; the in-scope part is specific and bounded
+- [ ] The out-of-scope part explicitly names at least one exclusion
 - [ ] Every dependency is classified (blocking / informational)
 - [ ] Coalition and conflict-axis annotations reference register entries
       (grounded) or the user's direct answer (ungrounded)

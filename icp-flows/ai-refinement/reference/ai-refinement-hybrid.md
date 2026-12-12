@@ -2,16 +2,17 @@
 id: ai-refinement-hybrid
 title: "AI Refinement — Hybrid Definition (Markdown + YAML)"
 type: clipping
-artifact-version: "1.8"
+artifact-version: "1.9"
 status: living
-truth-level: verified
+truth-level: to-review
 created: 2026-07-03
-updated: 2026-10-09
+updated: 2026-12-12
 owner: operator
 source: human+ai
 data-class: public
 related:
   - "[[ai-refinement]]"
+  - "[[ai-refinement-history]]"
 ---
 
 > **Ingest note (house):** foreign starter for the `ai-refinement` flowspace,
@@ -27,78 +28,11 @@ related:
 > the file now carries substantive house-authored content alongside the
 > clipping, `truth-level` moves from `claimed` to `to-review`: the source
 > material itself is still unreviewed, and the amendments are house-authored
-> pending the same operator sign-off as the rest of the flowspace. **1.2**
-> adds a sixth amendment, `mandatory_labels` — unlike the first five, it
-> wasn't discovered through on-engine defect feedback but raised directly by
-> the operator (provenance + planning-quarter traceability); see
-> `decision-log/2026-07-15-provenance-and-planning-labels.md`. **1.3** adds a
-> seventh, `supporting_context_research` — also operator-raised: the pipeline
-> now actively looks for grounding documents (SAD and other relevant
-> documentation, profiled by work focus) instead of only classifying what the
-> user pastes in; see
-> `decision-log/2026-07-21-supporting-context-research.md`. **1.4** revises
-> `mandatory_labels`: the provenance label is no longer the static
-> `refine-ai-built` — it is now `refine-ai-flow-v<version>`, carrying the
-> flowspace's own `artifact-version`, and the amendment now states the
-> label's purpose in the rule itself (a pending-review flag the team removes
-> once their review is complete) rather than leaving it implicit; see
-> `decision-log/2026-07-28-provenance-label-versioning.md`. **1.5** adds an
-> eighth, `bulk_creation_acknowledgment` — also operator-raised: the pipeline
-> now recognizes set-shaped input and offers a bulk creation mode behind a
-> separate, explicit acknowledgment, with anti-fabrication and
-> suggested-work-separation fixed in the rule; see
-> `decision-log/2026-07-31-bulk-creation-mode.md`. `truth-level`
-> returns to `to-review`: the new amendment is house-authored pending
-> operator sign-off. **1.6** revises the seventh amendment,
-> `supporting_context_research`, in place — no new amendment number: the
-> agent's default *proposed* scope now comes from recency (the requesting
-> user's most recently created/touched Confluence spaces and Jira projects,
-> expanded to any spaces/projects tied to people or teams the user names or
-> that appear in supplied material) rather than pure inference; a new
-> engine-conditioned OneDrive/SharePoint surface is proposed when the host
-> engine is Copilot and a live Microsoft Graph/OneDrive connector is
-> present; the user may supply search-term filters (technology stack names,
-> app/system codes, team names, team member names) as an addition to or
-> explicit override of agent-proposed terms; a default 6-month time-frame
-> now bounds document recency unless the user states otherwise; and a parent
-> Confluence page or OneDrive folder entering the session gets a quick
-> one-level relevance pass over its children rather than being treated as
-> self-contained. Confirm-then-hunt discipline is unchanged throughout —
-> these are defaults for the proposal, never an unconfirmed auto-search; see
-> `decision-log/2026-07-31-supporting-context-research-scope-defaults.md`.
-> **1.7** adds three amendments (ninth through eleventh), all drawn from a
-> 2026-08-04 Rovo session retrospective: `content_access_verification`
-> (Confluence space-key resolution plus a research_confidence tag —
-> verified/excerpt-only/inaccessible — on every document the research step
-> touches, since CQL/metadata access and full-body read access are different
-> permission gates the pipeline previously treated as one);
-> `commit_boundary_hardening` (four disciplines at the Stage 06 commit
-> boundary: reading write-API stubs before the first call, validating
-> hierarchy levels against a live project query before setting a parent
-> link, testing each custom field's actual accepted format instead of
-> defaulting to the description fallback, and re-reading the created issue
-> after commit to confirm every required field actually landed); and
-> `session_budget_checkpoint` (an advisory warn-and-offer when estimated
-> context consumption crosses roughly 70% of the platform's window, with a
-> summarized handoff document as the alternative to continuing). All three
-> are operator-raised via the retrospective, not discovered through this
-> repo's own on-engine testing; see
-> `../decision-log/2026-08-05-rovo-session-friction-fixes.md`. `truth-level`
-> returns to `to-review`. **1.8** revises the eleventh amendment,
-> `session_budget_checkpoint`, in place — no new amendment number: a second,
-> independent operator report of the same underlying incident asked for the
-> single 70% trigger to become three escalating thresholds (50/60/70%,
-> informational through quality-degradation advisory) plus a firmer
-> stop-and-split response past 80%, and for every stage boundary to
-> self-report its own context-remaining estimate on a schedule rather than
-> only checking silently in the background. The handoff document's shape
-> also moved out of the amendment's own prose into a dedicated reference
-> artifact, `reference/session-continuation-handoff.md`, matching the
-> existing cross-flow handoff-contract's pattern; and `bulk-child-creation`
-> gains a related but independent fix — sequential creation now splits a set
-> over ten items into sub-batches of at most ten — since the same
-> retrospective's bulk-creation pass also lost track mid-batch. See
-> `../decision-log/2026-08-05-bulk-batch-chunking-and-context-budget-awareness.md`.
+> pending the same operator sign-off as the rest of the flowspace.
+> Version notes 1.2 to 1.8 and the full changelog moved to
+> `ai-refinement-history.md` on 2026-12-12 (text unchanged). **1.9** adds a
+> twelfth amendment, `scope_single_field`, and moves that history out; see
+> `../decision-log/2026-12-12-sharepoint-ready-restructure.md`.
 
 # AI Refinement – Hybrid Definition (Markdown + YAML)
 
@@ -234,7 +168,7 @@ triggers:
 
 ---
 
-## House Amendments (2026-07-03; sixth added 2026-07-15; seventh added 2026-07-21, revised 2026-07-31; eighth added 2026-07-31; ninth through eleventh added 2026-08-05; eleventh revised same day)
+## House Amendments (2026-07-03; sixth added 2026-07-15; seventh added 2026-07-21, revised 2026-07-31; eighth added 2026-07-31; ninth through eleventh added 2026-08-05; eleventh revised same day; twelfth added 2026-12-12)
 
 The first five rules below are house-authored, discovered through the
 flowspace's first on-engine invocation (Rovo) and the resulting
@@ -259,6 +193,9 @@ repo's own on-engine testing — see
 was revised in place the same day, from a second independent operator
 report of the same underlying incident — see
 `../decision-log/2026-08-05-bulk-batch-chunking-and-context-budget-awareness.md`.
+The twelfth (`scope_single_field`) was added 2026-12-12 on operator
+decision, to match a Jira configuration with one scope field — see
+`../decision-log/2026-12-12-sharepoint-ready-restructure.md`.
 
 ```yaml
 house_amendments:
@@ -639,122 +576,24 @@ house_amendments:
       agent-side judgment calls with no fixed formula — this amendment
       states the triggers and the offers, not an exact token-counting
       mechanism the agent is expected to implement precisely.
+
+  scope_single_field:
+    rule: >
+      The source schemas' in_scope and out_of_scope are carried in one
+      field, scope, with two labeled parts in this order: "In scope:" then
+      "Out of scope:". Both parts stay required wherever the source schema
+      requires in_scope and out_of_scope, and the out-of-scope part still
+      names at least one real exclusion with a reason. Stage 03 drafts both
+      parts, Stage 05 checks both are present, and Stage 06 writes the one
+      field. The work-item schema registry carries the merged field, and a
+      registry entry with scope in place of in_scope and out_of_scope matches
+      this clipping; it is not a divergence.
+    origin: 2026-12-12, operator decision to match a target Jira
+      configuration that holds scope in one field.
 ```
 
 ---
 
 ## Changelog
 
-- **1.8** (2026-08-05) — Revised the eleventh house amendment,
-  `session_budget_checkpoint`, in place (no new amendment number): the single
-  70%-usage trigger became three escalating thresholds (50% informational,
-  60%/70% quality-degradation advisory, past 80% a stop-and-propose-a-split
-  response), the agent now self-reports at every stage boundary and after
-  every bulk-creation sub-batch ("Stage <n> — context remaining:
-  ~<percent>%") rather than only checking silently in the background, and
-  the handoff document's shape moved into a dedicated reference artifact,
-  `reference/session-continuation-handoff.md`, modeled on the existing
-  cross-flow handoff-contract pattern. Remains advisory and informational
-  only — narrows no other amendment, adds no creation or commit gate.
-  Companion fix in the same pass, unrelated to this amendment:
-  `bulk-child-creation` (1.0 → 1.1) now splits a set over ten items into
-  sequential sub-batches of at most ten, since the same retrospective's
-  bulk-creation pass also lost track mid-batch. Raised by a second,
-  independent operator report of the same 2026-08-04 incident. See
-  `decision-log/2026-08-05-bulk-batch-chunking-and-context-budget-awareness.md`.
-- **1.7** (2026-08-05) — Added three house amendments (ninth through
-  eleventh), all drawn from an operator retrospective on a live Rovo session
-  rather than discovered through this repo's own on-engine testing:
-  `content_access_verification` (Confluence space-key resolution before
-  content queries, plus a `research_confidence` tag —
-  verified/excerpt-only/inaccessible — on every document the supporting-context
-  research step touches, since CQL/metadata access and full-body read access
-  turned out to be different permission gates the pipeline had been treating
-  as one); `commit_boundary_hardening` (api_preflight — read write-API stubs
-  before the first call; hierarchy validation against a live project query
-  before setting a parent link, with structurally valid alternatives offered
-  on mismatch instead of a raw API error; field-capability testing — ADF,
-  then plain text, then description-with-gap-named, tested per field instead
-  of defaulting to description; and a post-commit field audit that re-reads
-  the created issue and reports any schema-required field that didn't
-  actually land); and `session_budget_checkpoint` (an advisory warn-and-offer
-  at roughly 70% of the platform's context window, with a summarized handoff
-  document as the alternative to continuing). Raised via the retrospective,
-  not discovered on-engine. `truth-level` returns to `to-review`. See
-  `../decision-log/2026-08-05-rovo-session-friction-fixes.md`.
-- **1.6** (2026-07-31) — Revised the seventh house amendment,
-  `supporting_context_research`, in place: the agent's default proposed
-  scope now comes from recency (top 3 most recently created/touched
-  Confluence spaces and Jira projects for the requesting user, expanded to
-  spaces/projects tied to any person or team the user names or that appears
-  in supplied material) instead of pure inference; a new engine-conditioned
-  OneDrive/SharePoint surface is proposed when the host engine is Copilot
-  and a live Microsoft Graph/OneDrive connector is present, folded into the
-  same scope confirmation, and skipped with a recorded gap otherwise; the
-  user may supply search-term filters (technology stack names, app/system
-  codes, team names, team member names) as an addition to or explicit
-  override of agent-proposed terms; documents are bounded by a default
-  6-month recency window unless the user states otherwise; and a parent
-  Confluence page or OneDrive folder entering the session gets a quick
-  one-level relevance pass over its children rather than being treated as
-  self-contained. Confirm-then-hunt discipline is unchanged — these are
-  defaults for the proposal only, never an unconfirmed auto-search.
-  Raised directly by the operator. `truth-level` stays `to-review`. See
-  `decision-log/2026-07-31-supporting-context-research-scope-defaults.md`.
-- **1.5** (2026-07-31) — Added an eighth house amendment,
-  `bulk_creation_acknowledgment`: the pipeline recognizes set-shaped input
-  (spreadsheet, export, pasted list, vendor documentation, conversation, or an
-  accepted decomposition child set) and proposes bulk creation mode — a
-  separate axis from fast-track, composing with it rather than widening it.
-  The mode requires an acknowledgment taken as its own act, distinct from both
-  the responsibility notice and the mode selection, stating the count, the
-  single-approval-creates-all consequence, the AI-drafted accuracy caveat, the
-  team-review requirement, and the absence of rollback; the caution is
-  restated at the pre-creation review with the final count. Two load-bearing
-  behaviors are fixed in the rule: anti-fabrication (stop at the edge of the
-  evidence and name underspecified items rather than padding them) and
-  separation of suggested work (opt-in, labelled separately, warned). Bulk
-  compresses cadence only — schemas, acceptance criteria, formatting, and both
-  mandatory labels are unchanged per item. Raised directly by the operator,
-  not discovered on-engine. The `mandatory_labels` illustrative version was
-  also refreshed to `refine-ai-flow-v1.18` — the example had drifted while the
-  flowspace advanced, though the rule itself (the label carries the
-  flowspace's own `artifact-version`) was always correct. See
-  `decision-log/2026-07-31-bulk-creation-mode.md`.
-- **1.4** (2026-07-28) — `mandatory_labels` revised: the provenance label
-  changes from the static `refine-ai-built` to `refine-ai-flow-v<version>`
-  (this flowspace's own `artifact-version`, e.g. `refine-ai-flow-v1.14`),
-  replacing it outright rather than adding a second label. No live query
-  needed — the version is known at session start. The rule now states the
-  label's purpose explicitly: it flags an item as AI-produced and pending
-  team review, and is removed by the team once their review is complete.
-  Raised directly by the operator. See
-  `decision-log/2026-07-28-provenance-label-versioning.md`.
-- **1.3** (2026-07-21) — Added a seventh house amendment,
-  `supporting_context_research`: a Stage 01 research step that prompts the
-  user for held context (Confluence, Miro exports, PDFs, email), infers the
-  work focus (engineering/enhancement → SAD-first architecture/data/topology
-  set; operations → runbooks/MOPs and prior completed same-type processes in
-  the same areas), proposes a user-confirmed read-only research scope across
-  Confluence and Jira, and hunts iteratively with every widening explicitly
-  user-confirmed. Raised directly by the operator, not discovered on-engine.
-  `truth-level` returns to `to-review` pending operator sign-off of the new
-  amendment. See `decision-log/2026-07-21-supporting-context-research.md`.
-- **1.2** (2026-07-15) — Added a sixth house amendment, `mandatory_labels`:
-  `refine-ai-built` provenance on every committed item plus a
-  `<team_code>-<yyyy>-q<n>` planning label on `feature`/`story`/`task`/
-  `spike`/`bug` (portfolio_epic/solution_epic exempt from the gate).
-  team_code is resolved via a live Stage 01 query of the target project/space
-  rather than fixed config; the quarter is elicited once per session with a
-  Stage 06 per-item override; Stage 05 enforces both as a warn-and-bypass
-  gate, not a hard halt. Raised directly by the operator, not discovered
-  on-engine. See `decision-log/2026-07-15-provenance-and-planning-labels.md`.
-- **1.1** (2026-07-03) — Added the House Amendments section: five rules
-  proven necessary by on-engine operation and a drift analysis, appended
-  below the unchanged source material rather than merged into it. Bumped
-  `truth-level` from `claimed` to `to-review` to reflect the file's mixed
-  provenance (unreviewed source + house amendments pending sign-off). See
-  `decision-log/2026-07-03-hybrid-clipping-house-amendments.md`.
-- **1.0** (2026-07-03) — Initial ingest, captured as-is per the clipping
-  convention (responsibility-notice policy link redacted for the public
-  mirror).
+Moved to `ai-refinement-history.md` (2026-12-12). 1.9: see the ingest note above.

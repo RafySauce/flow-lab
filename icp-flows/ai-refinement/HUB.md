@@ -2,11 +2,11 @@
 id: ai-refinement
 title: "AI-Augmented Refinement — Jira Work Item Pipeline"
 type: flowspace
-artifact-version: "1.26"
+artifact-version: "1.27"
 status: living
 truth-level: to-review
 created: 2026-07-03
-updated: 2026-10-21
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -14,6 +14,8 @@ generated-by-version: "1.1"
 data-class: public
 related:
   - "[[ai-refinement-hybrid]]"
+  - "[[ai-refinement-history]]"
+  - "[[supporting-context-research]]"
   - "[[work-item-schemas]]"
   - "[[value-decomposition]]"
   - "[[bulk-child-creation]]"
@@ -70,40 +72,18 @@ flowchart LR
     classDef gap   fill:#7f1d1d,stroke:#f87171,color:#fee2e2
 ```
 
-> Stages 2–6 carry their true review-intensity colors: each stage's skill
-> lives in `produced-skills/` (repo top level) — originally promoted
-> 2026-07-03, evidence in
-> `skill-foundry/decision-log/2026-07-03-ai-refinement-skill-promotion.md`;
-> re-gated and re-promoted 2026-08-01 on a confirmed Rovo live test across
-> the flow and all six ai-refinement-family skills, evidence in
-> `decision-log/2026-08-01-rovo-live-test-reverification.md` and
-> `skill-foundry/decision-log/2026-08-01-ai-refinement-skill-batch-reverification.md`.
-> Copilot live tests remain outstanding — see Known gaps.
-> **2026-10-09:** the operator declared the flow production-ready and
-> promoted it, its stage contracts, its reference documents, and all six
-> ai-refinement-family skills (plus `bulk-child-creation`) to
-> `truth-level: verified`, superseding the 2026-08-05/08-21 `to-review`
-> demotions recorded below. Evidence:
-> `flow-foundry/decision-log/2026-10-09-production-promotion.md`.
-> **2026-10-21:** this HUB and Stages 05–06 return to `to-review` for the
-> split-engine commit packet (Sixteenth gap); every other stage and all
-> skills keep their 10-09 `verified` status, except `bulk-child-creation`,
-> which the same day's citation sweep dropped to `to-review` (1.2; see
-> `flow-foundry/decision-log/2026-10-21-source-repo-protocol-rename-and-citation-sweep.md`).
-> **2026-10-28:** `bulk-child-creation` 1.2 and the Confluence instantiation
-> guide are re-promoted `verified` on operator instruction
-> (`flow-foundry/decision-log/2026-10-28-operator-re-promotion.md`).
+> Each file's own frontmatter is authoritative for its truth-level.
+> Promotion and re-gate history moved to `reference/ai-refinement-history.md`
+> on 2026-12-12. Copilot live tests remain outstanding (see Known gaps).
 
 ## Stage table
 
-| # | Stage | Review intensity | Max data-class | Sanctioned engines | Layer-3 |
-|---|---|---|---|---|---|
-| 1 | Intake & Guardrails | heavy¹ | internal | Rovo, Copilot | inline — guardrails, persona from `reference/ai-refinement-hybrid.md`; schemas from `reference/work-item-schemas.md` (registry for all seven refinable types); plus two conditional handoffs — to `value-decomposition` (verified, `produced-skills/`) when the user asks to decompose (or "break down") a selected parent-level item, and to `bulk-child-creation` (verified — 1.2, `produced-skills/`) when the input is set-shaped and the user accepts bulk creation mode |
-| 2 | Context & Problem Framing | heavy¹ | internal | Rovo, Copilot | `context-elicitation` (verified, `produced-skills/`) |
-| 3 | Scope & Dependencies | light² | internal | Rovo, Copilot | `scope-dependency-mapper` (verified, `produced-skills/`) |
-| 4 | Field-by-Field Refinement | light² | internal | Rovo, Copilot | `field-refinement-cadence` (verified, `produced-skills/`) |
-| 5 | Validation & Formatting | light² | internal | Rovo, Copilot | `workitem-validation` (verified, `produced-skills/`) |
-| 6 | Jira Commit & Close | heavy¹ | internal | Rovo, Copilot | `jira-commit` (verified, `produced-skills/`) |
+- **Stage 1: Intake & Guardrails.** Review intensity: heavy¹. Max data-class: internal. Engines: Rovo, Copilot. Layer-3: inline — guardrails, persona from `reference/ai-refinement-hybrid.md`; schemas from `reference/work-item-schemas.md` (registry for all seven refinable types); plus two conditional handoffs — to `value-decomposition` (verified, `produced-skills/`) when the user asks to decompose (or "break down") a selected parent-level item, and to `bulk-child-creation` (to-review — 1.3, `produced-skills/`) when the input is set-shaped and the user accepts bulk creation mode.
+- **Stage 2: Context & Problem Framing.** Review intensity: heavy¹. Max data-class: internal. Engines: Rovo, Copilot. Layer-3: `context-elicitation` (verified, `produced-skills/`).
+- **Stage 3: Scope & Dependencies.** Review intensity: light². Max data-class: internal. Engines: Rovo, Copilot. Layer-3: `scope-dependency-mapper` (to-review — 1.4, `produced-skills/`).
+- **Stage 4: Field-by-Field Refinement.** Review intensity: light². Max data-class: internal. Engines: Rovo, Copilot. Layer-3: `field-refinement-cadence` (verified, `produced-skills/`).
+- **Stage 5: Validation & Formatting.** Review intensity: light². Max data-class: internal. Engines: Rovo, Copilot. Layer-3: `workitem-validation` (verified, `produced-skills/`).
+- **Stage 6: Jira Commit & Close.** Review intensity: heavy¹. Max data-class: internal. Engines: Rovo, Copilot. Layer-3: `jira-commit` (to-review — 1.13, `produced-skills/`).
 
 ¹ Stays independently heavy in every mode, including fast-track and bulk —
 never compressed or folded into another stage's review.
@@ -131,6 +111,93 @@ carries a self-reported context-window usage marker (the
 `session_budget_checkpoint` house amendment) — informational at 50% used,
 an escalating quality-degradation advisory at 60%/70%, and a stop-and-handoff
 past 80%, via `reference/session-continuation-handoff.md`.
+
+## Workflow-wide requirements
+
+These rules apply across stages. Whatever runs this flow carries every
+entry for the whole run, from where it is set to where it is checked. A
+skipped entry is a defect, even when the stage file that applies it was not
+retrieved. The full rule text lives at each entry's source.
+
+- **WR-01 Provenance label.** Every item this flow creates or updates
+  carries `refine-ai-flow-v<version>`, where `<version>` is this HUB's
+  `artifact-version` (for this version, `refine-ai-flow-v1.27`). The label
+  means "AI-produced, pending team review", and the team removes it when
+  their review is done. Every type and every mode, including bulk and
+  split-engine runs. Set: Stage 01 (shown at session start). Gated: Stage
+  05. Applied and audited: Stage 06, and written into every commit-packet
+  item. Source: `mandatory_labels`, `reference/ai-refinement-hybrid.md`.
+- **WR-02 Planning label.** Feature, Story, Task, Spike and Bug also carry
+  `<team_code>-<yyyy>-q<n>`. Portfolio and Solution Epics are exempt.
+  `team_code` comes from a live label query that the user confirms, never
+  from an assumption. The quarter is asked once per session and can be
+  overridden per item. Set: Stage 01 step 9, and the resolved values are
+  carried. Gated: Stage 05. Applied: Stage 06 and the commit packet.
+  Source: `mandatory_labels`.
+- **WR-03 Data class.** Internal at most. PII or confidential content halts
+  the run. Set: Stage 01. Checked: every stage and every retrieved
+  document. Source: `guardrails.data_safety`.
+- **WR-04 Responsibility acknowledgment.** An explicit act by the user at
+  Stage 01, recorded. Bulk creation also needs its own separate
+  acknowledgment. Set: Stage 01. Checked: Stage 06 (nothing commits
+  without it). Source: `guardrails.responsibility_notice`,
+  `bulk_creation_acknowledgment`.
+- **WR-05 Due date.** Always asked of the user and never inferred. A date
+  in source material is only a reference point. Set: Stage 04. Checked:
+  Stages 05 and 06. Source: `due_date_elicitation`.
+- **WR-06 Parent mapping.** Candidate parents come from a live query and
+  are checked against hierarchy levels. The user confirms a parent, or
+  chooses to skip or create one. Never set silently. Set and checked:
+  Stage 06. Source: `parent_mapping_confirmation`,
+  `commit_boundary_hardening`.
+- **WR-07 Scope field.** `scope` is one field with "In scope:" and "Out of
+  scope:" parts, and the out-of-scope part names at least one real
+  exclusion. Set: Stage 03. Checked: Stage 05. Written: Stage 06. Source:
+  `scope_single_field`, `reference/work-item-schemas.md`.
+- **WR-08 Format.** No bold and no emojis in field text. No raw Markdown
+  reaches Jira, because rich text is translated to the platform's markup.
+  Checked: Stage 05. Applied: Stage 06. Source: `format_translation_gate`.
+- **WR-09 Commit gate.** Nothing is written to Jira before the Stage 06
+  approval. In a split-engine run, the commit packet carries every WR
+  entry above to the executor. After commit, every required field and
+  label is re-read. Set: Stage 06. Source: Stage 06 `CONTEXT.md`,
+  `reference/commit-packet.md`.
+- **WR-10 Communication style and budget.** Communication style is binding
+  on every user-facing output. Every stage boundary states the
+  context-remaining marker. Source: `communication_style_enforcement`,
+  `session_budget_checkpoint`.
+
+## Runtime block
+
+One place that says what a run of this flow needs, for any engine or
+shared skill that reads it.
+
+- **Workflow requires:** WR-01 to WR-10 above.
+- **Profile requires:** `team-code`, `jira-projects`. These setup-profile
+  keys seed the WR-02 label query and the research scope. A profile value
+  is a starting point that the live query and the user confirm. It is
+  never the evidence on its own.
+- **Profile uses:** `confluence-spaces`, `cadence`, `default-maturity`,
+  `default-depth`, `checkpoint-style`, `output-prefs`. Read if present,
+  never asked for.
+- **Not from the profile:** the provenance label. WR-01 derives it from
+  this HUB's version, so a `provenance-label` profile key does not apply
+  to this flow.
+- **Harvest profile:**
+  - Anchor: the user's request, plus whatever is open or attached when
+    the run starts.
+  - Target fields: the selected type's required fields in
+    `reference/work-item-schemas.md`, with the stakeholder register and
+    conflict axis weighted for Feature and above.
+  - Targets: the work-focus document profiles in "Supporting-context
+    research" (engineering, operations, or mixed).
+  - Default depth: Smart Context. Propose Deep Discovery for Solution and
+    Portfolio Epics, or when a key document is missing.
+  - Surfaces: every read surface the capability probe confirms (Jira,
+    Confluence, and OneDrive or SharePoint under Copilot). The SharePoint
+    flow library itself is excluded from the harvest.
+  - Setup fields used: `jira-projects`, `confluence-spaces`, `team-code`,
+    `cadence`.
 
 ## Topology
 
@@ -185,68 +252,39 @@ problem recovery at all. Stage 1's screening still applies to all ten, but
 Stage 2's "recover the problem" framing is only literally true of the
 request/solution-shaped rows.
 
-| # | Input type | Typical carrier | Handling notes |
-|---|---|---|---|
-| 1 | Email with a direct request for support | Email thread pasted or summarized into the session | Requester maps to a stakeholder-register entry — start the Stage 2 sweep there. Emails routinely carry names and addresses: strip them before the material enters the session (Stage 1 data-safety screen). |
-| 2 | Vendor details on required actions | Vendor bulletin, advisory, or notice | Third-party material — vet before ingesting. Prescribed actions are solution-shaped: elicit the internal problem and value before accepting them as scope. Stated deadlines feed `due_date`. The vendor is not a register entry — tag the internal owning stakeholder. |
-| 3 | Meeting minutes, notes, or summaries | Notes pasted into the session | Multi-topic and multi-voice — may yield more than one work item (one run through Band ② each). Separate decisions from discussion; strip attributions per the data-safety screen. |
-| 4 | Directly stated requirement from an engineer | Chat message ("I need to go do x, y, z to help ABC") | Task-first: the stated x/y/z are candidate scope, not the problem statement. Map the named stakeholder (ABC) to the register; elicit the problem and value before accepting the task list. |
-| 5 | Structured requirements document | SOW, PRD, or BRD pasted or attached | Solution-shaped and often detailed enough to trigger Stage 1's fast-track proposal — elicit the underlying problem before accepting stated requirements as scope; verify stakeholders named in the document against the register rather than assuming coverage. Often carries a stated timeline — surface it as a `due_date` reference point only, per the due-date elicitation rule. |
-| 6 | Incident or problem record | Postmortem, problem ticket, or RCA summary | Already problem-shaped — verify it names an affected party and business impact, not only a technical symptom. High PII/confidential risk if it includes customer or user detail: screen closely. |
-| 7 | Architecture or design artifact | SAD (systems architecture diagram), HLD/LLD design doc, ADR, data model, network/topology diagram — often carried as a Confluence page, exported Miro board, or PDF | Solution-shaped at a systems level — recover the problem the design was drawn to solve before accepting its structure as scope. May name multiple stakeholders across the design's integration points — sweep broadly; a SAD's integration points seed the Stage 2 stakeholder sweep and Stage 3 dependency sweep as candidates. |
-| 8 | Unclassified document | Anything not matching rows 1–7 or 9 | Catch-all: screen for PII/confidential content at the strictest level of the set, determine whether it reads as problem-shaped or solution-shaped, and handle accordingly — get the full Stage 2 question sequence with no shortcuts assumed from its shape. |
-| 9 | Prior completed work item or process record | Closed Jira item, runbook/MOP with closure notes, past change record | Precedent-shaped — mine it for scope boundaries, risks encountered, and duration/effort reference, after verifying the precedent actually matches this item's process type and area. Especially valuable for operations-focused items (OS upgrades, hardware refreshes): a prior completed process of the same type in the same area is the strongest available grounding. Never copy its scope forward unexamined — conditions change between runs. |
-| 10 | Enumerated item set | Spreadsheet (CSV/XLSX) or Jira export, attached file, pasted table or numbered/bulleted list, vendor documentation listing required actions, or a conversational turn naming several discrete pieces of work | **Set-shaped** — the deciding is already done, so this row routes to bulk creation mode (Band ③) rather than to Stage 2's problem recovery. Apply the set-versus-item test before accepting the reading: would each row stand alone as a work item with its own acceptance criteria? Facets of one outcome are one item's `in_scope`, not many items. Exports are the higher-risk carrier for the data-safety screen — every column comes along, and description columns routinely carry names, customer references, and hostnames. Vendor documentation in this shape is still third-party material (row 2's vetting applies) and the internal owning stakeholder is tagged, not the vendor. |
+- **1. Email with a direct request for support.** Typical carrier: Email thread pasted or summarized into the session. Handling: Requester maps to a stakeholder-register entry — start the Stage 2 sweep there. Emails routinely carry names and addresses: strip them before the material enters the session (Stage 1 data-safety screen).
+- **2. Vendor details on required actions.** Typical carrier: Vendor bulletin, advisory, or notice. Handling: Third-party material — vet before ingesting. Prescribed actions are solution-shaped: elicit the internal problem and value before accepting them as scope. Stated deadlines feed `due_date`. The vendor is not a register entry — tag the internal owning stakeholder.
+- **3. Meeting minutes, notes, or summaries.** Typical carrier: Notes pasted into the session. Handling: Multi-topic and multi-voice — may yield more than one work item (one run through Band ② each). Separate decisions from discussion; strip attributions per the data-safety screen.
+- **4. Directly stated requirement from an engineer.** Typical carrier: Chat message ("I need to go do x, y, z to help ABC"). Handling: Task-first: the stated x/y/z are candidate scope, not the problem statement. Map the named stakeholder (ABC) to the register; elicit the problem and value before accepting the task list.
+- **5. Structured requirements document.** Typical carrier: SOW, PRD, or BRD pasted or attached. Handling: Solution-shaped and often detailed enough to trigger Stage 1's fast-track proposal — elicit the underlying problem before accepting stated requirements as scope; verify stakeholders named in the document against the register rather than assuming coverage. Often carries a stated timeline — surface it as a `due_date` reference point only, per the due-date elicitation rule.
+- **6. Incident or problem record.** Typical carrier: Postmortem, problem ticket, or RCA summary. Handling: Already problem-shaped — verify it names an affected party and business impact, not only a technical symptom. High PII/confidential risk if it includes customer or user detail: screen closely.
+- **7. Architecture or design artifact.** Typical carrier: SAD (systems architecture diagram), HLD/LLD design doc, ADR, data model, network/topology diagram — often carried as a Confluence page, exported Miro board, or PDF. Handling: Solution-shaped at a systems level — recover the problem the design was drawn to solve before accepting its structure as scope. May name multiple stakeholders across the design's integration points — sweep broadly; a SAD's integration points seed the Stage 2 stakeholder sweep and Stage 3 dependency sweep as candidates.
+- **8. Unclassified document.** Typical carrier: Anything not matching rows 1–7 or 9. Handling: Catch-all: screen for PII/confidential content at the strictest level of the set, determine whether it reads as problem-shaped or solution-shaped, and handle accordingly — get the full Stage 2 question sequence with no shortcuts assumed from its shape.
+- **9. Prior completed work item or process record.** Typical carrier: Closed Jira item, runbook/MOP with closure notes, past change record. Handling: Precedent-shaped — mine it for scope boundaries, risks encountered, and duration/effort reference, after verifying the precedent actually matches this item's process type and area. Especially valuable for operations-focused items (OS upgrades, hardware refreshes): a prior completed process of the same type in the same area is the strongest available grounding. Never copy its scope forward unexamined — conditions change between runs.
+- **10. Enumerated item set.** Typical carrier: Spreadsheet (CSV/XLSX) or Jira export, attached file, pasted table or numbered/bulleted list, vendor documentation listing required actions, or a conversational turn naming several discrete pieces of work. Handling: **Set-shaped** — the deciding is already done, so this row routes to bulk creation mode (Band ③) rather than to Stage 2's problem recovery. Apply the set-versus-item test before accepting the reading: would each row stand alone as a work item with its own acceptance criteria? Facets of one outcome are the in-scope part of one item's `scope`, not many items. Exports are the higher-risk carrier for the data-safety screen — every column comes along, and description columns routinely carry names, customer references, and hostnames. Vendor documentation in this shape is still third-party material (row 2's vetting applies) and the internal owning stakeholder is tagged, not the vendor.
 
 ## Supporting-context research
 
-The taxonomy above classifies material as it arrives; since 2026-07-21 the
-pipeline also goes *looking* for grounding material (the
-`supporting_context_research` house amendment in
-`reference/ai-refinement-hybrid.md`). At Stage 1, after the work-item type is
-selected:
+Since 2026-07-21 the pipeline also goes *looking* for grounding material
+(`supporting_context_research` in `reference/ai-refinement-hybrid.md`). It
+runs at Stage 01 after type selection. The full procedure is in
+`reference/supporting-context-research.md`, in four steps:
 
-1. **Context prompt** — the user is asked for material they already hold:
-   Confluence documents, exported Miro content, PDF files, email content,
-   meeting notes. Everything supplied is taxonomy-typed and screened like any
-   other source input.
-2. **Work-focus inference** — the agent classifies the work's focus from the
-   user's initial prompt and supplied material, stating its rationale, and
-   selects a document-target profile:
-   - **Engineering / enhancement** → architecture, data, and topology
-     documentation: SAD first, then HLD/LLD, ADRs, data models,
-     network/topology diagrams (taxonomy row 7).
-   - **Operations** (OS upgrades, hardware refreshes, maintenance) →
-     runbooks, MOPs/SOPs, upgrade/refresh guides, and especially prior
-     completed processes of the same type in the same areas (taxonomy row 9).
-   - **Mixed / unclear** → both sets proposed; the user trims.
-3. **Confirm-then-hunt loop** — the agent proposes a concrete research scope
-   (Confluence spaces, Jira projects, search terms, document types; read-only,
-   via the engine's native Confluence/Jira capabilities — the same access
-   class as the team_code and parent-candidate queries). Since 2026-07-31 the
-   proposed spaces and projects default to recency — the top 3 most recently
-   created/touched Confluence spaces and Jira projects for the requesting
-   user, expanded to any spaces/projects tied to a person or team the user
-   names or that appears in supplied material — never a blanket sweep. The
-   user may supply search terms directly (technology stack, app/system
-   codes, team names, team members) alongside the agent's own, additive
-   unless the user states an override; documents default to a 6-month
-   recency window unless the user states otherwise. Where the host engine is
-   Copilot and a live Microsoft Graph/OneDrive connector is present (per
-   `START-HERE.md`'s capability probe), an OneDrive/SharePoint proposal —
-   same top-3/6-month defaults — folds into this one confirmation; absent
-   Copilot or the connector, that surface is skipped and recorded as a gap.
-   The user confirms, trims, or redirects the scope before any search runs;
-   findings come back as a candidate list the user selects from. A parent
-   Confluence page or OneDrive folder entering the session gets a quick
-   one-level relevance pass over its children, folded into the same
-   candidate list. The user may widen the hunt ("search these other spaces
-   too"), each widening explicitly confirmed.
-4. **Research record** — what was sought, found, selected, and *not found* —
-   plus the surfaces actually searched, the confirmed time window, and any
-   child-page/child-folder sweep results — is
-   recorded and handed to Stages 2–3. A missing SAD is a recorded gap, not a
-   blocker.
+1. **Context prompt.** Ask for material the user already holds, then type
+   and screen it like any other source input.
+2. **Work-focus inference.** Classify the work as engineering or
+   enhancement (SAD, HLD/LLD, ADRs, data and topology docs), operations
+   (runbooks, MOPs/SOPs, and prior completed processes of the same type),
+   or mixed. State the rationale.
+3. **Confirm-then-hunt.** Propose a read-only research scope that defaults
+   to recency: the user's top 3 recent Confluence spaces and Jira projects,
+   plus any they name, documents from the last 6 months, and
+   OneDrive/SharePoint under Copilot when the connector is present. The
+   user confirms the scope before any search runs, and every widening is
+   confirmed too.
+4. **Research record.** Record what was sought, found, selected and not
+   found, with the surfaces and time window, and hand it to Stages 02 and
+   03. A missing SAD is a recorded gap, not a blocker.
 
 ## Session budget & handoff checkpoint
 
@@ -382,241 +420,38 @@ inconvenience.
 
 ## Known gaps
 
-> Per `methodology/governance-and-audit.md` §5a: each entry below is a
-> pointer, not an archive — 1–3 sentences plus the decision-log citation
-> that carries the full rationale.
+> Per `methodology/governance-and-audit.md` §5a this section is a pointer.
+> Closed gaps one to sixteen, with their decision-log citations, are in
+> `reference/ai-refinement-history.md`.
 
-Sixteenth gap (2026-10-21): the operator runs Stages 01–05 in a Copilot
-Agent Builder agent (static SharePoint copy, read-only Jira/Confluence) and
-commits through Rovo, which cannot read the source-repo and holds an older
-Confluence copy of this flow (1.21). Closed by the **commit packet**: a new
-shared `methodology/engine-handoff-contract.md` (1.0) with a verbatim
-executor brief, this flow's `reference/commit-packet.md` (1.0), a Stage 05
-split-engine exit (1.8 → 1.9), and a Stage 06 packet entry that also
-replaces the bulk-only Markdown handoff document (1.12 → 1.13). Both stages
-and this HUB move to `to-review`; no skill content changed. None of this
-has run on-engine. Raised by the operator. Rationale:
-`decision-log/2026-10-21-split-engine-commit-packet.md`.
+Still open:
 
-Fifteenth gap (2026-08-21): generated `bug` items reached commit without
-stating which application was affected or why the defect occurred —
-`description`'s 1.3 simplification correctly folded reproduction detail into
-one field but left no home for either concern. Closed by adding `app_code`
-and `root_cause` as required custom fields on `bug` (work-item-schemas
-registry 1.7 → 1.8), with Stage 04 (1.6 → 1.7) eliciting them in dependency
-order, Stage 05 (1.7 → 1.8) validating their content rules, Stage 06 (1.11 →
-1.12) mapping and post-commit-auditing them, and `field-refinement-cadence`
-(1.5 → 1.6) and `jira-commit` (1.11 → 1.12) updated to match — both skills
-drop to `to-review`. None of this has run on-engine. Raised by the operator.
-Rationale:
-`decision-log/2026-08-21-bug-root-cause-and-app-code-fields.md`.
-
-**Gate closure (2026-08-01):** the flow and its six directly-built skills
-were re-gated and re-promoted to `truth-level: verified` on a confirmed Rovo
-run across the flow, closing the Rovo-path re-gate language on gaps seven
-through eleven. Copilot live tests remain outstanding for all six;
-`field-refinement-cadence` was never demoted. Evidence:
-`decision-log/2026-08-01-rovo-live-test-reverification.md`. **This gate
-closure is reopened by the Thirteenth gap below** for `jira-commit` and
-`workitem-validation` (content-changed) and the touched stage contracts —
-the Rovo path needs a fresh confirmed run before those return to
-`verified`; Stages 02–04 and their skills are unaffected and stay at their
-2026-08-01 gate status.
-
-Fourteenth gap (2026-08-05): a second operator report on the same
-2026-08-04 Rovo session covered two problems the Thirteenth gap below
-didn't reach — bulk creation degrading past roughly ten items, and a
-request for finer, per-stage context-budget escalation (50%/60%/70%
-advisories, a firm stop past 80%) rather than one silent 70% check. Closed
-by `bulk-child-creation` 1.0 → 1.1 (sub-batch chunking: sets over ten items
-split into sequential sub-batches of ten), a revised
-`session_budget_checkpoint` amendment (`reference/ai-refinement-hybrid.md`
-1.7 → 1.8) with the escalating-threshold model, a new
-`reference/session-continuation-handoff.md` (1.0) spec, and a
-context-budget marker added to all six stage `CONTEXT.md` files. A related
-repo-wide `export-log` skill build came out of the same conversation but
-isn't itself a flowspace artifact. None of this has run on-engine. Raised
-by the operator. Rationale:
-`decision-log/2026-08-05-bulk-batch-chunking-and-context-budget-awareness.md`.
-
-Thirteenth gap (2026-08-05): an operator retrospective on a live Rovo
-session surfaced eight friction points and two resource-consumption
-findings — Confluence search returning unreadable-page hits with no
-visible degradation, space-name/key confusion, an invalid
-Feature-as-child-of-Feature commit attempt, scope/dependency content
-landing in the wrong Jira field, guessed API parameters, a state reset
-forcing a rebuild, an unconfirmed structural action, and roughly
-110,000–140,000 of a 200,000-token window consumed with no surfaced
-warning. Closed by three new house amendments in
-`reference/ai-refinement-hybrid.md` (1.6 → 1.7): `content_access_verification`
-(space-key resolution plus a research-confidence tag),
-`commit_boundary_hardening` (API preflight, live hierarchy validation,
-field-capability fallback ordering, a post-commit field audit), and
-`session_budget_checkpoint` (the ~70%-usage warn-and-offer, superseded by
-the Fourteenth gap's escalating model above); a new
-`reference/platform-quirks.md` (1.0) records the Rovo-specific evidence
-separately from the rule. Stages 01 (1.15 → 1.16), 05 (1.6 → 1.7), and 06
-(1.10 → 1.11) carry the changes; `jira-commit` (1.10 → 1.11) and
-`workitem-validation` (1.3 → 1.4) — the two skills whose Method actually
-changed — move to `truth-level: to-review`. None of this has run on-engine.
-Raised via a Rovo session retrospective. Rationale:
-`decision-log/2026-08-05-rovo-session-friction-fixes.md`.
-
-Twelfth gap (2026-08-01): `value-decomposition`'s decomposition model
-(persona value statements, MVP thinking, vertical-only slicing) doesn't fit
-repetitive, procedure-driven work (patch waves, cert rotations,
-decommissions, DR drills, migrations). Not closed here — captured as a
-skill-primer-brief for a future skill-foundry build grounded in PMI/PMBOK
-practice, `skill-foundry/backlog-skill-starters/sp-process-decomposition.md`.
-Raised by the operator. Rationale:
-`decision-log/2026-08-01-process-decomposition-brief.md`.
-
-Eleventh gap (2026-07-31): the supporting-context research step's search-scope
-proposal had no recency signal, as likely to sweep broadly as narrowly.
-Closed by revising `supporting_context_research`
-(`reference/ai-refinement-hybrid.md` 1.5 → 1.6) to default to the top 3 most
-recently touched Confluence spaces/Jira projects plus any the user names, a
-conditional OneDrive/SharePoint proposal under Copilot, user-supplied
-search-term filters, a 6-month document recency default, and a one-level
-child-page/folder relevance pass. Stage 01, `START-HERE.md`, and the two
-instantiation/validation reference docs updated to match; none of it has run
-on a live engine. Raised by the operator. Rationale:
-`decision-log/2026-07-31-supporting-context-research-scope-defaults.md`.
-
-Tenth gap (2026-07-31): the pipeline had no path for a user who already holds
-a full item set — forcing N full Band ② runs or hand-creation in Jira.
-Closed by **bulk creation mode**: a new `bulk_creation_acknowledgment` house
-amendment, a tenth source-input taxonomy row, Band ③, and the
-`bulk-child-creation` skill; Stage 01 gains set-shape assessment and the
-separate acknowledgment, Stages 02–04 fold into a batch-draft pass (dropping
-to `to-review`), Stage 05 validates per item across the batch, and Stage 06
-gains batch preview, sequential halt-on-failure commit, and a Markdown
-handoff fallback. Load-bearing rule: the pass stops at the edge of the
-evidence rather than padding thin rows. None of this has run on-engine.
-Raised by the operator. Rationale:
-`decision-log/2026-07-31-bulk-creation-mode.md`.
-
-Ninth gap (2026-07-30): `value-decomposition` (built 2026-07-15, fifth gap)
-was never wired into this hub's stage table or Stage 01's `CONTEXT.md`,
-leaving it orphaned. Closed by adding a decomposition handoff at Stage 01
-step 7 (trigger: "decompose," "break down," or equivalent, on a
-parent-level type) and listing the skill in the stage table and Layer-3
-reference table as a conditional handoff. No skill content changed. None of
-this has run on-engine. Raised by the operator. Rationale:
-`decision-log/2026-07-30-value-decomposition-wiring-fix.md`.
-
-Eighth gap (2026-07-28): the `mandatory_labels` provenance label changes
-from the static `refine-ai-built` to the versioned
-`refine-ai-flow-v<version>`, flagging an item as AI-produced and pending
-team review — removal signals review completion. Stages 01, 05, and 06,
-plus `jira-commit` and `workitem-validation`, updated to match and both
-skills updated to match; Stages 05/06 drop to `to-review` (content
-change, no re-gate). New coupling: because the label now carries the
-flowspace's own version, a future HUB-only version bump still requires
-updating `jira-commit`. None of this has run on-engine.
-Raised by the operator. Rationale:
-`decision-log/2026-07-28-provenance-label-versioning.md`.
-
-Seventh gap (2026-07-27): a chat-session entry point (`START-HERE.md`) now
-lets this flow run directly against whatever a chat session has access to,
-without an employer-side source-repo. Stage 01 gains degrade branches on
-the supporting-context research hunt and the team_code query;
-`jira-commit`, `jira-accomplishments-gatherer`,
-`confluence-contribution-gatherer`, and `repo-context-enricher` each gain
-one named degrade branch, and all move to `truth-level: to-review` pending
-a gate re-run. None of it has run on-engine. Rationale:
-`decision-log/2026-07-27-chat-session-degrade-paths.md`.
-
-The five skills forming the default per-item pipeline (Stages 2–6) were
-promoted `verified` 2026-07-03: evidence in
-`skill-foundry/decision-log/2026-07-03-ai-refinement-skill-promotion.md`
-and `flow-foundry/decision-log/2026-07-03-ai-refinement-promotion.md`.
-Remaining gap: no skill is deployed to a live engine yet — first
-on-engine invocation per skill happens at deployment, the operator's act,
-recorded in each skill card.
-
-| Skill | Primer brief | Target stage | Status |
-|---|---|---|---|
-| `context-elicitation` | `sp-context-elicitation` | 2 | verified — 1.5 (nine-type input taxonomy, supporting-context steering: architecture material seeds the stakeholder sweep, prior completed items seed "tried before"); re-gated and promoted 2026-08-01 on a confirmed Rovo live test; Copilot live test still outstanding |
-| `scope-dependency-mapper` | `sp-scope-dependency-mapper` | 3 | verified — 1.3 (SAD/topology integration-seam dependency sweep, prior-process risk seeding); re-gated and promoted 2026-08-01 on a confirmed Rovo live test; Copilot live test still outstanding |
-| `field-refinement-cadence` | `sp-field-refinement-cadence` | 4 | verified — 1.6 (bug field ordering and conflict checks extended for app_code/root_cause); content change 2026-08-21; promoted 2026-10-09 on operator instruction (previously re-gated and promoted 2026-08-01 on a confirmed Rovo live test) |
-| `workitem-validation` | `sp-workitem-validation` | 5 | verified — 1.4 (completeness scan names any excerpt-only/inaccessible research grounding backing a required field); content change 2026-08-05; promoted 2026-10-09 on operator instruction (previously re-gated and promoted 2026-08-01 on a confirmed Rovo live test) |
-| `jira-commit` | `sp-jira-commit` | 6 | verified — 1.12 (API preflight, hierarchy-level validation before parent-link writes, field-capability testing, post-commit field audit, bug app_code/root_cause custom-field discovery); content change 2026-08-21; promoted 2026-10-09 on operator instruction (previously re-gated and promoted 2026-08-01 on a confirmed Rovo live test) |
-| `value-decomposition` | `sp-value-decomposition` | 1 (conditional handoff, not the stage's default path) | verified — 1.1 (built 2026-07-15; wired into Stage 01's CONTEXT.md 1.13 and this table 2026-07-30, wording covering "break down" phrasing added same day — see Ninth gap; 1.1 added the bulk-creation branch for a large accepted child set; re-gated and promoted 2026-08-01 on a confirmed Rovo live test); Copilot live test still outstanding |
-| `bulk-child-creation` | `sp-bulk-child-creation` | 1 (conditional handoff into Band ③, replacing Band ② for that set) | verified — 1.2 (built 2026-07-31, gated and promoted 2026-08-01 on a confirmed Rovo live test; 1.1 added ≤10-item sub-batch chunking 2026-08-05, promoted 2026-10-09 on operator instruction; 1.2 citation sweep 2026-10-21 dropped it to `to-review`; re-promoted 2026-10-28 on operator instruction (`flow-foundry/decision-log/2026-10-28-operator-re-promotion.md`)); Copilot live test still outstanding |
-
-Second gap (2026-07-03): the work-item schema registry originally covered
-only `solution_epic`/`feature`; `story`/`task`/`spike` schemas are
-house-drafted at `to-review`, pending operator ratification against the
-real Jira project configuration at instantiation. The two proposed spike
-fields were applied to `jira-commit` ahead of ratification. Rationale:
-`decision-log/2026-07-03-work-item-schema-extension.md`; revision evidence:
-`skill-foundry/decision-log/2026-07-03-ai-refinement-skill-revision-pass.md`.
-
-Third gap (2026-07-03): the first on-engine invocation (Rovo)
-surfaced five defects at the commit boundary — raw Markdown reaching Jira
-fields, silent parent assignment, a fabricated due date, no
-status-transition offer, and missing board-required fields on
-`story`/`spike`. All five fixed in `jira-commit` 1.2 → 1.3,
-`field-refinement-cadence` 1.1 → 1.2, and the schema registry 1.0 → 1.1.
-Rationale: `decision-log/2026-07-03-stage06-feedback-revision.md`; gate
-evidence:
-`skill-foundry/decision-log/2026-07-03-stage06-feedback-revision-pass.md`.
-
-Gap update (2026-07-03, drift-analysis revision pass): the same five house
-amendments backported into `reference/ai-refinement-hybrid.md`, plus
-communication_style enforcement, a broadened source-input taxonomy, a
-domain-configurable stakeholder register, and fast-track mode — new
-spec-only capabilities across Stages 01–06 and four produced skills, none
-run on-engine. Two prep artifacts (`reference/confluence-instantiation-guide.md`,
-`reference/on-engine-validation-checklist.md`) scope deployment and
-validation, prepared but not executed. Rationale:
-`decision-log/2026-07-03-fast-track-mode.md`,
-`decision-log/2026-07-03-communication-style-enforcement.md`,
-`decision-log/2026-07-03-source-input-taxonomy-expansion.md`,
-`decision-log/2026-07-03-stakeholder-register-domain-split.md`,
-`decision-log/2026-07-03-hybrid-clipping-house-amendments.md`,
-`decision-log/2026-07-03-deployment-artifacts-prepared.md`; gate evidence:
-`skill-foundry/decision-log/2026-07-03-communication-style-and-fast-track-skill-revision-pass.md`.
-
-Fourth gap (2026-07-07): the refinable set grew by two types —
-`portfolio_epic` (new top of the hierarchy) and `bug` (new peer of
-`story`/`task`/`spike`) — added at `truth-level: to-review` in the schema
-registry, with Stages 01/02/03/06 and four skills updated to route them;
-none of it has run on-engine or been re-gated. Same-day feedback simplified
-`bug`'s fields to a single `description` field and confirmed
-`portfolio_epic`'s field set unchanged. Rationale:
-`decision-log/2026-07-07-portfolio-epic-and-bug-type-extension.md` and
-`decision-log/2026-07-07-bug-field-simplification-and-portfolio-epic-confirmation.md`.
-
-Fifth gap (2026-07-15): a sixth house amendment, `mandatory_labels`, adds
-`refine-ai-built` and a `<team_code>-<yyyy>-q<n>` planning label (exempt for
-the two epic types); Stages 01/05/06 resolve, gate, and apply them, with
-`jira-commit` and `workitem-validation` updated and dropped to `to-review`.
-Raised by the operator. Also records a value-delivery decomposition
-capability designed but not built, handed off as
-`skill-foundry/completed-skill-starters/sp-value-decomposition.md`. Rationale:
-`decision-log/2026-07-15-provenance-and-planning-labels.md`.
-
-Sixth gap (2026-07-21): a seventh house amendment,
-`supporting_context_research`, makes intake active — prompting for held
-context, inferring work focus, and proposing a confirmed-before-search
-Confluence/Jira research scope. The source-input taxonomy gains a ninth
-row; Stage 01 gains the research step; Stages 02/03 and the
-`context-elicitation`/`scope-dependency-mapper` skills move to `to-review`.
-Raised by the operator; none of it has run on-engine. Rationale:
-`decision-log/2026-07-21-supporting-context-research.md`; gate evidence:
-`skill-foundry/decision-log/2026-07-21-supporting-context-skill-revision-pass.md`.
+- **Copilot live tests.** No stage or skill has a confirmed Copilot run on
+  record. Rovo runs are the only on-engine evidence (2026-08-01).
+- **Split-engine path (Sixteenth gap).** The commit packet and Stage 05/06
+  packet entries have not yet run end to end on an engine.
+- **Story, task and spike schemas (Second gap).** These are still pending
+  operator ratification against the real Jira configuration at
+  instantiation.
+- **Process decomposition (Twelfth gap).** This is not built. The brief is at
+  `skill-foundry/backlog-skill-starters/sp-process-decomposition.md`.
+- **SharePoint-ready restructure (2026-12-12).** History moved out, the
+  WR and runtime blocks were added, Stage 01's research step moved to
+  `reference/supporting-context-research.md`, and scope became one field.
+  Not run on-engine. Rationale:
+  `decision-log/2026-12-12-sharepoint-ready-restructure.md`.
 
 ## Reference material (Layer-3)
 
 | Artifact | Location | Covers |
 |---|---|---|
-| AI Refinement — Hybrid Definition | `reference/ai-refinement-hybrid.md` (verified — clipping + house amendments) | Guardrails, persona (incl. communication_style enforcement), hierarchy, source schemas (solution_epic, feature), workflow cadence, triggers, eleven house amendments (five on-engine-proven, six operator-raised) |
-| Bulk Child Creation | `produced-skills/bulk-child-creation/SKILL.md` (verified — 1.2) | Band ③'s single pass: set recognition and the set-versus-item test, the separate bulk acknowledgment, list/spreadsheet ingest, required-field drafting with the stop-at-the-evidence rule, separated suggested items, sequential creation in ≤10-item sub-batches with halt-on-failure, Markdown handoff degrade path |
+| AI Refinement — Hybrid Definition | `reference/ai-refinement-hybrid.md` (to-review — 1.9, clipping + house amendments) | Guardrails, persona (incl. communication_style enforcement), hierarchy, source schemas (solution_epic, feature), workflow cadence, triggers, twelve house amendments (five on-engine-proven, seven operator-raised) |
+| Bulk Child Creation | `produced-skills/bulk-child-creation/SKILL.md` (to-review — 1.3) | Band ③'s single pass: set recognition and the set-versus-item test, the separate bulk acknowledgment, list/spreadsheet ingest, required-field drafting with the stop-at-the-evidence rule, separated suggested items, sequential creation in ≤10-item sub-batches with halt-on-failure, Markdown handoff degrade path |
+| Change History | `reference/ai-refinement-history.md` (to-review) | Not a runtime contract: HUB promotion history, closed known gaps, hybrid version notes and changelog |
+| Supporting-Context Research | `reference/supporting-context-research.md` (to-review) | Stage 01 step 8 in full: context prompt, work-focus inference, confirm-then-hunt loop, research record |
 | Commit Packet | `reference/commit-packet.md` (to-review) | Split-engine handoff at the commit boundary: header, signed-off items under schema names, fallout, decisions left to the user, return slip — prefixed by the shared executor brief from `methodology/engine-handoff-contract.md`; also Stage 06's no-write-path output in either mode |
 | Session-Continuation Handoff | `reference/session-continuation-handoff.md` (verified) | Document shape for resuming this flow's own progress in a fresh session when `session_budget_checkpoint` stops the current one: stage reached, items completed, items remaining, recommended priority order |
-| Work Item Schemas — Refinable Set | `reference/work-item-schemas.md` (verified, house extension) | Schema registry for all seven refinable types; story/task/spike/portfolio_epic/bug extensions (bug now carries app_code/root_cause alongside description); sub_task out-of-scope declaration; extension field constraints; mandatory-label, hierarchy-level, and field-capability cross-cutting notes |
+| Work Item Schemas — Refinable Set | `reference/work-item-schemas.md` (to-review, house extension) | Schema registry for all seven refinable types; story/task/spike/portfolio_epic/bug extensions (bug now carries app_code/root_cause alongside description); sub_task out-of-scope declaration; extension field constraints; mandatory-label, hierarchy-level, and field-capability cross-cutting notes |
 | Platform Stakeholder Register | `reference/platform-stakeholder-register.md` (claimed clipping — network-engineering instance) | Stakeholder role-types, coalitions, conflict axes, escalation routing |
 | Platform Stakeholder Register — Template | `reference/platform-stakeholder-register-template.md` (verified, house extension) | Domain-neutral register structure for instantiating a stakeholder register in any domain |
 | Confluence Instantiation Guide | `reference/confluence-instantiation-guide.md` (verified — 1.2, house extension) | Page-tree structure, mapping rules, and operator checklist for REC-01/02/10 (Confluence migration, Rovo agent deployment) — prepared, not executed |

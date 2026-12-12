@@ -21,11 +21,11 @@ description: >
 # --- provenance (house layer) ---
 id: bulk-child-creation
 type: skill
-artifact-version: "1.2"
+artifact-version: "1.3"
 status: living
-truth-level: verified
+truth-level: to-review
 created: 2026-07-31
-updated: 2026-10-28
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -102,7 +102,7 @@ flowchart LR
 - **Does not fire on (near-misses):**
   - **One complex item with many scope bullets** — the most likely misfire, and
     the one to guard hardest. Twelve bullets describing facets of one outcome
-    are one item's `in_scope`, not twelve items. See the worked example in
+    are the in-scope part of one item's `scope`, not twelve items. See the worked example in
     Method step 2.
   - Two or three items surfacing from meeting minutes — ordinary sequential
     Band ② runs, unchanged.
@@ -133,7 +133,7 @@ flowchart LR
 2. **Distinguish a set from one item — the hard test.** Before proposing
    anything, apply it: *would each row stand alone as a work item with its own
    acceptance criteria?* If the rows are facets of one outcome, this is one
-   item with a populated `in_scope`, and the answer is a single Band ② run.
+   item with a populated `scope`, and the answer is a single Band ② run.
 
    *Worked example.* A document listing "Upgrade the core switches," "Upgrade
    the distribution switches," "Upgrade the access switches," each with its own
@@ -426,6 +426,7 @@ A single output of this skill is acceptable when:
 
 ## Changelog
 
+- **1.3** (2026-12-12) — In scope and out of scope are now one `scope` field with two labeled parts (ai-refinement `scope_single_field`; work-item-schemas 1.9). See `icp-flows/ai-refinement/decision-log/2026-12-12-sharepoint-ready-restructure.md`.
 - **1.2** (2026-10-21) — Step 12 points to the `ai-refinement` commit packet
   as the superset of the Markdown handoff document for runs from Stage 06.
 - **1.1** (2026-08-05) — Added sub-batch chunking to step 10: sets over ten

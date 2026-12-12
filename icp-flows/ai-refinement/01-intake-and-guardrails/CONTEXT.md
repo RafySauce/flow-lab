@@ -4,11 +4,11 @@ title: "Stage 01 — Intake & Guardrails"
 type: stage-context
 stage: 1
 review-intensity: heavy
-artifact-version: "1.17"
+artifact-version: "1.18"
 status: living
-truth-level: verified
+truth-level: to-review
 created: 2026-07-03
-updated: 2026-10-09
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -17,6 +17,7 @@ data-class: public
 related:
   - "[[ai-refinement]]"
   - "[[ai-refinement-hybrid]]"
+  - "[[supporting-context-research]]"
   - "[[work-item-schemas]]"
   - "[[value-decomposition]]"
   - "[[bulk-child-creation]]"
@@ -27,24 +28,22 @@ related:
 
 ## Inputs
 
-| Input | Source | Required |
-|---|---|---|
-| Trigger phrase ("Run AI Refinement", "Start Refinement", "I want to refine") | User | Yes |
-| Work item type (agent-proposed from source material when available, otherwise user-selected) | User + agent | Yes |
-| Guardrails, persona contract, field definitions, house amendments | `../reference/ai-refinement-hybrid.md` | Yes |
-| Work-item schema registry (refinable set + out-of-scope types) | `../reference/work-item-schemas.md` | Yes |
-| Source material (see HUB "Common source inputs" — email request, vendor action notice, meeting minutes/notes, chat-stated requirement, structured requirements document, incident/problem record, architecture/design artifact, prior completed work record, enumerated item set, or unclassified) | User | No |
-| Enumerated item set, where the input is set-shaped (CSV/XLSX or Jira export, attached file, pasted table or list, vendor documentation listing required actions, conversational enumeration, or an accepted `value-decomposition` child set) | User | No |
-| User's stated expected item count, for a tabular or exported set | User | If bulk |
-| User-supplied context material (Confluence pages/links, exported Miro content, PDF files, email content, meeting notes) | User, prompted at the supporting-context research step | No |
-| Confluence/Jira search results for the confirmed research scope (read-only, engine-native) | Confluence + Jira (via native lookup) | No |
-| Resolved Confluence space key(s), when the operator names a space by team/project name rather than key | Confluence space-title search (via native lookup) | If a space is named |
-| Content-access probe result per document (verified / excerpt-only / inaccessible) | Confluence + Jira (via native lookup) | No |
-| OneDrive/SharePoint search results for the confirmed research scope (Copilot + live Microsoft Graph/OneDrive connector only, read-only, engine-native) | OneDrive/SharePoint (via native Graph lookup) | No |
-| User-supplied search-term filters (technology stack names, app/system codes, team names, team member names) — addition to or explicit override of agent-proposed terms | User | No |
-| User-stated time-frame for supporting-context research (defaults to the past 6 months if unspecified) | User | No |
-| Stakeholder register, if one is loaded for this domain | the bundled `platform-stakeholder-register.md`, the user's own register, or one built from `platform-stakeholder-register-template.md` (choice offered at step 11) | No |
-| Existing Jira labels for the target project/space (live query, for team_code inference) | Jira (via native lookup) | Yes |
+- Trigger phrase ("Run AI Refinement", "Start Refinement", "I want to refine"). Source: User. Required: Yes.
+- Work item type (agent-proposed from source material when available, otherwise user-selected). Source: User + agent. Required: Yes.
+- Guardrails, persona contract, field definitions, house amendments. Source: `../reference/ai-refinement-hybrid.md`. Required: Yes.
+- Work-item schema registry (refinable set + out-of-scope types). Source: `../reference/work-item-schemas.md`. Required: Yes.
+- Source material (see HUB "Common source inputs" — email request, vendor action notice, meeting minutes/notes, chat-stated requirement, structured requirements document, incident/problem record, architecture/design artifact, prior completed work record, enumerated item set, or unclassified). Source: User. Required: No.
+- Enumerated item set, where the input is set-shaped (CSV/XLSX or Jira export, attached file, pasted table or list, vendor documentation listing required actions, conversational enumeration, or an accepted `value-decomposition` child set). Source: User. Required: No.
+- User's stated expected item count, for a tabular or exported set. Source: User. Required: If bulk.
+- User-supplied context material (Confluence pages/links, exported Miro content, PDF files, email content, meeting notes). Source: User, prompted at the supporting-context research step. Required: No.
+- Confluence/Jira search results for the confirmed research scope (read-only, engine-native). Source: Confluence + Jira (via native lookup). Required: No.
+- Resolved Confluence space key(s), when the operator names a space by team/project name rather than key. Source: Confluence space-title search (via native lookup). Required: If a space is named.
+- Content-access probe result per document (verified / excerpt-only / inaccessible). Source: Confluence + Jira (via native lookup). Required: No.
+- OneDrive/SharePoint search results for the confirmed research scope (Copilot + live Microsoft Graph/OneDrive connector only, read-only, engine-native). Source: OneDrive/SharePoint (via native Graph lookup). Required: No.
+- User-supplied search-term filters (technology stack names, app/system codes, team names, team member names) — addition to or explicit override of agent-proposed terms. Source: User. Required: No.
+- User-stated time-frame for supporting-context research (defaults to the past 6 months if unspecified). Source: User. Required: No.
+- Stakeholder register, if one is loaded for this domain. Source: the bundled `platform-stakeholder-register.md`, the user's own register, or one built from `platform-stakeholder-register-template.md` (choice offered at step 11). Required: No.
+- Existing Jira labels for the target project/space (live query, for team_code inference). Source: Jira (via native lookup). Required: Yes.
 
 ## Process
 
@@ -141,105 +140,16 @@ is set-shaped and the user accepts bulk creation mode
    Ordinary single-item refinement — the user states no decomposition
    intent, including a run that merely has a parent link already set —
    proceeds to step 8 as before.
-8. **Supporting-context research** — the pipeline's active look for grounding
-   documents (`supporting_context_research` house amendment,
-   `../reference/ai-refinement-hybrid.md`):
-   - **Context prompt** — ask the user for material they already hold:
-     Confluence documents or links, exported Miro content, PDF files, email
-     content, meeting notes. Each supplied item is typed against the HUB
-     taxonomy and screened per step 4 before it enters the session.
-   - **Work-focus inference** — classify the work's focus from the user's
-     initial prompt and supplied material, stating the rationale, and select
-     the document-target profile: **engineering/enhancement** → architecture,
-     data, and topology documentation — SAD (systems architecture diagram)
-     first, then HLD/LLD, ADRs, data models, network/topology diagrams;
-     **operations** (OS upgrades, hardware refreshes, maintenance) →
-     runbooks, MOPs/SOPs, upgrade/refresh guides, and especially prior
-     completed processes of the same type in the same areas (closed Jira
-     items, closure notes, past change records); **mixed/unclear** → propose
-     both sets and let the user trim.
-   - **Propose research scope** — name the Confluence spaces, Jira projects,
-     search terms, and document types to be searched (read-only, via the
-     engine's native Confluence/Jira capabilities — the same access class as
-     the team_code query below and Stage 06's parent-candidate query).
-     **Space-key resolution first:** where the operator names a Confluence
-     space by team or project name rather than its space key, resolve the
-     key before any content query runs — search spaces by title match, and
-     if more than one space matches, present the options for the operator to
-     pick. Cache the resolved key for every subsequent query this session;
-     never assume a name matches its key outright. This is the flowspace's
-     `content_access_verification` house amendment
-     (`../reference/ai-refinement-hybrid.md`). The proposed spaces and
-     projects default to recency, never a blanket sweep:
-     start from the top 3 most recently created and most recently touched
-     Confluence spaces and Jira projects for the requesting user, determined
-     via the engine's native lookup. Where a person or team is named — by
-     the user directly, or surfaced from supplied material such as a
-     transcript or meeting summary — also propose spaces/projects associated
-     with that person or team, expanding the top-3 default rather than
-     replacing it. Search terms combine two sources in one proposal: the
-     agent's work-focus-inferred terms, and any terms the user supplies
-     directly — offer technology stack names, app/system codes, team names,
-     and team member names as explicit examples of what the user can
-     provide. A user-supplied term is additive by default; if the user
-     states it replaces an agent-proposed term, name that replacement
-     explicitly rather than dropping the term silently. Bound documents to a
-     default 6-month window (creation or last-updated date) unless the user
-     states a different window, which overrides the default; name the
-     confirmed window in the proposal. The user confirms, trims, or
-     redirects the whole scope — spaces/projects,
-     terms, document types, and time window — before any search runs. **No
-     live Confluence/Jira query path available** (running in a chat session
-     with no native connector or sanctioned integration, per
-     `START-HERE.md`'s capability probe): skip the hunt-and-present step below
-     and rely on the context prompt above instead — ask the user to paste any
-     additional material they hold rather than proposing a search that can't
-     run; record the missing search as a gap, same as a document not found.
-   - **OneDrive/SharePoint surface (Copilot-conditioned)** — where the
-     session's host engine is Copilot and a live Microsoft Graph/OneDrive
-     connector is present (per `START-HERE.md`'s capability probe), fold an
-     OneDrive/SharePoint proposal — the same top-3 recency default and
-     6-month window — into the one scope confirmation above; it is never a
-     separate approval step. **Engine is not Copilot, or no live Graph/
-     OneDrive connector is present:** skip this surface entirely — do not
-     propose it — and record the skipped surface as a gap, same as a
-     document not found.
-   - **Hunt and present** — run the confirmed searches (Confluence, Jira, and
-     OneDrive/SharePoint when in scope); present findings as a
-     candidate list (title, location, why it looks relevant); the user
-     selects what enters the session. Every selected document passes the
-     step 4 data-safety screen and gets a taxonomy type tag. Where a parent
-     Confluence page or OneDrive folder enters the session — whether
-     user-supplied at the context prompt or surfaced by the hunt — give its
-     immediate children a quick relevance pass and fold relevant ones into
-     the same candidate list, one level deep by default; treat a deeper
-     crawl as an explicit widening, not automatic. If the user
-     asks to widen the hunt (more Confluence spaces, more Jira projects,
-     more OneDrive folders, a deeper child-page/child-folder crawl),
-     repeat with the widened scope — every widening explicitly
-     user-confirmed, never silently expanded.
-   - **Content-access probe** — before broad content queries run against a
-     resolved Confluence space, attempt to read one known page's full body
-     in that space (`content_access_verification`,
-     `../reference/ai-refinement-hybrid.md`). Metadata-level search (CQL,
-     title match) and full-body read access are different permission gates
-     — a title/excerpt hit is not evidence the body is readable. Tag every
-     document entering the session — user-supplied or search-selected —
-     with `research_confidence`: `verified` (full body read), `excerpt-only`
-     (only a CQL/metadata-level excerpt or title was accessible), or
-     `inaccessible` (found but unreadable, or the space's probe failed
-     outright). Anything short of `verified` is stated to the operator
-     plainly, with three options: proceed with excerpt-level research
-     (confidence gaps flagged as research progresses), paste the key content
-     inline, or pause for access remediation and retry. The operator's
-     choice, never assumed.
-   - **Record** — note what was sought, found, selected, and *not found*,
-     along with the surfaces actually searched, the confirmed time window,
-     any child-page/child-folder sweep results, and each selected
-     document's `research_confidence` tag. A
-     missing expected document (e.g., no SAD for an engineering-focused item)
-     is a recorded gap for Stages 02–03 to work around, never a blocker and
-     never silently substituted with invented content.
+8. **Supporting-context research.** This is the pipeline's active look for grounding
+   documents (`supporting_context_research`, `../reference/ai-refinement-hybrid.md`).
+   Run it in full from `../reference/supporting-context-research.md`.
+   In brief: prompt for held material, infer the work focus, propose a
+   recency-defaulted, read-only research scope that the user confirms before
+   any search runs, resolve space keys and probe content access (each
+   document gets a `research_confidence` tag), hunt with confirmed widening
+   only, then record what was sought, found, selected and not found. A
+   missing expected document is a recorded gap, never a blocker and never
+   invented content.
 9. **Planning-label resolution** — the provenance label
    (`refine-ai-flow-v<version>`) was already stated at step 5 and needs no
    further resolution — it carries no query, no candidates, nothing to
@@ -297,7 +207,7 @@ is set-shaped and the user accepts bulk creation mode
     - **Set-versus-item test, applied before anything is proposed.** Would
       each row stand alone as a work item with its own acceptance criteria? If
       the rows are facets of one outcome, this is **one** item with a
-      populated `in_scope`, and the run proceeds through Band ② as normal.
+      populated `scope`, and the run proceeds through Band ② as normal.
       Three switch upgrades with their own site lists and maintenance windows
       are three items; "update firmware / validate routing tables / confirm
       monitoring coverage / roll back if BGP fails" under one switch upgrade
@@ -389,26 +299,24 @@ is set-shaped and the user accepts bulk creation mode
 
 ## Outputs
 
-| Output | Consumed by | Format |
-|---|---|---|
-| Acknowledged responsibility flag | Stage 02 | boolean |
-| Selected work item type + loaded schema (+ agent rationale, if proposed) | Stages 02–06 | YAML schema reference + text |
-| Decomposition handoff (if triggered): accepted children, each pre-seeded with parent context + drafted value statement | `value-decomposition` output, consumed by a Stage 02 run per accepted child | list of pre-seeded run contexts |
-| Active persona contract (communication_style binding) | Stages 02–06 | persona object |
-| Screened source material + input-type tag (when provided) | Stage 02 | text + type tag |
-| Work-focus classification (engineering/enhancement, operations, or mixed) + rationale | Stages 02, 03 | text |
-| Supporting-context document set (each item typed + screened) | Stages 02, 03 | tagged document list |
-| research_confidence per document (verified / excerpt-only / inaccessible) | Stages 02, 03, 05 | tag per document |
-| Research record (sought / found / selected / not found, surfaces searched, confirmed time window, any child-page/child-folder sweep results, and per-document research_confidence) | Stages 02, 03; run decision log | text |
-| Selected mode (fast-track / full-interactive) + rationale | Stages 02–06 | text |
-| Selected creation mode (bulk / single-item) + rationale, item count, and per-row type reading | `bulk-child-creation` (Band ③), Stages 05–06 | text + typed row list |
-| Bulk acknowledgment record (taken as its own act, with the five stated points) | `bulk-child-creation`, Stage 06; run decision log | boolean + transcript reference |
-| Normalized item set (screened, typed per row, count confirmed) | `bulk-child-creation` | tabular row list |
-| Batch-scope answers (team_code, quarter, due-date anchor, intended parent) | `bulk-child-creation`, Stage 06 | text |
-| Stakeholder-register grounding status (grounded / ungrounded) | Stages 02, 03 | boolean + register reference |
-| Provenance label (`refine-ai-flow-v<version>`) | Stage 06 | text |
-| Resolved team_code (+ query rationale) | Stage 06 | text |
-| Resolved planning quarter (session default) | Stage 06 | text (`<yyyy>-q<n>`) |
+- Acknowledged responsibility flag. Consumed by: Stage 02. Format: boolean.
+- Selected work item type + loaded schema (+ agent rationale, if proposed). Consumed by: Stages 02–06. Format: YAML schema reference + text.
+- Decomposition handoff (if triggered): accepted children, each pre-seeded with parent context + drafted value statement. Consumed by: `value-decomposition` output, consumed by a Stage 02 run per accepted child. Format: list of pre-seeded run contexts.
+- Active persona contract (communication_style binding). Consumed by: Stages 02–06. Format: persona object.
+- Screened source material + input-type tag (when provided). Consumed by: Stage 02. Format: text + type tag.
+- Work-focus classification (engineering/enhancement, operations, or mixed) + rationale. Consumed by: Stages 02, 03. Format: text.
+- Supporting-context document set (each item typed + screened). Consumed by: Stages 02, 03. Format: tagged document list.
+- research_confidence per document (verified / excerpt-only / inaccessible). Consumed by: Stages 02, 03, 05. Format: tag per document.
+- Research record (sought / found / selected / not found, surfaces searched, confirmed time window, any child-page/child-folder sweep results, and per-document research_confidence). Consumed by: Stages 02, 03; run decision log. Format: text.
+- Selected mode (fast-track / full-interactive) + rationale. Consumed by: Stages 02–06. Format: text.
+- Selected creation mode (bulk / single-item) + rationale, item count, and per-row type reading. Consumed by: `bulk-child-creation` (Band ③), Stages 05–06. Format: text + typed row list.
+- Bulk acknowledgment record (taken as its own act, with the five stated points). Consumed by: `bulk-child-creation`, Stage 06; run decision log. Format: boolean + transcript reference.
+- Normalized item set (screened, typed per row, count confirmed). Consumed by: `bulk-child-creation`. Format: tabular row list.
+- Batch-scope answers (team_code, quarter, due-date anchor, intended parent). Consumed by: `bulk-child-creation`, Stage 06. Format: text.
+- Stakeholder-register grounding status (grounded / ungrounded). Consumed by: Stages 02, 03. Format: boolean + register reference.
+- Provenance label (`refine-ai-flow-v<version>`). Consumed by: Stage 06. Format: text.
+- Resolved team_code (+ query rationale). Consumed by: Stage 06. Format: text.
+- Resolved planning quarter (session default). Consumed by: Stage 06. Format: text (`<yyyy>-q<n>`).
 
 ## Verify
 
@@ -417,7 +325,9 @@ consume. Check that the loaded schema's required-field list matches the selected
 work-item type's entry in `../reference/work-item-schemas.md` field-for-field —
 and, for `solution_epic` and `feature`, that the registry entry still matches
 `../reference/ai-refinement-hybrid.md` (the clipping is authoritative for those
-two; a divergence is a registry defect, not a schema change). The failure this
+two; a divergence is a registry defect, not a schema change). Under the
+`scope_single_field` amendment, the registry's one `scope` field matches the
+clipping's `in_scope` and `out_of_scope`. The failure this
 catches is a downstream stage refining against a stale or wrong-type schema.
 Running this check leaves a one-line result in the run's decision log.
 

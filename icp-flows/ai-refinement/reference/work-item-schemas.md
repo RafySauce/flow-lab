@@ -2,11 +2,11 @@
 id: work-item-schemas
 title: "Work Item Schemas — Refinable Set (House Extension)"
 type: specification
-artifact-version: "1.8"
+artifact-version: "1.9"
 status: living
-truth-level: verified
+truth-level: to-review
 created: 2026-07-03
-updated: 2026-10-09
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -179,8 +179,7 @@ work_item_types:
       problem_statement: required
       business_outcomes: required
       customer_business_value: required
-      in_scope: required
-      out_of_scope: required
+      scope: required # one field, "In scope:" then "Out of scope:" (1.9)
       dependencies: required
       acceptance_criteria: required
       risks: optional
@@ -194,8 +193,7 @@ work_item_types:
       problem_statement: required
       business_outcomes: required
       customer_business_value: required
-      in_scope: required
-      out_of_scope: required
+      scope: required # one field, "In scope:" then "Out of scope:" (1.9)
       dependencies: required
       acceptance_criteria: required
       risks: optional
@@ -208,8 +206,7 @@ work_item_types:
     fields:
       summary: required
       customer_business_value: required
-      in_scope: required
-      out_of_scope: required
+      scope: required # one field, "In scope:" then "Out of scope:" (1.9)
       acceptance_criteria: required
       type_of_work: required
       work_category: required
@@ -221,8 +218,7 @@ work_item_types:
     fields:
       summary: required
       customer_business_value: required
-      in_scope: required
-      out_of_scope: required
+      scope: required # one field, "In scope:" then "Out of scope:" (1.9)
       acceptance_criteria: required
       type_of_work: required
       work_category: required
@@ -233,8 +229,7 @@ work_item_types:
     fields:
       summary: required
       customer_business_value: required
-      in_scope: required
-      out_of_scope: required
+      scope: required # one field, "In scope:" then "Out of scope:" (1.9)
       acceptance_criteria: required
       type_of_work: required
       work_category: required
@@ -296,6 +291,12 @@ field_definitions_extension:
       bug; should also state severity (blocker | critical | major | minor)
       and environment where known, folded into the same field rather than
       tracked separately
+  scope: # every type that schemas it (1.9, scope_single_field)
+    rule: one field with two labeled parts in this order, "In scope:" then
+      "Out of scope:". The in-scope part is specific, bounded and traceable
+      to the problem statement. The out-of-scope part names at least one
+      real exclusion with a reason ("everything else" fails). Both parts are
+      present; an empty part is never acceptable
   app_code: # bug-specific (1.8) — no other current type schemas this field
     rule: must name the specific application or system code the reported
       defect affects, using the same app/system-code convention Stage 01
@@ -330,17 +331,17 @@ Recorded so the operator can ratify the *reasoning*, not just the field lists:
    type traverses the Jira board workflow after commit, and the board's
    column-transition rules key off these two fields regardless of issue type
    (see rule 5). `story` differs from `feature`/`task` only in scope framing
-   (`in_scope`/`out_of_scope`), not in board-interaction fields.
+   (`scope`), not in board-interaction fields.
 3. **`dependencies` is a schema field only where the source made it one**
    (`solution_epic`). For all other types, Stage 03 still classifies
    dependencies and Stage 06 still creates the Jira issue links — the source's
    own `feature` schema establishes that dependency *links* don't require a
    dependency *text field*.
 4. **A spike's scope contract is its question and timebox.** The spike schema
-   deliberately carries no `in_scope`/`out_of_scope` fields: Stage 03's scope
+   deliberately carries no `scope` field: Stage 03's scope
    package still runs and bounds the investigation, but its output informs
    `question_to_answer` and `acceptance_criteria` (exit criteria) rather than
-   landing in separate fields. Alternative (add both scope fields for
+   landing in a scope field. Alternative (add the scope field for
    uniformity) is logged for the operator.
 5. **Board-interaction fields are required wherever the board demands them,
    not wherever the source schema happened to define them.** `type_of_work`
@@ -381,7 +382,7 @@ Recorded so the operator can ratify the *reasoning*, not just the field lists:
    its own custom field — trading structured, individually-mappable fields
    for a smaller, more consistent schema shape (summary + description +
    acceptance criteria, same skeleton `story`/`task` already use via
-   `in_scope`/`out_of_scope` in place of `description`). The content
+   `scope` in place of `description`). The content
    constraint that used to live on four separate fields now lives on
    `description` alone (see Extension field definitions, above) so Stage 04/05
    still check for it — the requirement to state reproduction steps and a
@@ -403,3 +404,11 @@ Recorded so the operator can ratify the *reasoning*, not just the field lists:
    item that reaches Stage 06 without them is a defect in the run, not an
    acceptable gap. See
    `../decision-log/2026-08-21-bug-root-cause-and-app-code-fields.md`.
+9. **Scope is one field (1.9).** The clipping's `in_scope` and `out_of_scope`
+   are held in one `scope` field with "In scope:" and "Out of scope:" parts,
+   to match a Jira configuration that has one scope field. The discipline is
+   unchanged: both parts are required wherever both fields were, and the
+   out-of-scope part still names a real exclusion. Operator decision
+   (2026-12-12), recorded as the `scope_single_field` house amendment in
+   `ai-refinement-hybrid.md`. See
+   `../decision-log/2026-12-12-sharepoint-ready-restructure.md`.

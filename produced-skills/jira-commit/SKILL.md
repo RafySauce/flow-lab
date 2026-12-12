@@ -22,11 +22,11 @@ description: >
 # --- provenance (house layer) ---
 id: jira-commit
 type: skill
-artifact-version: "1.12"
+artifact-version: "1.13"
 status: living
-truth-level: verified
+truth-level: to-review
 created: 2026-07-03
-updated: 2026-10-09
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -118,7 +118,7 @@ flowchart LR
    severity/environment live, per the registry's content rule for that
    field. For every remaining
    registry field for the type — problem_statement, business_outcomes,
-   customer_business_value, in_scope, out_of_scope, type_of_work,
+   customer_business_value, scope (one field, in and out parts), type_of_work,
    work_category, acceptance_criteria, for spikes question_to_answer and
    timebox, and for bugs app_code and root_cause — discover the per-instance custom-field ID, seeded by the
    registry's field names, then **test the field's actual accepted format**
@@ -378,6 +378,7 @@ A single output of this skill is acceptable when:
 
 ## Changelog
 
+- **1.13** (2026-12-12) — One `scope` field replaces in/out scope (ai-refinement `scope_single_field`).
 - **1.12** (2026-08-21) — `bug` gains two required custom fields, `app_code`
   and `root_cause` (work-item-schemas registry 1.7 → 1.8, operator
   instruction: every generated bug must state which application it affects

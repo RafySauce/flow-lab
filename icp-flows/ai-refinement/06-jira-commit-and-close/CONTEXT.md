@@ -4,11 +4,11 @@ title: "Stage 06 — Jira Commit & Close"
 type: stage-context
 stage: 6
 review-intensity: heavy
-artifact-version: "1.13"
+artifact-version: "1.14"
 status: living
 truth-level: to-review
 created: 2026-07-03
-updated: 2026-10-21
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -76,7 +76,7 @@ producing engine.
      `description` carries steps to reproduce, expected result, actual
      result, and (where known) severity and environment as prose, per the
      registry's Extension field definitions
-   - Custom fields (per the type's registry schema): problem_statement, business_outcomes, customer_business_value, in_scope, out_of_scope, type_of_work, work_category, acceptance_criteria, question_to_answer, timebox (spike — map or create at instantiation per the registry), app_code, root_cause (bug — map or create at instantiation per the registry)
+   - Custom fields (per the type's registry schema): problem_statement, business_outcomes, customer_business_value, scope (one field: In scope and Out of scope parts), type_of_work, work_category, acceptance_criteria, question_to_answer, timebox (spike — map or create at instantiation per the registry), app_code, root_cause (bug — map or create at instantiation per the registry)
    - **Field-capability test** (`commit_boundary_hardening`): for each custom
      field, test its actual accepted format in a defined fallback order —
      rich ADF payload first, then plain text, then folding the content into
