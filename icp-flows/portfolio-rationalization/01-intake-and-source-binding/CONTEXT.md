@@ -4,11 +4,11 @@ title: "Stage 01 — Intake & Source Binding"
 type: stage-context
 stage: 1
 review-intensity: heavy
-artifact-version: "1.2"
+artifact-version: "1.3"
 status: living
 truth-level: to-review
 created: 2026-07-28
-updated: 2026-08-01
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -24,18 +24,16 @@ related:
 
 ## Inputs
 
-| Input | Source | Required |
-|---|---|---|
-| Trigger phrase ("Run Portfolio Rationalization", "Start a portfolio review", "Rationalize the backlog") | Operator | Yes |
-| Target Jira project or space name | Operator | Yes |
-| Source mode declaration — live Jira or export | Operator | Yes |
-| Optional JQL narrowing filter | Operator | No |
-| Expected item count (for the parse/pagination check) | Operator | Yes |
-| Export file (CSV/XLSX), when source mode is export | Operator | Conditional — required in export mode |
-| Live Jira read access to the named project/space | Engine-native Jira capability | Conditional — required in live mode |
-| Field requirements, parity contract, degraded-signal table, denominator rule | `../reference/export-and-field-requirements.md` | Yes |
-| Session capability-probe result (Jira connector present or absent) | `START-HERE.md` Step 1, carried in as session context | Yes |
-| Prior cycle's field-availability report and denominator, if this is not the first cycle | Instance `decision-log/` | No |
+- Trigger phrase ("Run Portfolio Rationalization", "Start a portfolio review", "Rationalize the backlog"). Source: Operator. Required: Yes.
+- Target Jira project or space name. Source: Operator. Required: Yes.
+- Source mode declaration — live Jira or export. Source: Operator. Required: Yes.
+- Optional JQL narrowing filter. Source: Operator. Required: No.
+- Expected item count (for the parse/pagination check). Source: Operator. Required: Yes.
+- Export file (CSV/XLSX), when source mode is export. Source: Operator. Required: Conditional — required in export mode.
+- Live Jira read access to the named project/space. Source: Engine-native Jira capability. Required: Conditional — required in live mode.
+- Field requirements, parity contract, degraded-signal table, denominator rule. Source: `../reference/export-and-field-requirements.md`. Required: Yes.
+- Session capability-probe result (Jira connector present or absent). Source: `START-HERE.md` Step 1, carried in as session context. Required: Yes.
+- Prior cycle's field-availability report and denominator, if this is not the first cycle. Source: Instance `decision-log/`. Required: No.
 
 ## Process
 
@@ -157,17 +155,15 @@ related:
 
 ## Outputs
 
-| Output | Consumed by | Format |
-|---|---|---|
-| Normalized item set | Stages 02, 03, 04, 05 | One record per item, canonical field names, ISO dates, empties resolved |
-| Field-availability report | Stages 02, 03, 04 | Per canonical field: present/absent + populated-item count |
-| Completion denominator (count of §2 canonical fields resolved this cycle) | Stage 02 | Integer (≤19), with which canonical fields (if any) were unavailable |
-| Confirmed item count | Stage 02 | Integer |
-| Cycle scope record (project/space, JQL filter verbatim, source mode, run date) | Stages 05, 06; instance decision log | Text |
-| Degraded-signal list (which fields are missing and what each degrades) | Stages 02, 03, 04, 05 | Field → consequence table |
-| Data-class screen result | Instance decision log | Pass, or halt with cause |
-| Connected-space discovery outcome (no candidates / resolved / declined) | Stage 02, instance decision log | Text, plus the connected-space list when resolved |
-| Connected-space hierarchy context (conditional — present only when discovery resolved candidates) | Stage 02 (hierarchy view only) | Key, Issue Type, Summary, Parent key, Status — never added to the primary item set or its count |
+- Normalized item set. Consumed by: Stages 02, 03, 04, 05. Format: One record per item, canonical field names, ISO dates, empties resolved.
+- Field-availability report. Consumed by: Stages 02, 03, 04. Format: Per canonical field: present/absent + populated-item count.
+- Completion denominator (count of §2 canonical fields resolved this cycle). Consumed by: Stage 02. Format: Integer (≤19), with which canonical fields (if any) were unavailable.
+- Confirmed item count. Consumed by: Stage 02. Format: Integer.
+- Cycle scope record (project/space, JQL filter verbatim, source mode, run date). Consumed by: Stages 05, 06; instance decision log. Format: Text.
+- Degraded-signal list (which fields are missing and what each degrades). Consumed by: Stages 02, 03, 04, 05. Format: Field → consequence table.
+- Data-class screen result. Consumed by: Instance decision log. Format: Pass, or halt with cause.
+- Connected-space discovery outcome (no candidates / resolved / declined). Consumed by: Stage 02, instance decision log. Format: Text, plus the connected-space list when resolved.
+- Connected-space hierarchy context (conditional — present only when discovery resolved candidates). Consumed by: Stage 02 (hierarchy view only). Format: Key, Issue Type, Summary, Parent key, Status — never added to the primary item set or its count.
 
 ## Verify
 

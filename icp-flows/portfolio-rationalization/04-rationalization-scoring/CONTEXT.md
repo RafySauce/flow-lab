@@ -4,11 +4,11 @@ title: "Stage 04 — Rationalization Scoring"
 type: stage-context
 stage: 4
 review-intensity: light
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: to-review
 created: 2026-07-28
-updated: 2026-07-29
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -23,18 +23,16 @@ related:
 
 ## Inputs
 
-| Input | Source | Required |
-|---|---|---|
-| Normalized item set (Created, Updated, Status, Status Category, Due date, Comments) | Stage 01 | Yes |
-| Field-availability report and degraded-signal list | Stage 01 | Yes |
-| Per-item field-completion percentage with absolute counts | Stage 02 | Yes |
-| Age ranking (for the sanity cross-check) | Stage 02 | Yes |
-| Per-item mapping record — area, confidence band, score, secondary match | Stage 03 | Yes |
-| Summary-only / degraded mapping flags | Stage 03 | Yes |
-| Dictionary provenance (`operator-authored` / `inferred-and-confirmed`) | Stage 03 | Yes |
-| The scoring model — dimensions, ramps, ceilings, corroboration rule | `../reference/close-score-model.md` | Yes |
-| Instance status→adjustment mapping (real workflow statuses onto the model's table) | Instance `decision-log/`, set at instantiation | Yes |
-| Calibration ratification status | Instance `decision-log/` | Yes |
+- Normalized item set (Created, Updated, Status, Status Category, Due date, Comments). Source: Stage 01. Required: Yes.
+- Field-availability report and degraded-signal list. Source: Stage 01. Required: Yes.
+- Per-item field-completion percentage with absolute counts. Source: Stage 02. Required: Yes.
+- Age ranking (for the sanity cross-check). Source: Stage 02. Required: Yes.
+- Per-item mapping record — area, confidence band, score, secondary match. Source: Stage 03. Required: Yes.
+- Summary-only / degraded mapping flags. Source: Stage 03. Required: Yes.
+- Dictionary provenance (`operator-authored` / `inferred-and-confirmed`). Source: Stage 03. Required: Yes.
+- The scoring model — dimensions, ramps, ceilings, corroboration rule. Source: `../reference/close-score-model.md`. Required: Yes.
+- Instance status→adjustment mapping (real workflow statuses onto the model's table). Source: Instance `decision-log/`, set at instantiation. Required: Yes.
+- Calibration ratification status. Source: Instance `decision-log/`. Required: Yes.
 
 ## Process
 
@@ -100,15 +98,13 @@ related:
 
 ## Outputs
 
-| Output | Consumed by | Format |
-|---|---|---|
-| Per-item close score | Stage 05 (banding), Stage 06 | Integer, −10 to 114, unclamped |
-| Per-item dimension breakdown | Stage 05 (packet evidence), Stage 06 | Five named dimensions with their points and the inputs each was computed from |
-| Corroboration count and firing dimensions | Stage 05 — **required for banding** | Integer 0–5 + the named dimensions above midpoint |
-| Ranked portfolio | Stage 05, Stage 06 | Items ordered by total, descending |
-| Per-item scoring caveats | Stage 05 (packet), Stage 06 | Low-confidence staleness, degraded mapping, unmapped status, unknown due date, inferred-dictionary provenance — per item |
-| Calibration status declaration | Stage 05, Stage 06; cycle decision log | Ratified / unratified, with the model's `artifact-version` |
-| Sanity-check result vs. Stage 02 | Cycle decision log | Pass, or the divergence found |
+- Per-item close score. Consumed by: Stage 05 (banding), Stage 06. Format: Integer, −10 to 114, unclamped.
+- Per-item dimension breakdown. Consumed by: Stage 05 (packet evidence), Stage 06. Format: Five named dimensions with their points and the inputs each was computed from.
+- Corroboration count and firing dimensions. Consumed by: Stage 05 — **required for banding**. Format: Integer 0–5 + the named dimensions above midpoint.
+- Ranked portfolio. Consumed by: Stage 05, Stage 06. Format: Items ordered by total, descending.
+- Per-item scoring caveats. Consumed by: Stage 05 (packet), Stage 06. Format: Low-confidence staleness, degraded mapping, unmapped status, unknown due date, inferred-dictionary provenance — per item.
+- Calibration status declaration. Consumed by: Stage 05, Stage 06; cycle decision log. Format: Ratified / unratified, with the model's `artifact-version`.
+- Sanity-check result vs. Stage 02. Consumed by: Cycle decision log. Format: Pass, or the divergence found.
 
 ## Verify
 
