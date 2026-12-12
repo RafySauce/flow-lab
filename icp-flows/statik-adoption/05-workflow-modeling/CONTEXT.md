@@ -4,11 +4,11 @@ title: "Stage 05 — Workflow Modeling"
 type: stage-context
 stage: 5
 review-intensity: heavy
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-08-01
-updated: 2026-08-01
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -34,15 +34,13 @@ organisation chart.
 
 ## Inputs
 
-| Input | Source | Required |
-|---|---|---|
-| Work item type set | `work/03-work-item-types.md` | Yes |
-| Per-state residency (working/waiting per state) | `work/04-state-residency.md` | Yes — or its `unavailable` block |
-| Capability profile per type | `work/04-capability-profile.md` | Yes |
-| Measurement-basis declaration | `work/04-measurement-basis.md` | Yes |
-| Board status list and transition configuration | `work/01-bound-set.md` | Only in evidence-grounded mode |
-| Internal dissatisfaction set | `work/02-dissatisfaction-internal.md` | Yes |
-| Access to the delivery team | Operator arranges | Yes — this stage cannot be run from the board alone |
+- Work item type set. Source: `work/03-work-item-types.md`. Required: Yes.
+- Per-state residency (working/waiting per state). Source: `work/04-state-residency.md`. Required: Yes — or its `unavailable` block.
+- Capability profile per type. Source: `work/04-capability-profile.md`. Required: Yes.
+- Measurement-basis declaration. Source: `work/04-measurement-basis.md`. Required: Yes.
+- Board status list and transition configuration. Source: `work/01-bound-set.md`. Required: Only in evidence-grounded mode.
+- Internal dissatisfaction set. Source: `work/02-dissatisfaction-internal.md`. Required: Yes.
+- Access to the delivery team. Source: Operator arranges. Required: Yes — this stage cannot be run from the board alone.
 
 ## Process
 
@@ -100,13 +98,11 @@ organisation chart.
 
 ## Outputs
 
-| Artifact | Shape | Lands in |
-|---|---|---|
-| Workflow model per type (or shared model with typed exceptions) | Ordered states, each with: name, the knowledge discovered there, `activity` or `queue`, and the board status(es) it maps to or `no current status` | `work/05-workflow-model.md` |
-| Commitment point declaration | The state or moment, what changes at it, and whether it differs from Stage 04's measurement basis | `work/05-commitment-point.md` |
-| Delivery point declaration | The state or moment, and any obligation retained past it | `work/05-delivery-point.md` |
-| Board disagreement list | Queues masquerading as activities, activities with no status, unused statuses, and statuses meaning different things per type — with item counts | `work/05-board-disagreements.md` |
-| Recomputation directive | Either `commitment point = creation, Stage 04 stands` or a loop-back instruction naming the new basis | `work/05-recomputation-directive.md` |
+- Workflow model per type (or shared model with typed exceptions). Shape: Ordered states, each with: name, the knowledge discovered there, `activity` or `queue`, and the board status(es) it maps to or `no current status`. Lands in: `work/05-workflow-model.md`.
+- Commitment point declaration. Shape: The state or moment, what changes at it, and whether it differs from Stage 04's measurement basis. Lands in: `work/05-commitment-point.md`.
+- Delivery point declaration. Shape: The state or moment, and any obligation retained past it. Lands in: `work/05-delivery-point.md`.
+- Board disagreement list. Shape: Queues masquerading as activities, activities with no status, unused statuses, and statuses meaning different things per type — with item counts. Lands in: `work/05-board-disagreements.md`.
+- Recomputation directive. Shape: Either `commitment point = creation, Stage 04 stands` or a loop-back instruction naming the new basis. Lands in: `work/05-recomputation-directive.md`.
 
 ## Verify
 

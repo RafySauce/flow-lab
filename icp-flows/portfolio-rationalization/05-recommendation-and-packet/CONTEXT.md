@@ -4,11 +4,11 @@ title: "Stage 05 — Recommendation & Disposition Packet"
 type: stage-context
 stage: 5
 review-intensity: light
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: to-review
 created: 2026-07-28
-updated: 2026-07-29
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -27,20 +27,18 @@ related:
 
 ## Inputs
 
-| Input | Source | Required |
-|---|---|---|
-| Per-item close score | Stage 04 | Yes |
-| Per-item dimension breakdown | Stage 04 | Yes |
-| Corroboration count and firing dimensions | Stage 04 | Yes — banding cannot run without it |
-| Ranked portfolio | Stage 04 | Yes |
-| Per-item scoring caveats | Stage 04 | Yes |
-| Calibration status declaration | Stage 04 | Yes |
-| Per-item mapping record + `Needs objective review` bucket | Stage 03 | Yes |
-| Portfolio profile, oldest-and-sparsest cross-cut, lens exploration record | Stage 02 | Yes |
-| Assignee distribution (for routing) | Stage 02 | Yes |
-| Parent key (merge-candidate context) | Stage 01 normalized set | No |
-| Cycle scope record | Stage 01 | Yes |
-| Band thresholds, corroboration rule, label semantics | `../reference/close-score-model.md` §4–5 | Yes |
+- Per-item close score. Source: Stage 04. Required: Yes.
+- Per-item dimension breakdown. Source: Stage 04. Required: Yes.
+- Corroboration count and firing dimensions. Source: Stage 04. Required: Yes — banding cannot run without it.
+- Ranked portfolio. Source: Stage 04. Required: Yes.
+- Per-item scoring caveats. Source: Stage 04. Required: Yes.
+- Calibration status declaration. Source: Stage 04. Required: Yes.
+- Per-item mapping record + `Needs objective review` bucket. Source: Stage 03. Required: Yes.
+- Portfolio profile, oldest-and-sparsest cross-cut, lens exploration record. Source: Stage 02. Required: Yes.
+- Assignee distribution (for routing). Source: Stage 02. Required: Yes.
+- Parent key (merge-candidate context). Source: Stage 01 normalized set. Required: No.
+- Cycle scope record. Source: Stage 01. Required: Yes.
+- Band thresholds, corroboration rule, label semantics. Source: `../reference/close-score-model.md` §4–5. Required: Yes.
 
 ## Process
 
@@ -112,15 +110,13 @@ related:
 
 ## Outputs
 
-| Output | Consumed by | Format |
-|---|---|---|
-| Per-item disposition packet | Stage 06 — the artifact owners actually review | Identity, recommendation, signals that fired, evidence trail, caveats, suggested question |
-| Demotion record | Stage 06; cycle decision log | Items demoted by the corroboration rule, with score and firing count |
-| Assignee-routed outreach list | Stage 06 — drives who is asked what | One section per assignee (plus an operator section for unassigned), items score-ordered |
-| Merge-candidate pairs | Stage 06 | Item pairs with the reason they look related |
-| `Needs objective review` packets, alignment-framed | Stage 06 | As above, framed as alignment questions |
-| Cycle summary | Stage 06; cycle decision log | Counts per band, demotions, needs-review, merge candidates, calibration status |
-| Framing statement | Stage 06 — heads the pack | Text |
+- Per-item disposition packet. Consumed by: Stage 06 — the artifact owners actually review. Format: Identity, recommendation, signals that fired, evidence trail, caveats, suggested question.
+- Demotion record. Consumed by: Stage 06; cycle decision log. Format: Items demoted by the corroboration rule, with score and firing count.
+- Assignee-routed outreach list. Consumed by: Stage 06 — drives who is asked what. Format: One section per assignee (plus an operator section for unassigned), items score-ordered.
+- Merge-candidate pairs. Consumed by: Stage 06. Format: Item pairs with the reason they look related.
+- `Needs objective review` packets, alignment-framed. Consumed by: Stage 06. Format: As above, framed as alignment questions.
+- Cycle summary. Consumed by: Stage 06; cycle decision log. Format: Counts per band, demotions, needs-review, merge candidates, calibration status.
+- Framing statement. Consumed by: Stage 06 — heads the pack. Format: Text.
 
 ## Verify
 

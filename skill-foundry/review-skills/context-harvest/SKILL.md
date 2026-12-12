@@ -108,6 +108,9 @@ Read four things, in this order:
 2. **Host context.** What the user has open when the run starts is usually
    what the work is about. Opened in Outlook: the mail thread being viewed.
    Opened in a Teams chat or meeting chat: that meeting's recap or summary.
+   (In `ai-refinement` this is the anchor that
+   `reference/maturity-paths.md` describes under "Starting from what is on
+   screen"; its governance interrupt applies.)
    It enters as a candidate source, not as evidence yet; it is screened in
    Step 5 like everything else. If the engine can't read the open item,
    say so in one line and ask the user to paste or link it.

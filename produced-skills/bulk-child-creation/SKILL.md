@@ -21,7 +21,7 @@ description: >
 # --- provenance (house layer) ---
 id: bulk-child-creation
 type: skill
-artifact-version: "1.3"
+artifact-version: "1.5"
 status: living
 truth-level: to-review
 created: 2026-07-31
@@ -126,9 +126,10 @@ flowchart LR
    confirms, corrects the count or the per-row types, or declines to
    single-item refinement. Never select the mode on the user's behalf.
 
-   Bulk composes with fast-track rather than replacing it: where the supplied
-   context is rich enough to draft most fields with confidence, the two run
-   together, and the mode confirmation says so.
+   Bulk composes with the maturity path. A bulk Scaffold suits a candidate
+   breakdown: each item gets every required field, with open questions where
+   the maturity-paths rules allow them, and the mode confirmation says which
+   path the set is on.
 
 2. **Distinguish a set from one item — the hard test.** Before proposing
    anything, apply it: *would each row stand alone as a work item with its own
@@ -198,7 +199,7 @@ flowchart LR
    available grounding: the row's own content, the parent item's content, the
    supporting-context documents in the session, and the user's stated intent.
    Cite which part of the source each drafted field came from, the same way
-   fast-track extraction does.
+   every source-drafted field is cited.
 
    When the provided detail runs out, **stop generating and say so.** Do not
    pad a one-line row into a full-looking work item. An item that cannot be
@@ -324,7 +325,7 @@ conversation itself); the parent item's confirmed field values or committed
 Jira content, where the set is being created beneath one; the work-item schema
 registry (`reference/work-item-schemas.md`) for each type's required field set
 and the parent→child map; the flowspace's guardrails, persona contract, and
-label amendments (`reference/ai-refinement-hybrid.md`); the session's resolved
+label amendments (`reference/ai-refinement-rules.md`); the session's resolved
 `team_code`, planning quarter, and provenance label from Stage 01. For step 7
 only: the value-delivery model's concepts and internet sources.
 
@@ -333,8 +334,8 @@ Grounding rules, in force order:
 - **Stop over fabricate.** When the provided detail runs out, the item is
   reported underspecified with its missing fields named. Nothing is padded,
   extrapolated, or filled from what a similar item usually says.
-- **Cite the source of every drafted field**, the same as fast-track
-  extraction.
+- **Cite the source of every drafted field**, the same as any
+  source-drafted field.
 - **Suggested items are never grounded items.** They stay a separate, labelled,
   warned set from generation through creation.
 - **Counts are confirmed, never assumed** — the parsed count against the user's
@@ -426,6 +427,8 @@ A single output of this skill is acceptable when:
 
 ## Changelog
 
+- **1.5** (2026-12-12) — Rule citations point to `ai-refinement-rules.md`; the hybrid clipping is retired.
+- **1.4** (2026-12-12) — Maturity paths supersede fast-track mode (ai-refinement HUB 1.28): bulk now composes with the maturity path, and a bulk Scaffold fills every required field with open questions where allowed. See `icp-flows/ai-refinement/decision-log/2026-12-12-maturity-paths-supersede-fast-track.md`.
 - **1.3** (2026-12-12) — In scope and out of scope are now one `scope` field with two labeled parts (ai-refinement `scope_single_field`; work-item-schemas 1.9). See `icp-flows/ai-refinement/decision-log/2026-12-12-sharepoint-ready-restructure.md`.
 - **1.2** (2026-10-21) — Step 12 points to the `ai-refinement` commit packet
   as the superset of the Markdown handoff document for runs from Stage 06.

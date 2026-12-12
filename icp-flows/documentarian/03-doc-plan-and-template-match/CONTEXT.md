@@ -4,11 +4,11 @@ title: "Stage 03 — Doc Plan & Template Match"
 type: stage-context
 stage: 3
 review-intensity: heavy
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
-truth-level: verified
+truth-level: to-review
 created: 2026-07-15
-updated: 2026-07-15
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -26,14 +26,12 @@ related:
 
 ## Inputs
 
-| Input | Source | Required |
-|---|---|---|
-| Evidence dossier | Stage 02 | Yes |
-| Open evidence questions list | Stage 02 | Yes |
-| Doc-type registry (loaded, version recorded) | Stage 01 → `../reference/doc-type-registry.md` | Yes |
-| Grounding status (grounded / ungrounded) | Stage 01 | Yes |
-| Target surface + ServiceNow staged-path acceptance (if applicable) | Stage 01 | Yes |
-| Mentioned-Jira-items list (meeting jobs) | Stage 02 | If applicable |
+- Evidence dossier. Source: Stage 02. Required: Yes.
+- Open evidence questions list. Source: Stage 02. Required: Yes.
+- Doc-type registry (loaded, version recorded). Source: Stage 01 → `../reference/doc-type-registry.md`. Required: Yes.
+- Grounding status (grounded / ungrounded). Source: Stage 01. Required: Yes.
+- Target surface + ServiceNow staged-path acceptance (if applicable). Source: Stage 01. Required: Yes.
+- Mentioned-Jira-items list (meeting jobs). Source: Stage 02. Required: If applicable.
 
 ## Process
 
@@ -83,11 +81,9 @@ edits, or strikes every line. Nothing enters the work order unconfirmed.
 
 ## Outputs
 
-| Output | Consumed by | Format |
-|---|---|---|
-| Confirmed doc work order (per line: action create/update/archive, doc type, template ref, target page/space, open-section plan, Jira-link plan, user decision) | Stages 04–07 | structured markdown table + per-line detail |
-| Audit report preamble (tree-audit jobs) | Stage 07, user | structured markdown |
-| Candidate work items for ai-refinement (meeting jobs) | Stage 06 | per `../reference/ai-refinement-handoff-contract.md` |
+- Confirmed doc work order (per line: action create/update/archive, doc type, template ref, target page/space, open-section plan, Jira-link plan, user decision). Consumed by: Stages 04–07. Format: structured markdown table + per-line detail.
+- Audit report preamble (tree-audit jobs). Consumed by: Stage 07, user. Format: structured markdown.
+- Candidate work items for ai-refinement (meeting jobs). Consumed by: Stage 06. Format: per `../reference/ai-refinement-handoff-contract.md`.
 
 ## Verify
 

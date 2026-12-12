@@ -22,9 +22,11 @@ related:
 **What was decided:** build `context-harvest` 1.0 from the primer brief
 `backlog-skill-starters/sp-context-harvest.md`, stage it in
 `review-skills/` at `truth-level: to-review`, and wire `ai-refinement`
-Stage 01 step 8 (1.18 to 1.19), Stage 02 (1.9 to 1.10), and Stage 03 (1.8
-to 1.9) to use it where an engine has it deployed. The HUB (1.27 to 1.28)
-records the change. **By whom:** agent, on operator instruction to continue
+Stage 01 step 8 (1.20 to 1.21), Stage 02 (1.11 to 1.12), and Stage 03
+(1.10 to 1.11) to use it where an engine has it deployed. The HUB (1.29 to 1.30,
+so the provenance label is now `refine-ai-flow-v1.30`) records the change.
+The host-context step implements `reference/maturity-paths.md`, "Starting
+from what is on screen." **By whom:** agent, on operator instruction to continue
 the skills buildout, after the Step 0 restatement and the operator's choice
 of defaults. **Triage classification:** skill-primer-brief, clean path.
 

@@ -11,7 +11,7 @@ description: >
 # --- provenance (house layer) ---
 id: scope-dependency-mapper
 type: skill
-artifact-version: "1.4"
+artifact-version: "1.5"
 status: living
 truth-level: to-review
 created: 2026-07-03
@@ -96,8 +96,9 @@ flowchart LR
    directly whether any parties or priorities are in tension over this item,
    and record what they say in the same shape — a named tension plus a
    decision-owner — without inventing a coalition or axis name the register
-   doesn't provide. **This step is a hard carve-out: it always runs
-   interactively, in every mode, register or no register.** The skill routes;
+   doesn't provide. **This step is never skipped, register or no
+   register.** For Feature and above the result is a named confirm at the
+   checkpoint; for smaller types it is an inferred line. The skill routes;
    it never decides the conflict.
 4. **Split detection and risks.** If in-scope covers multiple distinct
    deliverables, recommend decomposition per the work-item hierarchy. Flag
@@ -160,9 +161,12 @@ A single output of this skill is acceptable when:
    target.
 5. Split detection was evaluated with a stated result (recommended or not, and
    why).
-6. Step 3 (coalition/conflict-axis annotation) ran interactively regardless of
-   mode — never fast-track-extracted or skipped.
-7. The user explicitly confirmed the package.
+6. Step 3 (coalition/conflict-axis annotation) ran and was never skipped: a
+   named confirm for Feature and above, an inferred line shown to the user
+   otherwise.
+7. The user confirmed the package at the path checkpoint (or inline, with
+   step-through). On the Scaffold path, either part of `scope` and the
+   dependency list may hold open questions, written as questions.
 8. Any dependency or risk seeded from a supporting-context document (SAD
    integration seam, prior-process record) cites that document and was
    user-confirmed, and prior-process precedents were checked for
@@ -170,6 +174,7 @@ A single output of this skill is acceptable when:
 
 ## Changelog
 
+- **1.5** (2026-12-12) — Maturity paths supersede fast-track mode (ai-refinement HUB 1.28): the coalition/conflict-axis annotation becomes a named confirm for Feature and above, the package is confirmed at the path checkpoint, and Scaffold allows open questions in `scope` and dependencies. See `icp-flows/ai-refinement/decision-log/2026-12-12-maturity-paths-supersede-fast-track.md`.
 - **1.4** (2026-12-12) — In scope and out of scope are now one `scope` field with two labeled parts (ai-refinement `scope_single_field`; work-item-schemas 1.9). See `icp-flows/ai-refinement/decision-log/2026-12-12-sharepoint-ready-restructure.md`.
 - **1.3** (2026-07-21) — Supporting-context research consumption, tracking
   the flowspace's `supporting_context_research` house amendment: Method

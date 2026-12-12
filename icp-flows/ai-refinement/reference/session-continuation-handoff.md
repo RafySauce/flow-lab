@@ -2,11 +2,11 @@
 id: session-continuation-handoff
 title: "Session-Continuation Handoff — Resuming AI Refinement in a Fresh Session"
 type: specification
-artifact-version: "1.0"
+artifact-version: "1.2"
 status: living
-truth-level: verified
+truth-level: to-review
 created: 2026-08-05
-updated: 2026-10-09
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -14,7 +14,7 @@ generated-by-version: "1.4"
 data-class: public
 related:
   - "[[ai-refinement]]"
-  - "[[ai-refinement-hybrid]]"
+  - "[[ai-refinement-rules]]"
   - "[[bulk-child-creation]]"
 ---
 
@@ -22,7 +22,7 @@ related:
 
 How `ai-refinement` hands its own progress from a session running low on
 context budget (per the `session_budget_checkpoint` house amendment,
-`reference/ai-refinement-hybrid.md`) into a fresh session that continues the
+`reference/ai-refinement-rules.md`) into a fresh session that continues the
 same flow. This is a different problem from
 `icp-flows/documentarian/reference/ai-refinement-handoff-contract.md`, which
 carries *candidate work items* from one flow into another's intake. This
@@ -64,7 +64,7 @@ context, e.g. Confluence space / chat>)
 
 ## State
 
-**Session mode:** <full-interactive | fast-track | bulk creation>. Work-item
+**Session mode:** maturity path <Explore | Scaffold | Refine | Commit>; cadence <checkpoint | step-through>; <single-item | bulk creation>. Work-item
 type(s) in play: <type(s)>. Stakeholder register loaded: <yes/no, domain>.
 
 **Completed this session** — one line per item already committed:

@@ -4,11 +4,11 @@ title: "Stage 07 — Custody & Close"
 type: stage-context
 stage: 7
 review-intensity: heavy
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: to-review
 created: 2026-07-15
-updated: 2026-10-21
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -25,15 +25,13 @@ related:
 
 ## Inputs
 
-| Input | Source | Required |
-|---|---|---|
-| Committed page URLs + labels/properties for every work-order line committed this job | Stage 06 | Yes |
-| Confirmed doc work order (including archive-proposal lines and struck lines) | Stage 03 | Yes |
-| Audit report preamble (tree-audit jobs) | Stage 03 | If applicable |
-| Recorded open-section waivers | Stage 06 | If applicable |
-| Doc-registry index (current state) | `../reference/custody-model.md` → registry location set at instantiation | Yes |
-| Per-item archive confirmations | User | If archive lines exist |
-| Commit packet (work order, archive proposals, struck lines, audit preamble, registry index location) + Stage 06 results from this executor session | Producing engine via the user; Stage 06 | If split-engine run |
+- Committed page URLs + labels/properties for every work-order line committed this job. Source: Stage 06. Required: Yes.
+- Confirmed doc work order (including archive-proposal lines and struck lines). Source: Stage 03. Required: Yes.
+- Audit report preamble (tree-audit jobs). Source: Stage 03. Required: If applicable.
+- Recorded open-section waivers. Source: Stage 06. Required: If applicable.
+- Doc-registry index (current state). Source: `../reference/custody-model.md` → registry location set at instantiation. Required: Yes.
+- Per-item archive confirmations. Source: User. Required: If archive lines exist.
+- Commit packet (work order, archive proposals, struck lines, audit preamble, registry index location) + Stage 06 results from this executor session. Source: Producing engine via the user; Stage 06. Required: If split-engine run.
 
 ## Process
 
@@ -84,13 +82,11 @@ packets' return slips supplied.
 
 ## Outputs
 
-| Output | Consumed by | Format |
-|---|---|---|
-| Updated doc-registry index rows | Future runs, custodial audits | per the custody-model row shape |
-| Review-by page properties set | Confluence pages (custody metadata) | page properties |
-| Archive actions record (executed / declined, per item, with confirmations) | Run decision log, audit | list |
-| Next custody review date for the touched tree | Future tree-audit trigger | date + scope |
-| Job summary | User / audit | structured summary |
+- Updated doc-registry index rows. Consumed by: Future runs, custodial audits. Format: per the custody-model row shape.
+- Review-by page properties set. Consumed by: Confluence pages (custody metadata). Format: page properties.
+- Archive actions record (executed / declined, per item, with confirmations). Consumed by: Run decision log, audit. Format: list.
+- Next custody review date for the touched tree. Consumed by: Future tree-audit trigger. Format: date + scope.
+- Job summary. Consumed by: User / audit. Format: structured summary.
 
 ## Verify
 

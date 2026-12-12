@@ -12,11 +12,11 @@ description: >
 # --- provenance (house layer) ---
 id: context-elicitation
 type: skill
-artifact-version: "1.7"
+artifact-version: "1.9"
 status: living
-truth-level: verified
+truth-level: to-review
 created: 2026-07-03
-updated: 2026-10-09
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -91,12 +91,12 @@ flowchart LR
    the full sequence with no shortcuts assumed. Where Stage 01's research
    record notes an expected document was *not found* (e.g., no SAD for an
    engineering-focused item), name that gap to the user when it matters —
-   the missing context must be elicited, never invented. In
-   **fast-track mode** (Stage 01), draft problem_statement, business_outcomes
-   or question_to_answer, and customer_business_value directly from the
-   source material with a citation to where each came from, instead of asking
-   the four questions one at a time; anything not confidently draftable falls
-   back to being asked directly.
+   the missing context must be elicited, never invented. On every
+   maturity path, draft problem_statement, business_outcomes or
+   question_to_answer, and customer_business_value from the on-screen
+   anchor and source material with a citation to where each came from, and
+   ask only what the evidence can't support, in one batch. With the
+   step-through preference, ask the four questions one at a time.
 2. **Stakeholder sweep.** If a stakeholder register is loaded for this domain
    (Stage 01's grounding check), walk it and tag every entry whose needs or
    limits define this item (note its number and role-type), using each
@@ -118,18 +118,20 @@ flowchart LR
    telling the user it was saved — or else handing them back as text to keep.
    Team/role level only, never named individuals. If the user isn't sure how
    to define their stakeholders, offer to walk the six role-types with them.
-   **This step is a hard carve-out — it always runs interactively, in every
-   mode, register or no register.** Fast-track mode never extracts or skips
-   it: misidentifying who a work item affects costs more downstream than any
-   wording a fast-tracked field might get wrong.
+   **The sweep is never skipped.** Infer what the register and evidence
+   allow. For Feature, Solution Epic, and Portfolio Epic the result is a
+   **named confirm** at the checkpoint, answered on its own line:
+   misidentifying who a large item affects costs more downstream than any
+   wording slip. For Story, Task, Spike, and Bug the inferred result is
+   shown as an ordinary line.
 3. **Pushback on vagueness.** When an answer is abstract, circular, or overly
-   broad — whether elicited or fast-track-drafted from source material —
+   broad — whether elicited or drafted from source material —
    apply a pushback pattern instead of accepting it: "it needs to work
    better" → "name the two most recent failures and their cost"; "everyone
    needs this" → "which register entries, specifically?" This is the persona's
    `challenge_incomplete_requirements` behavior, delivered in the persona's
    `communication_style` — precise, analytical, structured, direct, per the
-   house amendment in `../../icp-flows/ai-refinement/reference/ai-refinement-hybrid.md`
+   house amendment in `../../icp-flows/ai-refinement/reference/ai-refinement-rules.md`
    — never hedged or softened past the point of being a clear reframe.
 4. **Draft the fields.** Synthesize into a problem statement (specific, not
    generic); measurable `business_outcomes` if the type is `solution_epic` or
@@ -137,18 +139,19 @@ flowchart LR
    problem to what the tagged stakeholders value. Quality bar: a reader who
    wasn't in the conversation can tell what's broken, for whom, and why fixing
    it matters.
-5. **Confirm each field.** Present drafts and the stakeholder tag list, in the
-   persona's `communication_style` (precise, analytical, structured, direct —
-   no narrative padding); obtain an explicit yes/no per field before handing
-   off. No batch confirmations — in fast-track mode this presentation is the
-   consolidated checkpoint's contribution from this skill, not a batch
-   confirmation shortcut: each field still gets its own explicit yes/no.
+5. **Confirm the framing.** Present drafts and the stakeholder tag list, in
+   the persona's `communication_style` (precise, analytical, structured,
+   direct — no narrative padding), at the checkpoint the maturity path
+   defines: the framing review (Solution and Portfolio Epics on Refine), the
+   placement review (Explore), or the path checkpoint at Stage 05 otherwise.
+   Each field is listed so it gets its own confirmation, and the stakeholder
+   result is a named confirm for Feature and above.
 
 ## Inputs and grounding
 
 Reads: the selected work-item schema (from Stage 01), the platform stakeholder
 register (`reference/platform-stakeholder-register.md` or the user's own, if loaded), the
-selected mode (fast-track / full-interactive, from Stage 01), the user's
+selected maturity path and cadence (from Stage 01), the user's
 conversational input, and — when present — the Stage 01-screened source
 material with its input-type tag (any of HUB "Common source inputs" rows 1–9;
 row 10, the enumerated item set, is set-shaped and routes to bulk creation —
@@ -158,8 +161,8 @@ record (sought/found/not found), and the work-focus classification. Grounding ru
 entries when grounded, or to the user's direct answer when ungrounded — never
 invent a stakeholder; if a relevant party is missing from a loaded register,
 say so and flag it rather than fabricating an entry. Do not fabricate prior
-attempts, metrics, or outcomes the user didn't state; ask. In fast-track mode,
-every extracted field carries a citation to its source location — extraction
+attempts, metrics, or outcomes the user didn't state; ask. Every source-drafted
+field carries a citation to its source location — extraction
 without a citation is treated the same as fabrication.
 
 ## Data boundary
@@ -193,13 +196,14 @@ A single output of this skill is acceptable when:
    they value most."
 4. Every stakeholder tag resolves to a register entry number and role-type.
 5. Each field carries an explicit user confirmation.
-6. At least one pushback was applied if any user answer (or fast-track draft)
+6. At least one pushback was applied if any user answer (or source draft)
    was vague (check the transcript) — vague-in, vague-out is a failed run.
 7. When source material was provided, the drafted problem statement is an
    elicited or cited problem — not a transcription of the request, action
    list, or minutes it arrived in.
-8. Every fast-track-extracted field carries a source citation, and the
-   stakeholder sweep (step 2) ran interactively regardless of mode.
+8. Every source-drafted field carries a citation, and the stakeholder sweep
+   (step 2) ran: a named confirm for Feature and above, an inferred line
+   shown to the user otherwise.
 9. All user-facing text (questions, pushback, drafts) reads as precise,
    analytical, structured, and direct — no narrative padding, hedging, or
    informal phrasing.
@@ -210,6 +214,16 @@ A single output of this skill is acceptable when:
     user, not papered over.
 
 ## Changelog
+
+- **1.9** (2026-12-12) — Rule citations point to `ai-refinement-rules.md`; the hybrid clipping is retired.
+- **1.8** (2026-12-12) — Maturity paths supersede fast-track mode
+  (ai-refinement HUB 1.28). Drafting from the anchor and sources with
+  citations is the default on every path; step-through asks one at a time.
+  The stakeholder sweep becomes a named confirm for Feature and above and an
+  inferred line for smaller types. Step 5 confirms the framing at the
+  checkpoint the path defines. `truth-level` moves from `verified` to
+  `to-review`. See
+  `../../icp-flows/ai-refinement/decision-log/2026-12-12-maturity-paths-supersede-fast-track.md`.
 
 - **1.7** (2026-10-09) — Operator-instructed: Stage 01 now offers a register choice (bundled register / the user's own / neither → ungrounded mode, with help defining the six role-types on request), and this skill saves user-supplied stakeholders to engine memory after the sweep (text hand-back if no memory; team/role level only). Worked example made domain-neutral. `truth-level` stays `verified` on operator instruction.
 - **1.6** (2026-07-31) — Reference-only correction: Method step 1 and Inputs

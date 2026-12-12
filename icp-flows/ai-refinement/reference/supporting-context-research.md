@@ -2,7 +2,7 @@
 id: supporting-context-research
 title: "Supporting-Context Research — Stage 01 Step 8"
 type: specification
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-12-12
@@ -15,7 +15,7 @@ data-class: public
 related:
   - "[[ai-refinement]]"
   - "[[ai-refinement-stage-01]]"
-  - "[[ai-refinement-hybrid]]"
+  - "[[ai-refinement-rules]]"
 ---
 
 # Supporting-Context Research — Stage 01 Step 8
@@ -28,7 +28,7 @@ runs this step between type selection (step 7) and planning-label resolution
 
 8. **Supporting-context research** — the pipeline's active look for grounding
    documents (`supporting_context_research` house amendment,
-   `../reference/ai-refinement-hybrid.md`):
+   `../reference/ai-refinement-rules.md`):
    - **Context prompt** — ask the user for material they already hold:
      Confluence documents or links, exported Miro content, PDF files, email
      content, meeting notes. Each supplied item is typed against the HUB
@@ -54,7 +54,7 @@ runs this step between type selection (step 7) and planning-label resolution
      pick. Cache the resolved key for every subsequent query this session;
      never assume a name matches its key outright. This is the flowspace's
      `content_access_verification` house amendment
-     (`../reference/ai-refinement-hybrid.md`). The proposed spaces and
+     (`../reference/ai-refinement-rules.md`). The proposed spaces and
      projects default to recency, never a blanket sweep:
      start from the top 3 most recently created and most recently touched
      Confluence spaces and Jira projects for the requesting user, determined
@@ -106,7 +106,7 @@ runs this step between type selection (step 7) and planning-label resolution
    - **Content-access probe** — before broad content queries run against a
      resolved Confluence space, attempt to read one known page's full body
      in that space (`content_access_verification`,
-     `../reference/ai-refinement-hybrid.md`). Metadata-level search (CQL,
+     `../reference/ai-refinement-rules.md`). Metadata-level search (CQL,
      title match) and full-body read access are different permission gates
      — a title/excerpt hit is not evidence the body is readable. Tag every
      document entering the session — user-supplied or search-selected —

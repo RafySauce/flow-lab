@@ -4,11 +4,11 @@ title: "Stage 06 — Classes of Service"
 type: stage-context
 stage: 6
 review-intensity: light
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-08-01
-updated: 2026-08-01
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -36,15 +36,13 @@ reclassifying the work itself.
 
 ## Inputs
 
-| Input | Source | Required |
-|---|---|---|
-| Work item type set | `work/03-work-item-types.md` | Yes |
-| Demand profile per type | `work/03-demand-profile.md` | Yes |
-| Customer expectation per type | `work/03-expectations.md` | Yes |
-| Capability profile and fitness verdicts (recomputed if Stage 05 required it) | `work/04-capability-profile.md`, `work/04-fitness-verdicts.md` | Yes |
-| Workflow model with commitment point | `work/05-workflow-model.md`, `work/05-commitment-point.md` | Yes |
-| Internal and external dissatisfaction sets | `work/02-dissatisfaction-*.md` | Yes |
-| Current expedite practice — how urgent work is actually handled today | Delivery team | Yes |
+- Work item type set. Source: `work/03-work-item-types.md`. Required: Yes.
+- Demand profile per type. Source: `work/03-demand-profile.md`. Required: Yes.
+- Customer expectation per type. Source: `work/03-expectations.md`. Required: Yes.
+- Capability profile and fitness verdicts (recomputed if Stage 05 required it). Source: `work/04-capability-profile.md`, `work/04-fitness-verdicts.md`. Required: Yes.
+- Workflow model with commitment point. Source: `work/05-workflow-model.md`, `work/05-commitment-point.md`. Required: Yes.
+- Internal and external dissatisfaction sets. Source: `work/02-dissatisfaction-*.md`. Required: Yes.
+- Current expedite practice — how urgent work is actually handled today. Source: Delivery team. Required: Yes.
 
 ## Process
 
@@ -115,13 +113,11 @@ reclassifying the work itself.
 
 ## Outputs
 
-| Artifact | Shape | Lands in |
-|---|---|---|
-| Class of service set | Per class: name, cost-of-delay shape, the evidence it was derived from, which types can carry it, and which dissatisfaction(s) it addresses | `work/06-classes-of-service.md` |
-| Per-class policy | Selection rule, sequencing rule, WIP treatment, board signal, and (for expedite) the invocation trigger and authoriser | `work/06-class-policies.md` |
-| Capacity allocation proposal | Per class: proposed share with the demand figures behind it, or `no proposal — demand mix does not support one`; conventional figures stated separately as context | `work/06-capacity-allocation.md` |
-| Omitted-class rationale | Canonical classes deliberately not created, each with the reason | `work/06-omitted-classes.md` |
-| Unaddressed dissatisfaction list | Flow-related dissatisfactions no class addresses, as candidate loop-backs to Stage 02 | `work/06-unaddressed.md` |
+- Class of service set. Shape: Per class: name, cost-of-delay shape, the evidence it was derived from, which types can carry it, and which dissatisfaction(s) it addresses. Lands in: `work/06-classes-of-service.md`.
+- Per-class policy. Shape: Selection rule, sequencing rule, WIP treatment, board signal, and (for expedite) the invocation trigger and authoriser. Lands in: `work/06-class-policies.md`.
+- Capacity allocation proposal. Shape: Per class: proposed share with the demand figures behind it, or `no proposal — demand mix does not support one`; conventional figures stated separately as context. Lands in: `work/06-capacity-allocation.md`.
+- Omitted-class rationale. Shape: Canonical classes deliberately not created, each with the reason. Lands in: `work/06-omitted-classes.md`.
+- Unaddressed dissatisfaction list. Shape: Flow-related dissatisfactions no class addresses, as candidate loop-backs to Stage 02. Lands in: `work/06-unaddressed.md`.
 
 ## Verify
 

@@ -2,11 +2,11 @@
 id: documentarian
 title: "Documentarian — Documentation Production & Custody Pipeline"
 type: flowspace
-artifact-version: "1.3"
+artifact-version: "1.4"
 status: living
 truth-level: to-review
 created: 2026-07-15
-updated: 2026-10-21
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -90,15 +90,13 @@ flowchart LR
 
 ## Stage table
 
-| # | Stage | Review intensity | Max data-class | Sanctioned engines | Layer-3 |
-|---|---|---|---|---|---|
-| 1 | Intake & Routing | heavy¹ | internal | Rovo, Copilot | inline — guardrails, job-type routing, registry pointers (`reference/doc-type-registry.md`, `reference/documentation-standards.md`) |
-| 2 | Evidence Gathering | light | internal | Rovo, Copilot (read-only) | `doc-evidence-gatherer` (to-review — 1.1, Copilot sanctioned 2026-10-21, `produced-skills/`) |
-| 3 | Doc Plan & Template Match | heavy² | internal | Rovo, Copilot | `doc-planner` (verified, `produced-skills/`) |
-| 4 | Draft & Update | light | internal | Rovo, Copilot | `doc-drafter` (verified, `produced-skills/`); `sad-diagram-maintainer` (verified, `produced-skills/`) for the sad-update job type |
-| 5 | Standards Validation | light | internal | Rovo, Copilot | `doc-standards-validator` (verified, `produced-skills/`); `provenance-stamper` (verified — 1.1, `produced-skills/`) referenced for source-repo artifact stamping |
-| 6 | Commit & Link | heavy¹ | internal | Rovo | `confluence-page-commit` (verified — 1.1, `produced-skills/`); ServiceNow write path deferred (`sp-servicenow-kb-commit`); ai-refinement handoff packaging inline per `reference/ai-refinement-handoff-contract.md` |
-| 7 | Custody & Close | heavy³ | internal | Rovo | `doc-custodian` (verified, `produced-skills/`); archive-confirmation dialogue inline |
+- **Stage 1: Intake & Routing.** Review intensity: heavy¹. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: inline — guardrails, job-type routing, registry pointers (`reference/doc-type-registry.md`, `reference/documentation-standards.md`).
+- **Stage 2: Evidence Gathering.** Review intensity: light. Max data-class: internal. Sanctioned engines: Rovo, Copilot (read-only). Layer-3: `doc-evidence-gatherer` (to-review — 1.1, Copilot sanctioned 2026-10-21, `produced-skills/`).
+- **Stage 3: Doc Plan & Template Match.** Review intensity: heavy². Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `doc-planner` (verified, `produced-skills/`).
+- **Stage 4: Draft & Update.** Review intensity: light. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `doc-drafter` (verified, `produced-skills/`); `sad-diagram-maintainer` (verified, `produced-skills/`) for the sad-update job type.
+- **Stage 5: Standards Validation.** Review intensity: light. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `doc-standards-validator` (verified, `produced-skills/`); `provenance-stamper` (verified — 1.1, `produced-skills/`) referenced for source-repo artifact stamping.
+- **Stage 6: Commit & Link.** Review intensity: heavy¹. Max data-class: internal. Sanctioned engines: Rovo. Layer-3: `confluence-page-commit` (verified — 1.1, `produced-skills/`); ServiceNow write path deferred (`sp-servicenow-kb-commit`); ai-refinement handoff packaging inline per `reference/ai-refinement-handoff-contract.md`.
+- **Stage 7: Custody & Close.** Review intensity: heavy³. Max data-class: internal. Sanctioned engines: Rovo. Layer-3: `doc-custodian` (verified, `produced-skills/`); archive-confirmation dialogue inline.
 
 ¹ First stage and commit boundary — heavy per the U-curve default,
 unconditionally; never compressed.
@@ -108,6 +106,70 @@ cascades into every document the job produces, the same rationale as
 ai-refinement Stage 02.
 ³ Last stage — heavy per the U-curve default, and independently justified:
 archive and lifecycle calls are judgment, not mechanics.
+
+## Workflow-wide requirements
+
+These rules apply across stages. Whatever runs this flow carries every
+entry for the whole run, from where it is set to where it is checked. A
+skipped entry is a defect, even when the stage file that applies it was not
+retrieved.
+
+- **WR-01 Provenance label.** Every page this flow creates or updates
+  carries `documentarian-flow-v<version>`, where `<version>` is this HUB's
+  `artifact-version` (for this version, `documentarian-flow-v1.4`). On an
+  update it replaces any earlier `documentarian-flow-v*` label, so a page
+  has exactly one. The label means "AI-produced, pending team review", and
+  the team removes it after review. Set: known at session start. Shown:
+  Stage 06 preview. Applied: Stage 06, and written into the commit-packet
+  header. Source: Stage 06 steps 3 and 4, `reference/commit-packet.md`.
+- **WR-02 Responsibility acknowledgment.** An explicit act by the user at
+  Stage 01. Nothing reaches a shared platform without it. Source: Stage 01
+  step 2.
+- **WR-03 Data class and strictest screen.** Internal at most, and anything
+  confidential halts the run. Meeting transcripts, mail and chat get the
+  strictest screen: names and attributions are stripped unless the user
+  confirms they belong in the record. Set: Stage 01. Checked: Stage 02 on
+  every source. Source: Stage 01 step 3, Stage 02.
+- **WR-04 One job type.** Exactly one job type per run (closeout,
+  modernize, sad-update, tree-audit or meeting). It steers Stage 02's mode
+  and Stage 03's work order. Set: Stage 01.
+- **WR-05 Work order drives everything.** Stages 04 to 07 act only on lines
+  of the confirmed Stage 03 work order. No new pages, links or archive moves
+  outside it without the user's confirmation. Set: Stage 03. Checked:
+  Stages 05 and 06.
+- **WR-06 Open sections.** Open sections are marked per
+  `reference/collaborative-sections-protocol.md`, and are never filled with
+  invented content. At Stage 06, an open section is committed only after
+  the user fills it or explicitly waives it, and the waiver is recorded.
+  Set: Stage 04. Gated: Stage 06 step 1.
+- **WR-07 Labels, properties and format.** Every page gets the doc type's
+  label set per `reference/documentation-standards.md`, and page
+  properties (doc type, owner, review-by) per its work-order line. No raw Markdown lands in a page.
+  Checked: Stage 05. Applied: Stage 06.
+- **WR-08 Commit gate.** Nothing is written before the rendered Stage 06
+  preview is explicitly approved, page by page. In a split-engine run, the
+  commit packet carries every WR entry to Rovo. Source: Stage 06,
+  `reference/commit-packet.md`.
+- **WR-09 Archive only on confirmation.** Archive moves run one item at a
+  time, each on the user's explicit confirmation. Set: Stage 03 (archive
+  lines). Applied: Stage 07.
+- **WR-10 ServiceNow staging.** KB articles stage on Confluence with the
+  `servicenow-pending` label. Nothing works around the missing ServiceNow
+  write path. Set: Stage 01 step 6. Applied: Stage 06 step 6.
+
+## Runtime block
+
+- **Workflow requires:** WR-01 to WR-10 above.
+- **Profile requires:** `confluence-spaces` (it seeds the target surface
+  and Stage 02's read scope, and the user confirms it).
+- **Profile uses:** `jira-projects`, `team-code`, `default-depth`,
+  `checkpoint-style`, `output-prefs`. These are read if present and never
+  asked for.
+- **Not from the profile:** the provenance label (WR-01 derives it from
+  this HUB's version).
+- **Harvest profile:** not adopted yet. Stage 02's `doc-evidence-gatherer`
+  runs its job-type modes as today. Adoption is step 2 of the
+  context-harvest rollout (`skill-foundry/backlog-skill-starters/sp-context-harvest.md`).
 
 ## Topology
 
@@ -153,13 +215,11 @@ Operator-defined routing set (2026-07-15). Stage 1 selects exactly one per
 job; the job type steers Stage 2's gathering mode and shapes Stage 3's work
 order. All five converge on the same Bands ③–④.
 
-| Job type | Trigger | Primary evidence | Typical work order |
-|---|---|---|---|
-| `closeout` | A work item (or item tree) is closing/closed | The closed Jira item(s): fields, comments, linked pages, attachments | New/updated SOP, runbook, or KB article documenting what was built or done, with open sections where evidence runs out |
-| `modernize` | An existing Confluence space needs to match house patterns | Page-tree inventory: content, metadata, labels, structure | Per-page update lines re-shaping content into the matched registry template |
-| `sad-update` | A feature just delivered changes the architecture | The delivered feature's Jira items, design docs, PR/repo context | Updates to affected SAD sections and diagram sources |
-| `tree-audit` | Scheduled or requested doc-hygiene pass over a tree | Full tree inventory + staleness signals + registry conformance scan | An audit report plus a (often large) work order: restructure moves, per-doc remediation lines, archive candidates |
-| `meeting` | A meeting transcript or summary exists | The transcript/summary (strictest PII screen of the set) | One meeting page; links to discussed Jira items; candidate work items packaged for ai-refinement |
+- **`closeout`.** Trigger: A work item (or item tree) is closing/closed. Primary evidence: The closed Jira item(s): fields, comments, linked pages, attachments. Typical work order: New/updated SOP, runbook, or KB article documenting what was built or done, with open sections where evidence runs out.
+- **`modernize`.** Trigger: An existing Confluence space needs to match house patterns. Primary evidence: Page-tree inventory: content, metadata, labels, structure. Typical work order: Per-page update lines re-shaping content into the matched registry template.
+- **`sad-update`.** Trigger: A feature just delivered changes the architecture. Primary evidence: The delivered feature's Jira items, design docs, PR/repo context. Typical work order: Updates to affected SAD sections and diagram sources.
+- **`tree-audit`.** Trigger: Scheduled or requested doc-hygiene pass over a tree. Primary evidence: Full tree inventory + staleness signals + registry conformance scan. Typical work order: An audit report plus a (often large) work order: restructure moves, per-doc remediation lines, archive candidates.
+- **`meeting`.** Trigger: A meeting transcript or summary exists. Primary evidence: The transcript/summary (strictest PII screen of the set). Typical work order: One meeting page; links to discussed Jira items; candidate work items packaged for ai-refinement.
 
 ## Surfaces
 
@@ -230,16 +290,14 @@ test per skill against its spec's seeded Review-criteria scenario;
 had a true on-engine invocation. Evidence:
 `skill-foundry/decision-log/2026-08-01-documentarian-skill-batch-promotion.md`.
 
-| Skill | Primer brief | Target stage | Status |
-|---|---|---|---|
-| `doc-evidence-gatherer` | `sp-doc-evidence-gatherer` | 2 | to-review — 1.1 (Copilot sanctioned for read-only sweeps incl. Microsoft 365 sources, 2026-10-21); previously built and gated 2026-08-01; on-engine test pending |
-| `doc-planner` | `sp-doc-planner` | 3 | verified — built and gated 2026-08-01; on-engine test pending |
-| `doc-drafter` | `sp-doc-drafter` | 4 | verified — built and gated 2026-08-01; on-engine test pending |
-| `sad-diagram-maintainer` | `sp-sad-diagram-maintainer` | 4 (sad-update jobs) | verified — built standalone (merge into `doc-drafter` declined), gated 2026-08-01; on-engine test pending |
-| `doc-standards-validator` | `sp-doc-standards-validator` | 5 | verified — built and gated 2026-08-01; on-engine test pending |
-| `confluence-page-commit` | `sp-confluence-page-commit` | 6 | verified — 1.1 (provenance label, 2026-10-21); built and gated 2026-08-01, re-promoted 2026-10-28 on operator instruction (`flow-foundry/decision-log/2026-10-28-operator-re-promotion.md`); on-engine test pending |
-| `doc-custodian` | `sp-doc-custodian` | 7 | verified — built and gated 2026-08-01; on-engine test pending |
-| `servicenow-kb-commit` | `sp-servicenow-kb-commit` | 6 (ServiceNow path) | **deferred** — designed-for gap; no sanctioned ServiceNow integration exists; brief filed 2026-07-15 so the gap stays registry-visible |
+- **`doc-evidence-gatherer`.** Primer brief: `sp-doc-evidence-gatherer`. Target stage: 2. Status: to-review — 1.1 (Copilot sanctioned for read-only sweeps incl. Microsoft 365 sources, 2026-10-21); previously built and gated 2026-08-01; on-engine test pending.
+- **`doc-planner`.** Primer brief: `sp-doc-planner`. Target stage: 3. Status: verified — built and gated 2026-08-01; on-engine test pending.
+- **`doc-drafter`.** Primer brief: `sp-doc-drafter`. Target stage: 4. Status: verified — built and gated 2026-08-01; on-engine test pending.
+- **`sad-diagram-maintainer`.** Primer brief: `sp-sad-diagram-maintainer`. Target stage: 4 (sad-update jobs). Status: verified — built standalone (merge into `doc-drafter` declined), gated 2026-08-01; on-engine test pending.
+- **`doc-standards-validator`.** Primer brief: `sp-doc-standards-validator`. Target stage: 5. Status: verified — built and gated 2026-08-01; on-engine test pending.
+- **`confluence-page-commit`.** Primer brief: `sp-confluence-page-commit`. Target stage: 6. Status: verified — 1.1 (provenance label, 2026-10-21); built and gated 2026-08-01, re-promoted 2026-10-28 on operator instruction (`flow-foundry/decision-log/2026-10-28-operator-re-promotion.md`); on-engine test pending.
+- **`doc-custodian`.** Primer brief: `sp-doc-custodian`. Target stage: 7. Status: verified — built and gated 2026-08-01; on-engine test pending.
+- **`servicenow-kb-commit`.** Primer brief: `sp-servicenow-kb-commit`. Target stage: 6 (ServiceNow path). Status: **deferred** — designed-for gap; no sanctioned ServiceNow integration exists; brief filed 2026-07-15 so the gap stays registry-visible.
 
 Second gap: no stakeholder register exists for the documentation domain —
 doc-ownership and audience questions run in **ungrounded mode** until one

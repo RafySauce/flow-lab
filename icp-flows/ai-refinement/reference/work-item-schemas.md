@@ -2,7 +2,7 @@
 id: work-item-schemas
 title: "Work Item Schemas — Refinable Set (House Extension)"
 type: specification
-artifact-version: "1.9"
+artifact-version: "1.11"
 status: living
 truth-level: to-review
 created: 2026-07-03
@@ -14,17 +14,17 @@ generated-by-version: "1.1"
 data-class: public
 related:
   - "[[ai-refinement]]"
-  - "[[ai-refinement-hybrid]]"
+  - "[[ai-refinement-rules]]"
 ---
 
 # Work Item Schemas — Refinable Set
 
-The single schema registry Stage 01 loads from. The source clipping
-(`ai-refinement-hybrid.md`, `claimed`) defines only two of the (now seven)
-selectable work-item types; this house-authored extension completes the set
-without touching the clipping. **Authority split:** for `solution_epic` and `feature`
-the clipping remains authoritative — they are transcribed here for one-stop
-loading, and on any divergence the clipping wins. The `story`, `task`, and
+The single schema registry Stage 01 loads from, and since 1.10 the only
+schema authority for every type. The retired hybrid clipping used to define
+`solution_epic` and `feature` and win on divergence; that split ended when the
+clipping was retired (`../decision-log/2026-12-12-retire-hybrid-clipping.md`),
+and `feature.children` here (which includes `bug`) is now simply correct
+rather than a documented divergence. The `story`, `task`, and
 `spike` schemas below are house extensions at `truth-level: to-review`:
 operator ratification, and confirmation against the real Jira project
 configuration at instantiation, are still owed (see the decision log,
@@ -37,15 +37,7 @@ approval. **1.2** brings `portfolio_epic` into the refinable set (top of the
 hierarchy, parent of `solution_epic`) and adds `bug` as a house-authored peer
 of `story`/`task`/`spike` under `feature` — both are house extensions at
 `truth-level: to-review`, same as `story`/`task`/`spike` before them; see
-`../decision-log/2026-07-07-portfolio-epic-and-bug-type-extension.md`. Adding
-`bug` to `feature.children` is a deliberate, documented divergence from the
-clipping (whose `feature.children` still reads `[story, task, spike]`,
-unedited, per the clipping's own preservation rule) — on this one point the
-registry does not defer to the clipping; the divergence is a new type
-addition beyond the clipping's original scope, not a disagreement about the
-two source-defined schemas' own fields, so the "clipping wins on divergence"
-rule in the paragraph above continues to apply only to `solution_epic` and
-`feature`'s field lists. **1.3** (operator feedback) simplifies `bug` from
+`../decision-log/2026-07-07-portfolio-epic-and-bug-type-extension.md`. **1.3** (operator feedback) simplifies `bug` from
 four bug-specific custom fields down to a single standard `description`
 field (steps to reproduce, expected result, actual result, severity, and
 environment now fold into that one field's content instead of living as
@@ -55,7 +47,7 @@ carries, which 1.2 already implemented; see
 `../decision-log/2026-07-07-bug-field-simplification-and-portfolio-epic-confirmation.md`.
 **1.4** adds a cross-cutting note (see "Mandatory labels," below) that every
 committed item carries the two labels defined by the `mandatory_labels` house
-amendment in `ai-refinement-hybrid.md` — no `fields:` changes for any type,
+amendment in `ai-refinement-rules.md` — no `fields:` changes for any type,
 since labels aren't schema fields; see
 `../decision-log/2026-07-15-provenance-and-planning-labels.md`. **1.5**
 updates that note: the provenance label is now `refine-ai-flow-v<version>`
@@ -88,8 +80,8 @@ Spike | Bug) → Sub-Task. This pipeline refines seven of the eight:
 | Type | Refinable here | Why / where instead |
 |---|---|---|
 | `portfolio_epic` | Yes | House extension below — an enterprise-wide strategic goal aligned to enterprise priorities, containing (and spanning) `solution_epic`s that can cross organizational boundaries, on a horizon of years rather than a single delivery cycle. Brought into scope 2026-07-07 (see decision log), superseding the original 2026-07-03 out-of-scope call. |
-| `solution_epic` | Yes | Source-defined schema (clipping authoritative). |
-| `feature` | Yes | Source-defined schema (clipping authoritative). |
+| `solution_epic` | Yes | Originally source-defined; this registry is authoritative. |
+| `feature` | Yes | Originally source-defined; this registry is authoritative. |
 | `story` | Yes | House extension below. |
 | `task` | Yes | House extension below. |
 | `spike` | Yes | House extension below. |
@@ -99,7 +91,7 @@ Spike | Bug) → Sub-Task. This pipeline refines seven of the eight:
 ## Mandatory labels (cross-cutting; house extension, 2026-07-15; revised 2026-07-28)
 
 Every item this pipeline commits carries the two labels defined by the
-`mandatory_labels` house amendment in `ai-refinement-hybrid.md`:
+`mandatory_labels` house amendment in `ai-refinement-rules.md`:
 `refine-ai-flow-v<version>` (this flowspace's own `artifact-version`, e.g.
 `refine-ai-flow-v1.18` — all seven refinable types, every mode; replaces the
 earlier static `refine-ai-built`, not added alongside it) and, for `feature`,
@@ -119,7 +111,7 @@ labels' original introduction).
 ## Bulk creation mode (cross-cutting; house extension, 2026-07-31)
 
 Nothing in this registry changes for bulk creation mode
-(`bulk_creation_acknowledgment` in `ai-refinement-hybrid.md`), and that is the
+(`bulk_creation_acknowledgment` in `ai-refinement-rules.md`), and that is the
 point worth stating rather than leaving to inference: **bulk compresses
 cadence, not standards.** Every schema below applies per item exactly as it
 does in a single-item run — the same required-field set for the type, the same
@@ -137,6 +129,16 @@ A mixed-type set is permitted (a feature's children may legitimately include
 stories, tasks, and a spike); each row loads its own type's schema from below.
 See `../decision-log/2026-07-31-bulk-creation-mode.md`.
 
+## Maturity paths (cross-cutting; house extension, 2026-12-12)
+
+The required-field lists below hold on every path that commits. What changes
+by path is the state each field may be in, not which fields are required.
+On the Scaffold path every required field is present, but some may be
+provisional or hold open questions, written as questions. The canonical
+rules, including which fields may hold what, are in `maturity-paths.md`
+("Field completeness"). A committed scaffold also carries the
+`refine-scaffolded-item` label (WR-11), a Jira label, not a schema field.
+
 ## Hierarchy levels and field capability (cross-cutting; house extension, 2026-08-05)
 
 This registry's `children:` relationships below encode this pipeline's
@@ -150,7 +152,7 @@ setting any parent link — `parent.hierarchyLevel == child.hierarchyLevel +
 1` — rather than relying on this registry's `children:` list alone; a
 mismatch halts the commit and offers structurally valid alternatives instead
 of reaching the API as a failed write. See the `commit_boundary_hardening`
-house amendment in `ai-refinement-hybrid.md` and Stage 06's Process for the
+house amendment in `ai-refinement-rules.md` and Stage 06's Process for the
 full validation and recovery flow.
 
 The same commit-time discipline applies to custom-field mapping: this
@@ -185,7 +187,7 @@ work_item_types:
       risks: optional
       due_date: required
 
-  # --- transcribed from ai-refinement-hybrid.md (clipping authoritative) ---
+  # --- originally source-defined; this registry is authoritative (1.10) ---
   solution_epic:
     children: [feature]
     fields:
@@ -200,8 +202,7 @@ work_item_types:
       due_date: required
 
   feature:
-    # children extended with `bug` 2026-07-07 (house divergence from the
-    # clipping's `[story, task, spike]` — see the authority-split note above)
+    # children extended with `bug` 2026-07-07
     children: [story, task, spike, bug]
     fields:
       summary: required
@@ -268,7 +269,8 @@ work_item_types:
 ## Extension field definitions
 
 The `question_to_answer`/`timebox` pair exists only in the `spike` schema;
-their constraints extend the clipping's `field_definitions` block (Stage 04
+their constraints extend the `field_definitions` block in
+`ai-refinement-rules.md` (Stage 04
 refines against them, Stage 05 validates them). `bug`'s `description` is a
 standard Jira field, not a custom one, but carries its own content
 constraint below for the same reason — Stage 04 drafts against it and Stage
@@ -355,7 +357,7 @@ Recorded so the operator can ratify the *reasoning*, not just the field lists:
 6. **`portfolio_epic` mirrors `solution_epic`'s field set exactly — operator-
    confirmed, not just house-derived.** Both sit at outcome-level framing
    above the delivery hierarchy's execution types — `solution_epic` was
-   already the template the clipping chose for that framing (problem
+   already the template the original source chose for that framing (problem
    statement, measurable business outcomes, dependencies, optional risks), so
    `portfolio_epic` reuses it rather than inventing a parallel set. This holds
    even though a portfolio epic operates at a larger scale than a solution
@@ -404,11 +406,11 @@ Recorded so the operator can ratify the *reasoning*, not just the field lists:
    item that reaches Stage 06 without them is a defect in the run, not an
    acceptable gap. See
    `../decision-log/2026-08-21-bug-root-cause-and-app-code-fields.md`.
-9. **Scope is one field (1.9).** The clipping's `in_scope` and `out_of_scope`
+9. **Scope is one field (1.9).** The original `in_scope` and `out_of_scope`
    are held in one `scope` field with "In scope:" and "Out of scope:" parts,
    to match a Jira configuration that has one scope field. The discipline is
    unchanged: both parts are required wherever both fields were, and the
    out-of-scope part still names a real exclusion. Operator decision
    (2026-12-12), recorded as the `scope_single_field` house amendment in
-   `ai-refinement-hybrid.md`. See
+   `ai-refinement-rules.md`. See
    `../decision-log/2026-12-12-sharepoint-ready-restructure.md`.

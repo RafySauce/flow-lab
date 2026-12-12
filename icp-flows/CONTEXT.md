@@ -4,7 +4,7 @@
 
 | Flow & Overview Doc | Users | Inputs | Outputs |
 |---|---|---|---|
-| [`ai-refinement`](ai-refinement/HUB.md) *(to-review)* | Anyone raising or decomposing a work item (TPSO lens) | A rough idea, or a decided item set for bulk mode | One committed Jira work item, or a reviewed batch of child items |
+| [`ai-refinement`](ai-refinement/HUB.md) *(to-review)* | Anyone raising or decomposing a work item (TPSO lens) | A rough idea, an open mail thread or meeting, or a decided item set for bulk mode | A placement call (Explore), a labeled scaffold, one committed Jira work item, or a reviewed batch of child items |
 | [`documentarian`](documentarian/HUB.md) *(to-review)* | Engineering team leads and platform owners maintaining operational docs | Evidence from Jira, Confluence, transcripts, delivered work | A created, updated, or archived SOP, MOP, runbook, SAD, KB article, or meeting page |
 | [`accomplishments-digest`](accomplishments-digest/HUB.md) *(to-review)* | Engineers prepping for a performance review | A review period, the engineer's own framing of what mattered, and whichever of Jira, Confluence, Microsoft 365, and ServiceNow the session can reach | A confirmed, theme-grouped accomplishments document (with Operational load when ServiceNow ran), plus an optional styled `.docx` |
 | [`accomplishments-docx-finisher`](accomplishments-docx-finisher/HUB.md) *(deprecated)* | Replaced by `accomplishments-digest` Stage 9 (Word Output) | — | — |

@@ -4,11 +4,11 @@ title: "Stage 03 — Demand Analysis"
 type: stage-context
 stage: 3
 review-intensity: light
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-08-01
-updated: 2026-08-01
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -29,14 +29,12 @@ every subsequent stage analyses, models, and designs *per work item type*.
 
 ## Inputs
 
-| Input | Source | Required |
-|---|---|---|
-| Service frame with customer groups | `work/01-service-frame.md` | Yes |
-| Bound item set + field-availability report | `work/01-bound-set.md` | Only in evidence-grounded mode |
-| Mode declaration (step 3 row) | `work/01-mode-declaration.md` | Yes |
-| External dissatisfaction set | `work/02-dissatisfaction-external.md` | Yes |
-| Amended fitness criteria | `work/01-fitness-criteria.md` + `work/02-criteria-amendments.md` | Yes |
-| Known unmeasured demand — requests handled outside the board | Operator / delivery team | Yes |
+- Service frame with customer groups. Source: `work/01-service-frame.md`. Required: Yes.
+- Bound item set + field-availability report. Source: `work/01-bound-set.md`. Required: Only in evidence-grounded mode.
+- Mode declaration (step 3 row). Source: `work/01-mode-declaration.md`. Required: Yes.
+- External dissatisfaction set. Source: `work/02-dissatisfaction-external.md`. Required: Yes.
+- Amended fitness criteria. Source: `work/01-fitness-criteria.md` + `work/02-criteria-amendments.md`. Required: Yes.
+- Known unmeasured demand — requests handled outside the board. Source: Operator / delivery team. Required: Yes.
 
 ## Process
 
@@ -94,13 +92,11 @@ every subsequent stage analyses, models, and designs *per work item type*.
 
 ## Outputs
 
-| Artifact | Shape | Lands in |
-|---|---|---|
-| Work item type set | 3–8 types, each with: name, one-line definition, which discrimination test(s) it passes, item count in the bound set, and the issue-type value(s) it maps to (or `unmeasured`) | `work/03-work-item-types.md` |
-| Demand profile per type | Arrival rate with its unit and window; pattern across two time framings; variability characterization; each figure tagged `measured` or `estimated` | `work/03-demand-profile.md` |
-| Customer expectation per type | Expectation statement, the customer group holding it, and the fitness criterion it derives from | `work/03-expectations.md` |
-| Abstraction-level record | The chosen level with the coarser and finer alternatives that were shown, their type counts, and the reviewer's rationale for the choice | `work/03-abstraction-record.md` |
-| Issue-type disagreement list | Where derived clusters and the board's issue-type field disagree, with the item counts involved | `work/03-issue-type-disagreements.md` |
+- Work item type set. Shape: 3–8 types, each with: name, one-line definition, which discrimination test(s) it passes, item count in the bound set, and the issue-type value(s) it maps to (or `unmeasured`). Lands in: `work/03-work-item-types.md`.
+- Demand profile per type. Shape: Arrival rate with its unit and window; pattern across two time framings; variability characterization; each figure tagged `measured` or `estimated`. Lands in: `work/03-demand-profile.md`.
+- Customer expectation per type. Shape: Expectation statement, the customer group holding it, and the fitness criterion it derives from. Lands in: `work/03-expectations.md`.
+- Abstraction-level record. Shape: The chosen level with the coarser and finer alternatives that were shown, their type counts, and the reviewer's rationale for the choice. Lands in: `work/03-abstraction-record.md`.
+- Issue-type disagreement list. Shape: Where derived clusters and the board's issue-type field disagree, with the item counts involved. Lands in: `work/03-issue-type-disagreements.md`.
 
 ## Verify
 

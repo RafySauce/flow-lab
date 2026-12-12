@@ -4,7 +4,7 @@ title: "Stage 04 — Field-by-Field Refinement"
 type: stage-context
 stage: 4
 review-intensity: light
-artifact-version: "1.8"
+artifact-version: "1.10"
 status: living
 truth-level: to-review
 created: 2026-07-03
@@ -28,10 +28,10 @@ related:
 | All confirmed fields and annotations from Stages 02–03 | Stages 02, 03 | Yes |
 | Work item schema (required/optional field list) | Stage 01 | Yes |
 | Active persona contract (communication_style binding) | Stage 01 | Yes |
-| Selected mode (fast-track / full-interactive) | Stage 01 | Yes |
+| Selected maturity path + cadence (checkpoint / step-through) | Stage 01 | Yes |
 | Selected creation mode (bulk / single-item) + normalized item set | Stage 01 | Yes |
-| Field definitions (summary ≤ 10 words, AC starters) | `../reference/ai-refinement-hybrid.md` | Yes |
-| House amendment: due-date elicitation rule | `../reference/ai-refinement-hybrid.md` | Yes |
+| Field definitions (summary ≤ 10 words, AC starters) | `../reference/ai-refinement-rules.md` | Yes |
+| House amendment: due-date elicitation rule | `../reference/ai-refinement-rules.md` | Yes |
 | Extension field constraints (question_to_answer, timebox) | `../reference/work-item-schemas.md` | If type is spike |
 | Extension field constraints (app_code, root_cause) | `../reference/work-item-schemas.md` | If type is bug |
 
@@ -54,24 +54,33 @@ related:
    - Remaining fields, between summary and acceptance criteria, ordered by
      dependency chain
 
-   **In fast-track mode**, this ordering governs presentation, not
-   elicitation sequence: fields the agent can draft with confidence from the
-   source material are grouped and presented together, with citations, as
-   part of the Stage 03–05 consolidated checkpoint (Stage 05's Review
-   section); only fields it can't confidently draft — plus `due_date`, always
-   (step 5 is a hard carve-out) — enter the one-at-a-time queue below, in the
-   stated order.
-2. **One field at a time** — for each field that wasn't confidently
-   extracted in fast-track mode (or for every field, in full-interactive
-   mode):
-   a. Present the field name, its constraints (e.g., summary ≤ 10 words), and any pre-filled content from earlier stages.
-   b. Draft or refine the field value.
-   c. Obtain explicit user confirmation before moving to the next field.
+   With the default checkpoint cadence, this ordering governs presentation,
+   not elicitation sequence: every field is drafted from the evidence with a
+   citation and presented together at the path checkpoint (Stage 05's
+   Review section). Gaps the evidence can't fill are asked in one batch.
+2. **Field states and completeness** — per `../reference/maturity-paths.md`
+   ("Field completeness"), each required field ends this stage as drafted,
+   provisional, or an open question:
+   - **Refine:** every required field drafted. A provisional due date only
+     if the user confirmed it as provisional.
+   - **Scaffold:** summary, problem statement, customer/business value,
+     type_of_work, work_category, parent, app_code (bug), and
+     question_to_answer (spike) are drafted. due_date, timebox, and
+     business_outcomes may be provisional. scope, dependencies,
+     acceptance_criteria (candidates plus questions), and a bug's
+     description and root_cause may hold open questions. Nothing is left
+     silently blank.
 
-   `confirm_each_step: true` is non-negotiable for whichever fields reach
-   this step — fast-track changes which fields arrive pre-drafted for the
-   consolidated checkpoint, never whether a field gets an individual,
-   explicit confirmation somewhere in the run.
+   Completeness is judged by these fields, not by word count. Keep small
+   items small (soft ceilings: about 150 to 250 words for Story, Task,
+   Spike, Bug; 250 to 450 for Feature; 500 to 900 for an epic), but a key
+   detail always wins over the ceiling.
+
+   **Step-through preference:** for a user who prefers it, walk the fields
+   one at a time instead: present the field name, its constraints, and any
+   pre-filled content; draft or refine; obtain explicit confirmation before
+   the next field. `confirm_each_step` holds in either cadence: every field
+   is confirmed somewhere in the run, inline or at the checkpoint.
 3. **Cross-field conflict detection** — check for contradictions:
    - Due date vs. blocking dependency timelines
    - In-scope claims vs. acceptance criteria gaps
@@ -83,10 +92,12 @@ related:
    - "Must be able to…"
    - "We will know this is done when…"
    Reframe any AC that doesn't match.
-5. **Due-date elicitation — hard carve-out, every mode, no exception.** Never
-   auto-generate or infer the due date, in full-interactive or fast-track.
-   Present the confirmed acceptance criteria as an effort reference, then ask
-   the user directly for a committed completion date. A stated deadline in
+5. **Due-date confirmation — a named confirm on every path, no exception.**
+   Never silently assign the due date. Present the acceptance criteria (or,
+   on Scaffold, the candidate criteria) as an effort reference, propose a
+   date where the evidence offers one, and have the user confirm or supply
+   a committed date on its own line. On Scaffold the user may confirm it
+   as provisional. A stated deadline in
    source material (e.g., a vendor advisory's expiration, or a date mentioned
    in a structured requirements document) is surfaced as a reference point
    only — the user still confirms explicitly; a date being present in the
@@ -94,8 +105,7 @@ related:
    user's commitment. For a spike, obtain the timebox at the same time and
    validate it closes on or before the confirmed due date. This is the
    flowspace's `due_date_elicitation` house amendment
-   (`../reference/ai-refinement-hybrid.md`) — the rule fast-track mode is not
-   permitted to relax.
+   (`../reference/ai-refinement-rules.md`) — no path or cadence relaxes it.
 6. **Summary enforcement** — validate ≤ 10 words; rewrite if exceeded.
 
 **In bulk creation mode**, this stage folds into `bulk-child-creation`'s
@@ -135,7 +145,7 @@ an effort reference. A date the agent derives from prose remains a reference
 point only, never a commitment — that part of the rule does not narrow.
 
 **Context-budget marker.** Per the `session_budget_checkpoint` house amendment
-(`../reference/ai-refinement-hybrid.md`), self-query and state context-window
+(`../reference/ai-refinement-rules.md`), self-query and state context-window
 usage at this stage's exit: "Stage 04 — context remaining: ~<percent>%."
 Informational only at 50%; an escalating quality-degradation advisory at 60%
 and 70%; past 80%, stop proposing further stages and produce the handoff
@@ -174,12 +184,13 @@ run's decision log.
 - [ ] Due date traces to an explicit user commitment made after acceptance
       criteria were presented — never fabricated or defaulted, in any mode
 - [ ] Cross-field conflicts were checked and resolved
-- [ ] Each field was individually confirmed by the user — either inline
-      (full-interactive, or fast-track fallback) or as part of the Stage
-      03–05 consolidated checkpoint (fast-track extracted fields); in bulk
+- [ ] Each field was confirmed by the user — at the path checkpoint, or
+      inline with step-through; in bulk
       mode, every item carries an explicit accept/edit verdict at the Band ③
       review, which is where `confirm_each_step` lands at item granularity
-- [ ] Fast-track-extracted fields carry a source citation in the transcript
+- [ ] Source-drafted fields carry a citation in the transcript
+- [ ] Every required field is in a state the selected path accepts;
+      open questions are written as questions
 - [ ] In bulk mode, no item was padded past its available grounding — rows
       whose detail ran out are reported as underspecified with the specific
       missing fields named, never filled with plausible-sounding content
@@ -193,11 +204,9 @@ run's decision log.
 ## Review
 
 - **Reviewer:** operator (or delegate)
-- **Intensity:** light — each field was already user-confirmed, inline or at
-  the consolidated checkpoint; review is a consistency scan. In
-  full-interactive mode this stage's confirmation is its own checkpoint; in
-  fast-track mode it folds into the Stage 03–05 consolidated checkpoint (see
-  Stage 05's Review section).
+- **Intensity:** light — the fields are reviewed at the path checkpoint run
+  at Stage 05 (or inline with step-through); this stage's review is a
+  consistency scan.
 - **Evidence:** per-field confirmation log and a one-line entry in the run's
   decision log.
 

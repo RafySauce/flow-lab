@@ -20,6 +20,10 @@ related:
 
 > Intake path 1. Filed 2026-12-12 from thread T2 of the Copilot runtime
 > decision brief. All example values are fictional.
+>
+> **Built 2026-12-12** as `../review-skills/setup-profile/SKILL.md` v1.0. One change from
+> this brief: `provenance-label` was dropped from the registry, because the `ai-refinement`
+> runtime block derives the label from WR-01 and declares it "Not from the profile."
 
 ## Purpose
 

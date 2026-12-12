@@ -4,11 +4,11 @@ title: "Stage 06 — Commit & Link"
 type: stage-context
 stage: 6
 review-intensity: heavy
-artifact-version: "1.2"
+artifact-version: "1.3"
 status: living
 truth-level: to-review
 created: 2026-07-15
-updated: 2026-10-21
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -27,16 +27,14 @@ related:
 
 ## Inputs
 
-| Input | Source | Required |
-|---|---|---|
-| Validated document/diff for the current work-order line | Stage 05 | Yes |
-| Clean findings report (or user-accepted findings, recorded) | Stage 05 | Yes |
-| Enumerated deferred open-section list | Stage 05 | Yes |
-| Work-order line (target page/space, position, Jira-link plan) | Stage 03 | Yes |
-| Target surface + ServiceNow staged-path acceptance (if applicable) | Stage 01 | Yes |
-| Candidate work items for ai-refinement (meeting jobs) | Stage 03 | If applicable |
-| User commit approval (per document) | User | Yes |
-| Commit packet — stands in for the Stage 01/03/05 rows above | Producing engine, carried by the user (Stage 05 step 6) | If split-engine run |
+- Validated document/diff for the current work-order line. Source: Stage 05. Required: Yes.
+- Clean findings report (or user-accepted findings, recorded). Source: Stage 05. Required: Yes.
+- Enumerated deferred open-section list. Source: Stage 05. Required: Yes.
+- Work-order line (target page/space, position, Jira-link plan). Source: Stage 03. Required: Yes.
+- Target surface + ServiceNow staged-path acceptance (if applicable). Source: Stage 01. Required: Yes.
+- Candidate work items for ai-refinement (meeting jobs). Source: Stage 03. Required: If applicable.
+- User commit approval (per document). Source: User. Required: Yes.
+- Commit packet — stands in for the Stage 01/03/05 rows above. Source: Producing engine, carried by the user (Stage 05 step 6). Required: If split-engine run.
 
 ## Process
 
@@ -107,14 +105,12 @@ Step 9's loop walks the packet's pages, then advances to Stage 07.
 
 ## Outputs
 
-| Output | Consumed by | Format |
-|---|---|---|
-| Committed page URL + applied labels/properties | Stage 07, user | link + list |
-| Created Jira remote links | Stage 07, run decision log | list |
-| Recorded open-section waiver (if any) | Stage 07, run decision log | text |
-| ai-refinement handoff package (meeting jobs) | User → ai-refinement Stage 01 | per the handoff contract |
-| Loop/advance decision | Band ③ / Stage 07 | text |
-| Filled return slip, Stage 06 columns (split-engine run) | User → producing session; run decision log | table, per `../reference/commit-packet.md` Part E |
+- Committed page URL + applied labels/properties. Consumed by: Stage 07, user. Format: link + list.
+- Created Jira remote links. Consumed by: Stage 07, run decision log. Format: list.
+- Recorded open-section waiver (if any). Consumed by: Stage 07, run decision log. Format: text.
+- ai-refinement handoff package (meeting jobs). Consumed by: User → ai-refinement Stage 01. Format: per the handoff contract.
+- Loop/advance decision. Consumed by: Band ③ / Stage 07. Format: text.
+- Filled return slip, Stage 06 columns (split-engine run). Consumed by: User → producing session; run decision log. Format: table, per `../reference/commit-packet.md` Part E.
 
 ## Verify
 
