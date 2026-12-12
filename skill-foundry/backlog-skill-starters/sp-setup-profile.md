@@ -2,7 +2,7 @@
 id: sp-setup-profile
 title: "Skill Primer Brief — Setup Profile (Copilot memory)"
 type: skill-primer-brief
-artifact-version: "0.3"
+artifact-version: "0.4"
 status: living
 truth-level: to-review
 created: 2026-12-12
@@ -111,11 +111,11 @@ sentence with a fixed prefix and a month stamp:
 1. Ask only about missing or changed keys, one question each, using the
    registry example as a hint.
 2. Run the forbidden-content check on each answer.
-3. Prebuild one ready-to-send prompt, so the user only selects it and
-   presses Enter, with one fact per line:
-   `Remember the following:`
-   `flow-profile · cadence: 2-week sprints, quarterly PI (set 2026-12)`
-   `flow-profile · team-code: INFRA-PLAT (set 2026-12)`
+3. Prebuild one ready-to-send prompt per key, so the user selects each one
+   and presses Enter. Each prompt is one clear statement, which keeps one
+   memory per fact (operator decision):
+   `Remember: flow-profile · cadence: 2-week sprints, quarterly PI (set 2026-12)`
+   `Remember: flow-profile · team-code: INFRA-PLAT (set 2026-12)`
    Fall back to copy and paste where the surface can't offer a selectable prompt.
 4. Memory is available right away (confirmed by the operator), so the skill
    re-reads `flow-profile` in the same session and confirms that each line
@@ -240,6 +240,8 @@ setup skill using Copilot memory. Decision 2 of the runtime decision brief.
 - Mitigated 2026-12-12: if a read misses a line, the connector look-up in
   read step 5 fills the gap with a suggested value. It is still worth one quick
   test with 10 lines, to see whether Work IQ returns them all.
-- [NEEDS INPUT] Does a multi-line "Remember the following" prompt save one
-  memory or one per line? If one, then correcting a key means re-saving the batch.
-- [NEEDS INPUT] Does Copilot save implicit memories from chats in this tenant?
+- Answered 2026-12-12: one `Remember:` statement per key, never a multi-line batch.
+- Answered 2026-12-12: Copilot also saves implicit memories from chats, but
+  the explicit `Remember:` statement is what reliably saves a line. Implicit
+  memories reach the ceiling, so the no-names rule and the assumption label
+  apply to them, and review mode also scans for names outside the prefix.
