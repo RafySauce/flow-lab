@@ -386,7 +386,7 @@ A single output of this skill is acceptable when:
   `../../icp-flows/ai-refinement/decision-log/2026-08-21-bug-root-cause-and-app-code-fields.md`.
 - **1.11** (2026-08-05) — Four commit-boundary hardening additions, all
   citing the new `commit_boundary_hardening` house amendment
-  (`../../icp-flows/ai-refinement/reference/ai-refinement-hybrid.md`), drawn
+  (the retired hybrid clipping, removed 2026-12-12), drawn
   from a Rovo session retrospective: new Method step 0, API preflight —
   read write-API stubs before the first call of the session, since parameter
   naming for the same Jira REST operation varies by platform; Method step 1

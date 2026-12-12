@@ -2,7 +2,7 @@
 id: flow-foundry-spec
 title: "Flow Foundry — Method Spec"
 type: specification
-artifact-version: "1.6"
+artifact-version: "1.7"
 status: living
 truth-level: to-review
 created: 2026-07-02
@@ -80,7 +80,7 @@ A flowspace promotes `to-review` → `verified` when three gates pass (checklist
 2. **Layer-3 status declared** — every stage explicitly: referenced skill (with id), inlined one-off, or flagged gap (with brief id).
 3. **Human dry-run** — the operator walks the contracts in order and confirms: Inputs concretely scoped, Process actionable, Outputs specific enough to write the next Inputs from, Verify a real cross-stage check, Review and Data boundary consistent with the sanctioned-tool matrix.
 
-Promotion is recorded as a decision-log entry (reviewer, date, what was checked), and the operator — never the foundry — moves the flowspace from `review-flowspaces/` to `../icp-flows/`. **The foundry never self-promotes.** At the same time, the operator adds or updates the flowspace's row in the "Available flowspaces" table in `../icp-flows/CONTEXT.md`, so the capability catalog never drifts out of sync with what's actually promoted.
+Promotion is recorded as a decision-log entry (reviewer, date, what was checked), and the operator — never the foundry — moves the flowspace from `review-flowspaces/` to `../icp-flows/`. **The foundry never self-promotes.** At the same time, the operator adds or updates the flowspace's row in the "Available flowspaces" table in `../icp-flows/CONTEXT.md`, so the capability catalog never drifts out of sync with what's actually promoted. The flowspace's primer brief moves from `backlog-flow-starters/` to `completed-flow-starters/` in the same act, at `truth-level: verified`.
 
 ## 6. Standalone re-validation (drift check)
 
@@ -98,6 +98,7 @@ On demand or on a schedule, gate 1 re-runs against any existing flowspace. Outpu
 
 ## Changelog
 
+- **1.7** (2026-12-12) — §5: a promoted flowspace's primer brief moves to the new `completed-flow-starters/` queue, mirroring the skill foundry (operator decision, 2026-12-12 audit).
 - **1.6** (2026-12-12) — §3 and gate 1 now require the HUB's Workflow-wide requirements list and Runtime block, which five HUBs already carried but the method did not (audit H4).
 - **1.5** (2026-07-16) — Aligned with the architecture correction (GitLab as sole source of truth, `source-repo-protocol.md` 2.0). Setup questionnaire's "primary surface mapping" (Confluence space + git mirror) is now "source-repo mapping" (the instance's GitLab repo/path + external systems touched — "source-repo" is the operator-confirmed house term); the scaffold's `## Surfaces` section becomes `## Source-repo`; gate 1 and re-validation drop the Confluence rendering fallback and the mirror drift check (one surface — GitLab renders Mermaid natively; nothing to drift). Decision: `decision-log/2026-07-16-gitlab-sole-source-of-truth.md`.
 - **1.4** (2026-07-03) — Setup questionnaire gains a ninth question: stakeholder

@@ -18,7 +18,7 @@ related: ["[[accomplishments-digest]]", "[[accomplishments-drafter]]"]
 
 > A revision of the verified `produced-skills/accomplishments-drafter` (1.0),
 > demanded by `accomplishments-digest` 2.0, Stage 7 (Draft). Intake record:
-> `flow-foundry/backlog-flow-starters/fp-accomplishments-digest-m365-servicenow.md`.
+> `flow-foundry/completed-flow-starters/fp-accomplishments-digest-m365-servicenow.md`.
 > When this revision is built, the skill returns to `to-review` until it passes the gate again.
 
 ## Purpose

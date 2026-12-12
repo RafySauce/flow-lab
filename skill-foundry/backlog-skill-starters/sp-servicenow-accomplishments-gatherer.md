@@ -18,7 +18,7 @@ related: ["[[accomplishments-digest]]", "[[servicenow-ticket-ingest]]"]
 
 > Filed from a Layer-3 gap in `accomplishments-digest` 2.0, Stage 5 (Gather —
 > ServiceNow). Intake record:
-> `flow-foundry/backlog-flow-starters/fp-accomplishments-digest-m365-servicenow.md`.
+> `flow-foundry/completed-flow-starters/fp-accomplishments-digest-m365-servicenow.md`.
 
 ## Purpose
 

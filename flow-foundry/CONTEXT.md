@@ -18,6 +18,7 @@ flow-foundry/
 │   └── flow-diagram-guide.md    # Stage Flow Diagram syntax, palette, GitLab/Confluence rendering check
 ├── backlog-flow-starters/       # INBOX: primer-briefs + foreign starters (claimed / draft)
 ├── review-flowspaces/           # STAGED: finished builds awaiting the human gate (to-review)
+├── completed-flow-starters/     # DONE record: briefs of promoted flowspaces (verified)
 └── decision-log/                # non-obvious foundry calls, one file per entry
 ```
 
@@ -37,6 +38,7 @@ foreign workflow material (vetted) ┘──>  backlog-flow-starters/
                                               │  [HUMAN GATE: three validation gates]
                                               ▼
                                          ../icp-flows/    (human-placed; repo top level)
+                                         + brief → completed-flow-starters/
 ```
 
 Truth-levels track the lifecycle: `claimed` (foreign, ingested untouched) → `draft`/`to-review` (primer-brief or post-scaffold) → `verified` (promoted by the operator after the three validation gates). Staging a finished build in `review-flowspaces/` is the foundry's last move; every move out of it is the operator's. **The foundry never self-promotes.**

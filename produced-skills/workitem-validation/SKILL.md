@@ -184,7 +184,7 @@ A single output of this skill is acceptable when:
   research-confidence disclosure: any required field grounded in a document
   Stage 01 tagged `excerpt-only` or `inaccessible`
   (`content_access_verification`,
-  `../../icp-flows/ai-refinement/reference/ai-refinement-hybrid.md`) is
+  the retired hybrid clipping, removed 2026-12-12) is
   named in the validation report alongside the field it backs, rather than
   silently treated as verified grounding — a disclosure, not a halt. New
   Review criterion 8; Inputs and grounding gains Stage 01's

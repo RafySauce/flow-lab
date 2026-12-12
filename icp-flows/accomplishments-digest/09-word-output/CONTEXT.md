@@ -51,9 +51,7 @@ engineer supplies a Word template (`.dotx` or a styled `.docx`).
    shape needs, map it to the nearest style and list the mapping in an
    appendix. Don't invent branding.
 
-`Layer-3: accomplishments-docx-stylizer` (2.0 revision, `to-review`, staged
-in `skill-foundry/review-skills/accomplishments-docx-stylizer/`; until 2.0 passes the gate,
-the verified 1.0 in `produced-skills/` applies with steps 1 and 2 run inline).
+`Layer-3: accomplishments-docx-stylizer` (verified — 2.0, `produced-skills/`).
 
 ## Outputs
 

@@ -89,7 +89,7 @@ flowchart LR
    requires guessing anything, that gap — named specifically — is the finding,
    not "this needs more detail." *Worked example:* an Outputs field reading
    "a validated schema" fails the draft attempt (validated how? which schema
-   variant?); an Outputs field reading "the confirmed `work-item-schema.md`
+   variant?); an Outputs field reading "the confirmed `work-item-schemas.md`
    with `solution_epic` fields validated per Stage 05's checklist" passes it.
 3a. **Check the HUB's runtime contract.** `HUB.md` has a **Workflow-wide
    requirements** list and a **Runtime block**. Every WR entry names where

@@ -18,7 +18,7 @@ related: ["[[accomplishments-digest]]", "[[doc-evidence-gatherer]]"]
 
 > Filed from a Layer-3 gap in `accomplishments-digest` 2.0, Stage 4 (Gather —
 > Microsoft 365). Intake record:
-> `flow-foundry/backlog-flow-starters/fp-accomplishments-digest-m365-servicenow.md`.
+> `flow-foundry/completed-flow-starters/fp-accomplishments-digest-m365-servicenow.md`.
 
 ## Purpose
 

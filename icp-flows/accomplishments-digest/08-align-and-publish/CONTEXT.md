@@ -4,11 +4,11 @@ title: "Stage 08 — Align & Publish"
 type: stage-context
 stage: 8
 review-intensity: heavy
-artifact-version: "2.0"
+artifact-version: "2.1"
 status: living
 truth-level: to-review
 created: 2026-07-08
-updated: 2026-10-27
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -40,14 +40,15 @@ shouldn't rely solely on an automated check. Give the same human read to
 anything sourced from mail, chat, or ServiceNow: recognition stays
 paraphrased unless the engineer chose a quote, and the Operational load
 section reads as context, not as a scoreboard. Once satisfied, the engineer
-publishes — sharing the document with their manager or the stated audience.
+takes the document as copy-ready text (or as a `.docx` from Stage 9) and shares
+it with their manager or the stated audience. The flow writes to no external
+system.
 `Layer-3: inline (one-off, described above)`.
 
 ## Outputs
 
-The **final accomplishments document**, published to the primary surface
-(the engineer's Confluence `Accomplishments` page tree, this cycle's page)
-and shared with the stated audience. This is the flow's terminal artifact. The
+The **final accomplishments document**, handed to the engineer as copy-ready
+text for them to share with the stated audience. This is the flow's terminal artifact. The
 optional Stage 9 may style it into a `.docx`, but nothing changes its
 content.
 
@@ -68,16 +69,16 @@ the run's closing entry.
   before the document leaves the flow entirely.
 - **Evidence:** the engineer's explicit confirmation before sharing ("this
   reads as mine, this is what I want my manager to see"), plus the
-  publication itself as the record.
+  hand-off of the final text as the record.
 
 ## Data boundary
 
 - **Max data-class this stage handles:** `internal` (the finished document
   may be shared beyond the immediate team once published — confirm the
   audience matches what Stage 1 authorized before that happens).
-- **Sanctioned engines for this stage:** Rovo or Copilot for the edit pass;
-  publication itself happens on whichever surface the employer's sanctioned-
-  tool matrix designates for performance-review material (may be stricter
-  than the gather stages' matrix).
+- **Sanctioned engines for this stage:** Rovo or Copilot for the edit pass.
+  The engineer shares the document on whichever surface the employer's
+  sanctioned-tool matrix designates for performance-review material (may be
+  stricter than the gather stages' matrix).
 - A handoff into this stage from an engine outside this boundary is invalid —
   stop and re-route.

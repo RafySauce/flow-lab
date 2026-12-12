@@ -13,7 +13,6 @@ generated-by: flow-foundry
 generated-by-version: "1.4"
 data-class: public
 related:
-  - "[[fp-documentarian]]"
   - "[[ai-refinement]]"
   - "[[doc-type-registry]]"
   - "[[documentation-standards]]"
@@ -165,8 +164,6 @@ retrieved.
 - **Profile uses:** `jira-projects`, `team-code`, `default-depth`,
   `checkpoint-style`, `output-prefs`. These are read if present and never
   asked for.
-- **Not from the profile:** the provenance label (WR-01 derives it from
-  this HUB's version).
 - **Harvest profile:** not adopted yet. Stage 02's `doc-evidence-gatherer`
   runs its job-type modes as today. Adoption is step 2 of the
   context-harvest rollout (`skill-foundry/backlog-skill-starters/sp-context-harvest.md`).
@@ -221,7 +218,7 @@ order. All five converge on the same Bands ③–④.
 - **`tree-audit`.** Trigger: Scheduled or requested doc-hygiene pass over a tree. Primary evidence: Full tree inventory + staleness signals + registry conformance scan. Typical work order: An audit report plus a (often large) work order: restructure moves, per-doc remediation lines, archive candidates.
 - **`meeting`.** Trigger: A meeting transcript or summary exists. Primary evidence: The transcript/summary (strictest PII screen of the set). Typical work order: One meeting page; links to discussed Jira items; candidate work items packaged for ai-refinement.
 
-## Surfaces
+## Source-repo
 
 - **Source-repo:** `<internal repo>` → `flows/documentarian/` — the sole
   source of truth (`methodology/source-repo-protocol.md` §1).
@@ -334,7 +331,6 @@ the operator. Rationale:
 | Commit Packet | `reference/commit-packet.md` (to-review) | Split-engine handoff into Rovo's Stages 06–07: header, validated pages with work-order lines, open sections, archive proposals, decisions left to the user, return slip — prefixed by the shared executor brief from `methodology/engine-handoff-contract.md` |
 | Custody Model | `reference/custody-model.md` (verified — 1.1, house-drafted) | Doc-registry index shape, freshness signals, archive procedure, standing-custodian operating notes |
 | Confluence Instantiation Guide | `reference/confluence-instantiation-guide.md` (verified — 1.1, house-drafted) | Page-tree structure, property mapping, and operator checklist for Confluence migration and Rovo deployment — prepared, not executed |
-| Flow Primer Brief | `flow-foundry/backlog-flow-starters/fp-documentarian.md` | Original crystallized intent this flowspace was built from |
 | Provenance spec | `methodology/provenance-spec.md` | Frontmatter rules for all artifacts |
 | Governance & Audit | `methodology/governance-and-audit.md` | Gate requirements |
 | Source-Repo Protocol | `methodology/source-repo-protocol.md` | Source-repo rules, engine handoffs (§4), published copies (§6) |

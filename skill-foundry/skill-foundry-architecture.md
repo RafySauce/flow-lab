@@ -1,6 +1,6 @@
 # Skill Foundry — Architecture
 
-> How a skill-primer-brief (from a person, or from the flow-foundry's Layer-3 gap triage) — or foreign material — becomes a house-standard skill in `../produced-skills/`. `foundry-spec.md` is the prose method (§1–§7); `CONTEXT.md`'s "queue model" sketches the folder-level motion; this is the first Mermaid rendering of the foundry's own build logic. Companion to `flow-foundry/flow-foundry-architecture.md`, which maps the sibling foundry's build and hands off to this one the moment a stage needs a skill that doesn't exist yet.
+> How a skill-primer-brief (from a person, or from the flow-foundry's Layer-3 gap triage) — or foreign material — becomes a house-standard skill in `../produced-skills/`. `foundry-spec.md` is the prose method (§1–§6); `CONTEXT.md`'s "queue model" sketches the folder-level motion; this is the first Mermaid rendering of the foundry's own build logic. Companion to `flow-foundry/flow-foundry-architecture.md`, which maps the sibling foundry's build and hands off to this one the moment a stage needs a skill that doesn't exist yet.
 
 This isn't a new invention — every step below is named in `foundry-spec.md` §1–§6. What's new here is drawing it: one build sequence, one house palette, gate-checked the same way a skill's own Flow Diagram is at the spec-review gate. The upstream origin of a gap-triggered brief — scaffold, Layer-3 triage, the file into this foundry's backlog — is `flow-foundry-architecture.md`'s own diagram to own; this doc points to it rather than redrawing it.
 
@@ -50,4 +50,4 @@ flowchart LR
 
 ## Sources
 
-`foundry-spec.md` §1–§7 · `CONTEXT.md` (queue model, layout) · `templates/intake-vetting-checklist.md` · `templates/skill-spec-template.md` · `references/flow-diagram-guide.md` (palette convention, referenced not redrawn) · `flow-foundry/flow-foundry-architecture.md` (referenced, not redrawn)
+`foundry-spec.md` §1–§6 · `CONTEXT.md` (queue model, layout) · `templates/intake-vetting-checklist.md` · `templates/skill-spec-template.md` · `references/flow-diagram-guide.md` (palette convention, referenced not redrawn) · `flow-foundry/flow-foundry-architecture.md` (referenced, not redrawn)

@@ -24,8 +24,7 @@ How documentarian's `meeting` job type hands candidate work items to the
 creates Jira work items.** It documents; when documentation work surfaces
 work, the work goes to the flow built to refine it. This contract keeps that
 handoff compatible with what ai-refinement Stage 01 actually accepts, and
-follows the source-repo-protocol §4 handoff shape (the same pattern as
-accomplishments-digest's `handoff-to-copilot-template.md`).
+follows the source-repo-protocol §4 handoff shape.
 
 ## What ai-refinement receives
 

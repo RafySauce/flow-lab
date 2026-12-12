@@ -2,7 +2,7 @@
 id: accomplishments-digest
 title: "Accomplishments Digest — Multi-Source Performance-Review Prep"
 type: flowspace
-artifact-version: "2.1"
+artifact-version: "2.2"
 status: living
 truth-level: to-review
 created: 2026-07-08
@@ -74,9 +74,9 @@ flowchart LR
 - **Stage 4: Gather — Microsoft 365.** Review intensity: light. Max data-class: internal (after screen). Sanctioned engines: runtime — any engine sanctioned for Graph. Layer-3: `m365-accomplishments-gatherer` (1.0, to-review, `skill-foundry/review-skills/`).
 - **Stage 5: Gather — ServiceNow.** Review intensity: light. Max data-class: internal. Sanctioned engines: runtime — any engine sanctioned for ServiceNow; export mode on any. Layer-3: `servicenow-accomplishments-gatherer` (1.0, to-review, `skill-foundry/review-skills/`).
 - **Stage 6: Correlate.** Review intensity: heavy. Max data-class: internal. Sanctioned engines: any sanctioned for internal. Layer-3: `accomplishments-correlator` (1.0, to-review, `skill-foundry/review-skills/`).
-- **Stage 7: Draft.** Review intensity: light. Max data-class: internal. Sanctioned engines: any sanctioned for internal. Layer-3: `accomplishments-drafter` (verified 1.0 in `produced-skills/`; 2.0 revision to-review in `skill-foundry/review-skills/`).
+- **Stage 7: Draft.** Review intensity: light. Max data-class: internal. Sanctioned engines: any sanctioned for internal. Layer-3: `accomplishments-drafter` (verified — 2.0, `produced-skills/`).
 - **Stage 8: Align & Publish.** Review intensity: heavy. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: inline — human judgment, no skill.
-- **Stage 9: Word Output (optional).** Review intensity: light. Max data-class: internal. Sanctioned engines: runtime — any that can produce `.docx`. Layer-3: `accomplishments-docx-stylizer` (verified 1.0 in `produced-skills/`; 2.0 revision to-review in `skill-foundry/review-skills/`).
+- **Stage 9: Word Output (optional).** Review intensity: light. Max data-class: internal. Sanctioned engines: runtime — any that can produce `.docx`. Layer-3: `accomplishments-docx-stylizer` (verified — 2.0, `produced-skills/`).
 
 **Engine selection is at runtime (2.0).** No single engine carries the whole
 run. Stage 1 probes what the running engine can reach, and each gather stage
@@ -144,13 +144,10 @@ retrieved.
   Microsoft Graph (Outlook, Teams chat and meeting recaps,
   SharePoint/OneDrive), and ServiceNow (incident, change task, catalog task,
   and problem task tables).
-- **External systems written:** Confluence only, at Stage 8. The
-  deliverable destination is `<Confluence space set at instantiation>`: an
-  `Accomplishments` page tree, one page per review cycle per engineer.
-- **Published copy (interim):** where an engine must read the flow, a
-  read-only, version-stamped Confluence copy (§6). Confirm the Mermaid macro
-  is installed in the target space before this diagram ships there. Without it,
-  the page notes "diagram: see source-repo."
+- **External systems written:** none. Stage 8's approved document is handed
+  to the engineer as text to copy and paste, and Stage 9 can produce a `.docx`.
+  The engineer shares it wherever they keep review material.
+- **Published copy (interim):** per `methodology/source-repo-protocol.md` §6.
 
 This public copy is the sanitized *design*. Instantiation happens in employer
 tenancy per `methodology/source-repo-protocol.md`. At instantiation, add the
@@ -194,15 +191,14 @@ Rationale: `decision-log/2026-10-27-m365-servicenow-revision.md`.
 - **`m365-accomplishments-gatherer`.** Brief: `sp-m365-accomplishments-gatherer`. Target stage: 4. Status: built 1.0 — staged to-review, awaiting gate.
 - **`servicenow-accomplishments-gatherer`.** Brief: `sp-servicenow-accomplishments-gatherer`. Target stage: 5. Status: built 1.0 — staged to-review, awaiting gate.
 - **`accomplishments-correlator`.** Brief: `sp-accomplishments-correlator`. Target stage: 6. Status: built 1.0 — staged to-review, awaiting gate.
-- **`accomplishments-drafter`.** Brief: `sp-accomplishments-drafter-revision`. Target stage: 7. Status: verified 1.0; 2.0 revision staged to-review, awaiting gate (correlation-map input, Operational load).
-- **`accomplishments-docx-stylizer`.** Brief: `sp-accomplishments-docx-stylizer-revision`. Target stage: 9. Status: verified 1.0; 2.0 revision staged to-review, awaiting gate (direct input, build-or-template ask, engine-agnostic).
+- **`accomplishments-drafter`.** Brief: `sp-accomplishments-drafter-revision`. Target stage: 7. Status: verified — 2.0 (promoted 2026-12-12).
+- **`accomplishments-docx-stylizer`.** Brief: `sp-accomplishments-docx-stylizer-revision`. Target stage: 9. Status: verified — 2.0 (promoted 2026-12-12).
 
 All five skills were built on 2026-10-27 and staged in
 `skill-foundry/review-skills/` at `to-review`; build rationale is in
 `skill-foundry/decision-log/2026-10-27-*`. Until each new skill passes the
-gate, its stage runs inline from its `CONTEXT.md` Process field. Until the
-two 2.0 revisions pass, the verified 1.0 skills run with the new behavior
-inline, as each stage's Layer-3 line describes.
+gate, its stage runs inline from its `CONTEXT.md` Process field. The two
+2.0 revisions were promoted on 2026-12-12 and replace the 1.0 skills.
 
 Per-tenant probes: the Confluence activity-history depth check
 (`reference/confluence-activity-history-capability-check.md`, Stage 3) and,
@@ -213,7 +209,7 @@ new in 2.0, the ServiceNow attribution field check
 
 | Artifact | Location | Covers |
 |---|---|---|
-| Revision primer brief | `flow-foundry/backlog-flow-starters/fp-accomplishments-digest-m365-servicenow.md` | The intake record and operator decisions behind 2.0 |
+| Revision primer brief | `flow-foundry/completed-flow-starters/fp-accomplishments-digest-m365-servicenow.md` | The intake record and operator decisions behind 2.0 |
 | Document shape | `reference/accomplishments-document-shape.md` | The house template Stages 7–8 write and edit against (2.0 adds Operational load) |
 | Default Word style | `reference/docx-minimal-default-style.md` | The "build from default" option at Stage 9 (moved from the retired finisher) |
 | Confluence Activity-History Capability Check | `reference/confluence-activity-history-capability-check.md` | One-time-per-tenant probe for Stage 3's collaboration-signal depth |

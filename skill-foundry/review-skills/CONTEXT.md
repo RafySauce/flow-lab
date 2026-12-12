@@ -30,8 +30,6 @@ All at `truth-level: to-review`. Each `SKILL.md` frontmatter is authoritative; t
 | [`m365-accomplishments-gatherer`](m365-accomplishments-gatherer/SKILL.md) | 1.0 | `accomplishments-digest` Stage 4 | `sp-m365-accomplishments-gatherer` |
 | [`servicenow-accomplishments-gatherer`](servicenow-accomplishments-gatherer/SKILL.md) | 1.0 | `accomplishments-digest` Stage 5 | `sp-servicenow-accomplishments-gatherer` |
 | [`accomplishments-correlator`](accomplishments-correlator/SKILL.md) | 1.0 | `accomplishments-digest` Stage 6 | `sp-accomplishments-correlator` |
-| [`accomplishments-drafter`](accomplishments-drafter/SKILL.md) | 2.0 (revision of the verified 1.0) | `accomplishments-digest` Stage 7 | `sp-accomplishments-drafter-revision` |
-| [`accomplishments-docx-stylizer`](accomplishments-docx-stylizer/SKILL.md) | 2.0 (revision of the verified 1.0) | `accomplishments-digest` Stage 9 | `sp-accomplishments-docx-stylizer-revision` |
 | [`executive-slide-drafter`](executive-slide-drafter/SKILL.md) | 1.0 | `executive-slide-digest` Stage 3 | `sp-executive-slide-drafter` |
 | [`executive-slide-pptx-stylizer`](executive-slide-pptx-stylizer/SKILL.md) | 1.0 | `executive-slide-digest` Stage 5 | `sp-executive-slide-pptx-stylizer` |
 | [`process-decomposition`](process-decomposition/SKILL.md) | 1.0 | `ai-refinement` Stage 01 (repetitive, procedure-driven parents) | `sp-process-decomposition` |
