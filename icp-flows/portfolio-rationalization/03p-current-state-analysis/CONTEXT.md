@@ -4,11 +4,11 @@ title: "Stage 03P — Current State Analysis (Pivot)"
 type: stage-context
 stage: "3p"
 review-intensity: heavy
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-07-29
-updated: 2026-07-29
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -38,19 +38,17 @@ related:
 
 ## Inputs
 
-| Input | Source | Required |
-|---|---|---|
-| Normalized item set | Stage 01 | Yes |
-| Field-availability report | Stage 01 | Yes |
-| Degraded-signal list | Stage 01 | Yes |
-| Cycle scope record | Stage 01 | Yes |
-| Portfolio profile — status, assignee, priority, due-date distributions | Stage 02 | Yes |
-| Age ranking (all items) + oldest-10 detail | Stage 02 | Yes |
-| Per-item field-completion percentage with absolute counts | Stage 02 | Yes |
-| Oldest-and-sparsest cross-cut | Stage 02 | Yes |
-| Lens exploration record | Stage 02 | No |
-| The pivot decision and its stated cause | Stage 03, step 5 | Yes |
-| Rejected/unconfirmed candidate dictionary, if inference was attempted | Stage 03, steps 3–4 | No — present only if inference was attempted |
+- Normalized item set. Source: Stage 01. Required: Yes.
+- Field-availability report. Source: Stage 01. Required: Yes.
+- Degraded-signal list. Source: Stage 01. Required: Yes.
+- Cycle scope record. Source: Stage 01. Required: Yes.
+- Portfolio profile — status, assignee, priority, due-date distributions. Source: Stage 02. Required: Yes.
+- Age ranking (all items) + oldest-10 detail. Source: Stage 02. Required: Yes.
+- Per-item field-completion percentage with absolute counts. Source: Stage 02. Required: Yes.
+- Oldest-and-sparsest cross-cut. Source: Stage 02. Required: Yes.
+- Lens exploration record. Source: Stage 02. Required: No.
+- The pivot decision and its stated cause. Source: Stage 03, step 5. Required: Yes.
+- Rejected/unconfirmed candidate dictionary, if inference was attempted. Source: Stage 03, steps 3–4. Required: No — present only if inference was attempted.
 
 ## Process
 
@@ -107,20 +105,18 @@ Stages 01–05 each flagged one)`
 
 ## Outputs
 
-| Output | Format |
-|---|---|
-| Framing statement | Text, heads the document — why no score is possible this cycle |
-| Pivot-cause record | Text — which of Stage 03's three outcomes applied, verbatim |
-| Portfolio shape | Carried from Stage 02, unchanged |
-| Age & staleness profile | Age ranking + oldest-10; independent staleness figures, no score attached |
-| Field-completion profile | Per-item %, absolute counts, oldest-and-sparsest cross-cut |
-| Descriptive structural groupings | Item counts per Component/Label/Epic, explicitly flagged as non-objective and non-scored |
-| Candidate-dictionary residue (conditional) | The rejected/unconfirmed inferred dictionary plus the operator's stated reason, carried forward as raw material for next cycle's authoring effort |
-| Data-quality flags | Degraded-signal list, carried from Stage 01 |
-| "What this analysis does not do" | Text |
-| Suggested next step | Text — author or confirm a dictionary before the next cycle |
-| Operator sign-off record | Cycle decision log |
-| No-Jira-writes confirmation | Text, cycle decision log |
+- Framing statement. Format: Text, heads the document — why no score is possible this cycle.
+- Pivot-cause record. Format: Text — which of Stage 03's three outcomes applied, verbatim.
+- Portfolio shape. Format: Carried from Stage 02, unchanged.
+- Age & staleness profile. Format: Age ranking + oldest-10; independent staleness figures, no score attached.
+- Field-completion profile. Format: Per-item %, absolute counts, oldest-and-sparsest cross-cut.
+- Descriptive structural groupings. Format: Item counts per Component/Label/Epic, explicitly flagged as non-objective and non-scored.
+- Candidate-dictionary residue (conditional). Format: The rejected/unconfirmed inferred dictionary plus the operator's stated reason, carried forward as raw material for next cycle's authoring effort.
+- Data-quality flags. Format: Degraded-signal list, carried from Stage 01.
+- "What this analysis does not do". Format: Text.
+- Suggested next step. Format: Text — author or confirm a dictionary before the next cycle.
+- Operator sign-off record. Format: Cycle decision log.
+- No-Jira-writes confirmation. Format: Text, cycle decision log.
 
 ## Verify
 

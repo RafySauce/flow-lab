@@ -4,11 +4,11 @@ title: "Stage 02 — Portfolio Profiling"
 type: stage-context
 stage: 2
 review-intensity: light
-artifact-version: "1.2"
+artifact-version: "1.3"
 status: living
 truth-level: to-review
 created: 2026-07-28
-updated: 2026-08-01
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -29,19 +29,17 @@ related:
 
 ## Inputs
 
-| Input | Source | Required |
-|---|---|---|
-| Normalized item set | Stage 01 | Yes |
-| Confirmed item count | Stage 01 | Yes |
-| Completion denominator (count of §2 canonical fields resolved this cycle) | Stage 01 | Yes |
-| Field-availability report | Stage 01 | Yes |
-| Degraded-signal list | Stage 01 | Yes |
-| Cycle scope record | Stage 01 | Yes |
-| Denominator rule and degraded-signal handling | `../reference/export-and-field-requirements.md` §3–4 | Yes |
-| Connected-space discovery outcome | Stage 01 | Yes |
-| Connected-space hierarchy context, if Stage 01 resolved any candidates | Stage 01 | No — present only when discovery resolved candidates |
-| Work item type hierarchy (Portfolio Epic → Solution Epic → Feature → Story/Task/Spike/Bug) | `../../ai-refinement/reference/work-item-schemas.md` | Yes — only for the hierarchy view; the rest of this stage does not depend on it |
-| Prior cycle's profile, if this is not the first cycle | Instance `decision-log/` | No |
+- Normalized item set. Source: Stage 01. Required: Yes.
+- Confirmed item count. Source: Stage 01. Required: Yes.
+- Completion denominator (count of §2 canonical fields resolved this cycle). Source: Stage 01. Required: Yes.
+- Field-availability report. Source: Stage 01. Required: Yes.
+- Degraded-signal list. Source: Stage 01. Required: Yes.
+- Cycle scope record. Source: Stage 01. Required: Yes.
+- Denominator rule and degraded-signal handling. Source: `../reference/export-and-field-requirements.md` §3–4. Required: Yes.
+- Connected-space discovery outcome. Source: Stage 01. Required: Yes.
+- Connected-space hierarchy context, if Stage 01 resolved any candidates. Source: Stage 01. Required: No — present only when discovery resolved candidates.
+- Work item type hierarchy (Portfolio Epic → Solution Epic → Feature → Story/Task/Spike/Bug). Source: `../../ai-refinement/reference/work-item-schemas.md`. Required: Yes — only for the hierarchy view; the rest of this stage does not depend on it.
+- Prior cycle's profile, if this is not the first cycle. Source: Instance `decision-log/`. Required: No.
 
 ## Process
 
@@ -130,15 +128,13 @@ related:
 
 ## Outputs
 
-| Output | Consumed by | Format |
-|---|---|---|
-| Portfolio profile — status, assignee, priority, and due-date distributions | Stage 05 (packet context), Stage 06 (review framing) | Counts per category, with unavailable categories marked |
-| Age ranking (all items) + oldest-10 detail | Stage 04 (sanity-check against age scores), Stage 05 | Ordered list: key, summary, days since Created |
-| Per-item field-completion percentage with absolute counts | Stage 04 (completion dimension input) | Key → `X of Y — Z%` |
-| Oldest-and-sparsest cross-cut | Stage 05 (packet context), Stage 06 | Item list with both rankings shown |
-| Hierarchy view — Portfolio Epic → Solution Epic → Feature → child, by summary, plus orphan and dangling-reference counts by type | Stage 05 (packet context), Stage 06 (review framing) | Mermaid `flowchart TD` block + companion key/summary/type/parent table + two orphan-family counts broken out by `Issue Type` |
-| Lens exploration record — which lenses the operator examined and what they observed | Stage 06; cycle decision log | Text |
-| Degraded-signal annotations, in-place in the profile | Stages 03, 04, 05 | Inline notes per affected section |
+- Portfolio profile — status, assignee, priority, and due-date distributions. Consumed by: Stage 05 (packet context), Stage 06 (review framing). Format: Counts per category, with unavailable categories marked.
+- Age ranking (all items) + oldest-10 detail. Consumed by: Stage 04 (sanity-check against age scores), Stage 05. Format: Ordered list: key, summary, days since Created.
+- Per-item field-completion percentage with absolute counts. Consumed by: Stage 04 (completion dimension input). Format: Key → `X of Y — Z%`.
+- Oldest-and-sparsest cross-cut. Consumed by: Stage 05 (packet context), Stage 06. Format: Item list with both rankings shown.
+- Hierarchy view — Portfolio Epic → Solution Epic → Feature → child, by summary, plus orphan and dangling-reference counts by type. Consumed by: Stage 05 (packet context), Stage 06 (review framing). Format: Mermaid `flowchart TD` block + companion key/summary/type/parent table + two orphan-family counts broken out by `Issue Type`.
+- Lens exploration record — which lenses the operator examined and what they observed. Consumed by: Stage 06; cycle decision log. Format: Text.
+- Degraded-signal annotations, in-place in the profile. Consumed by: Stages 03, 04, 05. Format: Inline notes per affected section.
 
 ## Verify
 

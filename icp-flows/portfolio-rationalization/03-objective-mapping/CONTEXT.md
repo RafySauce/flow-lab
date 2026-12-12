@@ -4,11 +4,11 @@ title: "Stage 03 — Objective Mapping"
 type: stage-context
 stage: 3
 review-intensity: heavy
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: to-review
 created: 2026-07-28
-updated: 2026-07-29
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -24,16 +24,14 @@ related:
 
 ## Inputs
 
-| Input | Source | Required |
-|---|---|---|
-| Normalized item set | Stage 01 | Yes |
-| Field-availability report (which text fields exist and how many items populate them) | Stage 01 | Yes |
-| Degraded-signal list | Stage 01 | Yes |
-| **The instance's objective dictionary** — objective areas, keyword sets with weights, confidence thresholds | Instance `reference/` folder, authored from `../reference/objective-dictionary-template.md` | Yes — operator-authored, or produced via confirmed inference this cycle (steps 3–5) |
-| Dictionary structure, scoring, tie-break, and secondary-match rules | `../reference/objective-dictionary-template.md` | Yes |
-| Confidence-to-points mapping this stage's output must feed | `../reference/close-score-model.md` §3.2 | Yes |
-| Prior cycle's dictionary-revision notes | Stage 06 of the prior cycle; instance `decision-log/` | No |
-| Component/Label/Epic Link population counts (for inference grouping) | Stage 01 field-availability report | No — required only if inference is attempted |
+- Normalized item set. Source: Stage 01. Required: Yes.
+- Field-availability report (which text fields exist and how many items populate them). Source: Stage 01. Required: Yes.
+- Degraded-signal list. Source: Stage 01. Required: Yes.
+- **The instance's objective dictionary** — objective areas, keyword sets with weights, confidence thresholds. Source: Instance `reference/` folder, authored from `../reference/objective-dictionary-template.md`. Required: Yes — operator-authored, or produced via confirmed inference this cycle (steps 3–5).
+- Dictionary structure, scoring, tie-break, and secondary-match rules. Source: `../reference/objective-dictionary-template.md`. Required: Yes.
+- Confidence-to-points mapping this stage's output must feed. Source: `../reference/close-score-model.md` §3.2. Required: Yes.
+- Prior cycle's dictionary-revision notes. Source: Stage 06 of the prior cycle; instance `decision-log/`. Required: No.
+- Component/Label/Epic Link population counts (for inference grouping). Source: Stage 01 field-availability report. Required: No — required only if inference is attempted.
 
 ## Process
 
@@ -138,15 +136,13 @@ related:
 
 ## Outputs
 
-| Output | Consumed by | Format |
-|---|---|---|
-| Per-item mapping record | Stage 04 (unrelatedness dimension), Stage 05 (packet evidence) | Key → mapped area, confidence band, score, matched keywords with source field, secondary match (area + score) or none |
-| `Needs objective review` bucket | Stages 04, 05, 06 | Item list with the explicit not-a-closure-verdict framing attached |
-| Human-assignment flags and their adjudications | Stage 05; cycle decision log | Item → operator's assigned area + reason |
-| Operator overrides | Stage 06; cycle decision log; next cycle's dictionary review | Item → original mapping, override, reason |
-| Mapping distribution summary | Stage 05, Stage 06 | Counts per area, per confidence band, secondary-match count |
-| Dictionary version used this cycle | Stage 04, Stage 06; cycle decision log | Dictionary id + `artifact-version` + last-updated date + provenance (`operator-authored` / `inferred-and-confirmed`) |
-| Summary-only / degraded mapping flags | Stage 04, Stage 05 | Item list with the reason each is degraded |
+- Per-item mapping record. Consumed by: Stage 04 (unrelatedness dimension), Stage 05 (packet evidence). Format: Key → mapped area, confidence band, score, matched keywords with source field, secondary match (area + score) or none.
+- `Needs objective review` bucket. Consumed by: Stages 04, 05, 06. Format: Item list with the explicit not-a-closure-verdict framing attached.
+- Human-assignment flags and their adjudications. Consumed by: Stage 05; cycle decision log. Format: Item → operator's assigned area + reason.
+- Operator overrides. Consumed by: Stage 06; cycle decision log; next cycle's dictionary review. Format: Item → original mapping, override, reason.
+- Mapping distribution summary. Consumed by: Stage 05, Stage 06. Format: Counts per area, per confidence band, secondary-match count.
+- Dictionary version used this cycle. Consumed by: Stage 04, Stage 06; cycle decision log. Format: Dictionary id + `artifact-version` + last-updated date + provenance (`operator-authored` / `inferred-and-confirmed`).
+- Summary-only / degraded mapping flags. Consumed by: Stage 04, Stage 05. Format: Item list with the reason each is degraded.
 
 ## Verify
 

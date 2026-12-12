@@ -2,11 +2,11 @@
 id: portfolio-rationalization
 title: "Jira Portfolio Rationalization — Hygiene & Objective Alignment Review"
 type: flowspace
-artifact-version: "1.5"
+artifact-version: "1.6"
 status: living
 truth-level: to-review
 created: 2026-07-28
-updated: 2026-08-05
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -97,15 +97,13 @@ set, not one item at a time.
 
 ## Stage table
 
-| # | Stage | Review intensity | Max data-class | Sanctioned engines | Layer-3 |
-|---|---|---|---|---|---|
-| 1 | Intake & Source Binding | heavy | internal | Rovo, Copilot | `jira-portfolio-ingest` (verified, `produced-skills/`) |
-| 2 | Portfolio Profiling | light | internal | Rovo, Copilot | `portfolio-profiler` (verified, `produced-skills/`) |
-| 3 | Objective Mapping | heavy¹ | internal | Rovo, Copilot | `objective-keyword-mapper` (verified, `produced-skills/`) |
-| 3P | Current State Analysis (pivot)² | heavy | internal | Rovo, Copilot | inline (one-off) |
-| 4 | Rationalization Scoring | light | internal | Rovo, Copilot | `closure-scorer` (verified, `produced-skills/`) |
-| 5 | Recommendation & Disposition Packet | light | internal | Rovo, Copilot | `disposition-packet-builder` (verified, `produced-skills/`) |
-| 6 | Review & Disposition Capture | heavy | internal | Rovo, Copilot | inline (one-off — the disposition taxonomy and capture protocol are specific to this flowspace) |
+- **Stage 1: Intake & Source Binding.** Review intensity: heavy. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `jira-portfolio-ingest` (verified, `produced-skills/`).
+- **Stage 2: Portfolio Profiling.** Review intensity: light. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `portfolio-profiler` (verified, `produced-skills/`).
+- **Stage 3: Objective Mapping.** Review intensity: heavy¹. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `objective-keyword-mapper` (verified, `produced-skills/`).
+- **Stage 3P: Current State Analysis (pivot)².** Review intensity: heavy. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: inline (one-off).
+- **Stage 4: Rationalization Scoring.** Review intensity: light. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `closure-scorer` (verified, `produced-skills/`).
+- **Stage 5: Recommendation & Disposition Packet.** Review intensity: light. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `disposition-packet-builder` (verified, `produced-skills/`).
+- **Stage 6: Review & Disposition Capture.** Review intensity: heavy. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: inline (one-off — the disposition taxonomy and capture protocol are specific to this flowspace).
 
 ¹ Stage 3 breaks the U-curve default (heavy at the ends, light in the middle)
 with stated cause: objective mapping is the highest-judgment content in the
@@ -120,6 +118,60 @@ rather than observable Jira facts, so it earns human attention every cycle.
 dictionary — no operator-authored one, and no inferred one the operator
 confirmed. A cycle either continues 3 → 4 → 5 → 6, or ends at 3P — never
 both. See `03p-current-state-analysis/CONTEXT.md`.
+
+## Workflow-wide requirements
+
+These rules apply across stages. Whatever runs this flow carries every
+entry for the whole run, from where it is set to where it is checked. A
+skipped entry is a defect, even when the stage file that applies it was not
+retrieved.
+
+- **WR-01 Read-only, decides nothing.** No stage writes to Jira or to any
+  other system. The terminal output is a triage recommendation for human
+  governance review, never a closure. Applies: every stage.
+- **WR-02 One project per cycle.** One Jira project or space is bound at
+  Stage 01. The only exception is connected-space discovery, which reads
+  only the exact parent keys that the bound set already references, after
+  the operator elects to resolve them, and never runs a second whole-project
+  or JQL query. Set: Stage 01.
+- **WR-03 Data class.** Internal at most, and anything above it halts the
+  run instead of being redacted and carried forward. Set: Stage 01. Applies:
+  every item, including resolved parents.
+- **WR-04 Assignee data.** Assignee names are the flow's only sustained
+  personal data. The outreach list is the most sensitive artifact this flow
+  produces, so it is distributed per assignee, not as a whole pack. Set:
+  Stage 01. Applies: Stages 05 and 06.
+- **WR-05 Not closed because old.** Closure pressure comes only when
+  several weak signals line up. Under the corroboration rule, an item
+  scoring in the top two bands with fewer than three firing dimensions is
+  demoted to `Review for closure`, and the demotion is stated in plain
+  language. Computed: Stage 04. Enforced: Stage 05. Source:
+  `reference/close-score-model.md`.
+- **WR-06 Score with breakdown.** Every score carries its per-dimension
+  breakdown. A score without one is an invalid output. Set: Stage 04.
+- **WR-07 Needs objective review is not a verdict.** Weak or no alignment
+  flags an item for stronger wording or stakeholder confirmation, not for
+  closure. Set: Stage 03.
+- **WR-08 No dictionary, no scoring.** Without an authored dictionary, or an
+  inferred one the operator confirmed, the cycle ends at Stage 3P. It
+  never continues to Stage 04. Set: Stage 03.
+- **WR-09 Missing fields degrade, not block.** A missing canonical field is
+  recorded as a degraded-signal warning, and every later stage says which
+  signals it ran without. Set: Stage 01. Source:
+  `reference/export-and-field-requirements.md`.
+- **WR-10 Humans dispose.** Each reviewed item gets a disposition (close,
+  merge, rewrite, re-scope or keep) captured from its owner, with a
+  rationale. Set: Stage 06.
+
+## Runtime block
+
+- **Workflow requires:** WR-01 to WR-10 above.
+- **Profile requires:** none. The target project is named per cycle.
+- **Profile uses:** `jira-projects` (suggests the target, which the user
+  confirms), `team-code`, `cadence`, `checkpoint-style`, `output-prefs`.
+  These are read if present and never asked for.
+- **Harvest profile:** not adopted. Stage 01 binds the portfolio through
+  `jira-portfolio-ingest`.
 
 ## Source-repo
 
@@ -206,13 +258,11 @@ and this flowspace design itself remains `to-review`. Evidence:
 and
 `skill-foundry/decision-log/2026-08-01-portfolio-rationalization-skill-batch-promotion.md`.
 
-| Skill | Primer brief | Target stage | Status |
-|---|---|---|---|
-| `jira-portfolio-ingest` | `sp-jira-portfolio-ingest` | 1 | verified — gated 2026-08-01 on a simulated end-to-end run; on-engine test pending |
-| `portfolio-profiler` | `sp-portfolio-profiler` | 2 | verified — gated 2026-08-01 on a simulated end-to-end run; on-engine test pending |
-| `objective-keyword-mapper` | `sp-objective-keyword-mapper` | 3 | verified — gated 2026-08-01 on a simulated end-to-end run; on-engine test pending |
-| `closure-scorer` | `sp-closure-scorer` | 4 | verified — gated 2026-08-01 on a simulated end-to-end run; on-engine test pending |
-| `disposition-packet-builder` | `sp-disposition-packet-builder` | 5 | verified — gated 2026-08-01 on a simulated end-to-end run; on-engine test pending |
+- **`jira-portfolio-ingest`.** Primer brief: `sp-jira-portfolio-ingest`. Target stage: 1. Status: verified — gated 2026-08-01 on a simulated end-to-end run; on-engine test pending.
+- **`portfolio-profiler`.** Primer brief: `sp-portfolio-profiler`. Target stage: 2. Status: verified — gated 2026-08-01 on a simulated end-to-end run; on-engine test pending.
+- **`objective-keyword-mapper`.** Primer brief: `sp-objective-keyword-mapper`. Target stage: 3. Status: verified — gated 2026-08-01 on a simulated end-to-end run; on-engine test pending.
+- **`closure-scorer`.** Primer brief: `sp-closure-scorer`. Target stage: 4. Status: verified — gated 2026-08-01 on a simulated end-to-end run; on-engine test pending.
+- **`disposition-packet-builder`.** Primer brief: `sp-disposition-packet-builder`. Target stage: 5. Status: verified — gated 2026-08-01 on a simulated end-to-end run; on-engine test pending.
 
 **Score calibration is unratified (operator gate).** The close-score
 model's ramps were inferred from five data points the operator described,

@@ -4,11 +4,11 @@ title: "Stage 06 — Review & Disposition Capture"
 type: stage-context
 stage: 6
 review-intensity: heavy
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-07-28
-updated: 2026-07-28
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -29,18 +29,16 @@ related:
 
 ## Inputs
 
-| Input | Source | Required |
-|---|---|---|
-| Per-item disposition packets | Stage 05 | Yes |
-| Assignee-routed outreach list | Stage 05 | Yes |
-| `Needs objective review` packets, alignment-framed | Stage 05 | Yes |
-| Merge-candidate pairs | Stage 05 | Yes |
-| Demotion record | Stage 05 | Yes |
-| Cycle summary and framing statement | Stage 05 | Yes |
-| Operator overrides from mapping | Stage 03 | Yes |
-| Dictionary version used this cycle | Stage 03 | Yes |
-| Calibration status | Stage 04 | Yes |
-| Disposition taxonomy (below) | This contract | Yes |
+- Per-item disposition packets. Source: Stage 05. Required: Yes.
+- Assignee-routed outreach list. Source: Stage 05. Required: Yes.
+- `Needs objective review` packets, alignment-framed. Source: Stage 05. Required: Yes.
+- Merge-candidate pairs. Source: Stage 05. Required: Yes.
+- Demotion record. Source: Stage 05. Required: Yes.
+- Cycle summary and framing statement. Source: Stage 05. Required: Yes.
+- Operator overrides from mapping. Source: Stage 03. Required: Yes.
+- Dictionary version used this cycle. Source: Stage 03. Required: Yes.
+- Calibration status. Source: Stage 04. Required: Yes.
+- Disposition taxonomy (below). Source: This contract. Required: Yes.
 
 ## Process
 
@@ -108,15 +106,13 @@ than an agent capability)`
 
 ## Outputs
 
-| Output | Consumed by | Format |
-|---|---|---|
-| Per-item captured disposition + owner rationale | Cycle record; instance decision log | Item → disposition, rationale, deciding owner, date |
-| Divergence record | Next cycle's Stage 04/05 calibration; instance decision log | Item → recommendation, actual disposition, owner's reason |
-| Dictionary-revision notes | **Next cycle's Stage 03, step 2** | Per `Needs objective review` item: which of the three cases, and any concrete terms to add |
-| Model-calibration feedback | `../reference/close-score-model.md` §7 review | Dimensions/thresholds that over- or under-fired, with the evidence |
-| Deferred-item register | **Next cycle's Stage 05** | Item → blocker, owner of unblocking, cycle deferred |
-| Merge decisions | Cycle record | Item pairs and which absorbed which |
-| Cycle record | Instance `decision-log/` | Scope, counts, dispositions, divergences, deferrals, feedback, no-writes confirmation |
+- Per-item captured disposition + owner rationale. Consumed by: Cycle record; instance decision log. Format: Item → disposition, rationale, deciding owner, date.
+- Divergence record. Consumed by: Next cycle's Stage 04/05 calibration; instance decision log. Format: Item → recommendation, actual disposition, owner's reason.
+- Dictionary-revision notes. Consumed by: **Next cycle's Stage 03, step 2**. Format: Per `Needs objective review` item: which of the three cases, and any concrete terms to add.
+- Model-calibration feedback. Consumed by: `../reference/close-score-model.md` §7 review. Format: Dimensions/thresholds that over- or under-fired, with the evidence.
+- Deferred-item register. Consumed by: **Next cycle's Stage 05**. Format: Item → blocker, owner of unblocking, cycle deferred.
+- Merge decisions. Consumed by: Cycle record. Format: Item pairs and which absorbed which.
+- Cycle record. Consumed by: Instance `decision-log/`. Format: Scope, counts, dispositions, divergences, deferrals, feedback, no-writes confirmation.
 
 ## Verify
 
