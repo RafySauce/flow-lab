@@ -151,6 +151,8 @@ profile-uses: cadence, default-maturity, default-depth
 harvest-profile: anchor, targets, default depth, surfaces
 ```
 
+- The exact syntax follows T1's `WR-nn` requirement-block form (agreed by
+  T1 and T5). The key names above show the content, not the final syntax.
 - `profile-requires` is checked and asked for when missing.
 - `profile-uses` is read if present and never asked for.
 - Neither list may name a key that is outside the registry.
@@ -191,8 +193,10 @@ the same source tag.
 - Inputs: the Work IQ memory read and the HUB runtime block.
 - Max data-class: light internal (team codes, project keys, preferences).
 - Engine: the Copilot agent only (Work IQ). Rovo gets the values through the commit packet.
-- Size: target the skill text at under 6,000 characters, so that the
-  registry fits beside the rules ([NEEDS INPUT]: the real per-skill limit).
+- Size: Copilot skills take up to 20,000 characters of instructions plus
+  bundled files that load on demand (per T5's check of Microsoft docs). The
+  registry stays in the instruction text, not a bundled file, so it is always
+  loaded. Target: under 8,000 characters.
 
 ## Demand source
 
@@ -227,4 +231,3 @@ setup skill using Copilot memory. Decision 2 of the runtime decision brief.
   session, or the next day?
 - [NEEDS INPUT] Does Copilot save implicit memories in this tenant? If so,
   how do they look to Work IQ?
-- [NEEDS INPUT] What is the character limit for one agent skill's instructions?
