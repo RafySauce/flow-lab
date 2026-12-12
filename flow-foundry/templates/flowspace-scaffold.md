@@ -63,6 +63,32 @@ flowchart LR
 | 2 | <name> | light | internal | Copilot | inline |
 | … | | | | | |
 
+## Workflow-wide requirements
+
+These rules apply across stages. Whatever runs this flow carries every
+entry for the whole run, from where it is set to where it is checked. A
+skipped entry is a defect, even when the stage file that applies it was not
+retrieved.
+
+- **WR-01 <Rule name>.** <One-sentence rule.> Set: Stage <n>. Checked:
+  Stage <n>. Source: <the stage file or reference file holding the full
+  rule text>.
+- **WR-0n …** (one entry per rule that spans stages; if the flow commits to
+  Jira or Confluence, one entry states that a run with no write path emits
+  the commit packet, `reference/commit-packet.md`, instead of writing)
+
+## Runtime block
+
+One place that says what a run of this flow needs, for any engine or
+shared skill that reads it.
+
+- **Workflow requires:** WR-01 to WR-0n above.
+- **Profile requires:** <setup-profile keys the flow cannot start without,
+  or "none">.
+- **Profile uses:** <keys read if present, never asked for, or "none">.
+- **Harvest profile:** <anchor, target fields, sources in scope, or "not
+  used">.
+
 ## Source-repo
 
 - **Source-repo:** <internal GitLab repo / path> — the sole source of truth for this flowspace
@@ -82,4 +108,4 @@ ending in a decision-log citation. Full rationale lives in the cited
 decision-log entry, never here (`methodology/governance-and-audit.md` §5a).
 ```
 
-Rules: the stage table matches the stage folders one-for-one (checked at validation gate 1); the Stage Flow Diagram matches the stage table one-for-one (same gate); `work/` contents are per-run and never block promotion; nothing in the scaffold self-declares `verified`; the Known gaps section follows the pointer-section discipline in `methodology/governance-and-audit.md` §5a — narrative re-litigation of a cited decision is not permitted at scaffold time or at any later edit.
+Rules: the stage table matches the stage folders one-for-one (checked at validation gate 1); every WR entry names where it is set, where it is checked and its source, and the Runtime block names every WR entry and profile key the run needs (same gate); the Stage Flow Diagram matches the stage table one-for-one (same gate); `work/` contents are per-run and never block promotion; nothing in the scaffold self-declares `verified`; the Known gaps section follows the pointer-section discipline in `methodology/governance-and-audit.md` §5a — narrative re-litigation of a cited decision is not permitted at scaffold time or at any later edit.

@@ -2,11 +2,11 @@
 id: start-here
 title: "Start Here — Running a Flow or Skill Right Now"
 type: specification
-artifact-version: "1.2"
+artifact-version: "1.3"
 status: living
 truth-level: draft
 created: 2026-07-27
-updated: 2026-10-21
+updated: 2026-12-12
 owner: operator
 source: human+ai
 data-class: public
@@ -136,14 +136,20 @@ Once the user names or picks one:
 
 1. Open that flow's `HUB.md` (or that skill's `SKILL.md`) — it is the
    contract; nothing about its Method, stage contracts, or review criteria
-   changes because of this entry point.
+   changes because of this entry point. If the HUB has a **Workflow-wide
+   requirements** list (WR entries) and a **Runtime block**, carry both for
+   the whole run: every WR entry from where it is set to where it is
+   checked, even when the stage file that applies it was not retrieved.
 2. Carry the Step 1 probe result in as context for the whole run. When a
    stage or skill reaches a point that assumes a live external system
    (a Jira commit, a Confluence read, a repo write) and the probe found that
    system unavailable, use that skill's stated degrade path rather than
    stalling or guessing:
-   - `jira-commit` → produces its dry-run preview as the terminal output,
-     labeled plainly as a preview, not a committed ticket.
+   - `jira-commit` (and any flow's commit stage) → with no write path,
+     emits the commit packet (the flow's `reference/commit-packet.md`, per
+     `methodology/engine-handoff-contract.md`) so Rovo or another
+     write-capable engine creates the items. Nothing is created here, and
+     the packet says so at the top.
    - `jira-accomplishments-gatherer` / `confluence-contribution-gatherer` →
      ask the user to paste the relevant closed tickets / pages / activity
      directly instead of querying live.
