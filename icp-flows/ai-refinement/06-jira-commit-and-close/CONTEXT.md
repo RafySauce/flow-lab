@@ -4,7 +4,7 @@ title: "Stage 06 — Jira Commit & Close"
 type: stage-context
 stage: 6
 review-intensity: heavy
-artifact-version: "1.14"
+artifact-version: "1.15"
 status: living
 truth-level: to-review
 created: 2026-07-03
@@ -94,13 +94,12 @@ producing engine.
      structural markup, so this stage owns the translation. This is the
      flowspace's `format_translation_gate` house amendment
      (`../reference/ai-refinement-hybrid.md`).
-2. **Hierarchy linkage — hard carve-out, never skipped; batch-scoped in bulk
-   mode only.** Resolve parent-child relationships. Parent mapping is default
+2. **Hierarchy linkage — a named confirm, never skipped; batch-scoped in
+   bulk mode only.** Resolve parent-child relationships. Parent mapping is default
    behavior for every type this stage commits except `portfolio_epic` (top of
    the refinable set — no parent within scope). This step is never compressed
-   or skipped by fast-track mode — the mode selected at Stage 01 governs how
-   many Stages 02–05 fields were extracted versus elicited; it has no bearing
-   here.
+   or skipped on any maturity path — the path governs how far Stages 02–05
+   took the item; it has no bearing here.
 
    **Hierarchy validation, before any parent-link write** — validate the
    proposed parent-child relationship against the target project's actual,
@@ -161,6 +160,12 @@ producing engine.
    explicit user bypass of a missing or malformed label, carry that exception
    forward rather than fabricating a value — it gets surfaced, not silently
    resolved, in step 5's preview.
+
+   4a. **Committed scaffold (WR-11).** An item from the Scaffold path also
+   gets `refine-scaffolded-item`, and after creation a comment listing its
+   open questions, assumptions, and recommended next refinement action
+   (`../reference/maturity-paths.md`). When a Refine-path commit updates an
+   item that carries `refine-scaffolded-item`, remove that label.
 5. **Dry-run preview** — present the full payload to the user in its
    translated, rendered form (native markup, not raw Markdown source) before
    committing. Surface the provenance label (`refine-ai-flow-v<version>`)
@@ -306,6 +311,9 @@ Running these checks leaves a one-line result in the run's decision log.
       `<team_code>-<yyyy>-q<n>` planning label is present and well-formed —
       or an explicit Stage 05 bypass is recorded and was shown plainly in the
       dry-run preview, never fabricated
+- [ ] A committed scaffold carries `refine-scaffolded-item` and its
+      open-questions comment; a refined former scaffold no longer carries
+      the label
 - [ ] Dry-run preview was shown in rendered (native-markup) form and user approved
 - [ ] Jira API returned success (issue key received)
 - [ ] User was offered the post-commit status transition (accept or decline
@@ -338,9 +346,9 @@ Running these checks leaves a one-line result in the run's decision log.
 - **Reviewer:** operator (or delegate)
 - **Intensity:** heavy, unconditionally — this is the commit boundary. An
   incorrect API payload creates real Jira artifacts that require manual
-  cleanup. Fast-track mode never compresses this stage's review, same as
-  Stage 01 — the Stage 03–05 consolidation (Stage 05's Review section) stops
-  at Stage 05 and never reaches into Stage 06. Bulk mode does not compress it
+  cleanup. No maturity path compresses this stage's review: the path
+  checkpoint (Stage 05's Review section) stops at Stage 05 and never reaches
+  into Stage 06. Bulk mode does not compress it
   either: the batch preview is a heavy review of the whole set, and the
   stakes are higher here than in a single-item run, not lower — N artifacts
   requiring manual cleanup instead of one, with no rollback.

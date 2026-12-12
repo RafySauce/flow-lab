@@ -4,11 +4,11 @@ title: "Stage 05 — Validation & Formatting"
 type: stage-context
 stage: 5
 review-intensity: light
-artifact-version: "1.9"
+artifact-version: "1.10"
 status: living
 truth-level: to-review
 created: 2026-07-03
-updated: 2026-10-21
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -30,7 +30,7 @@ related:
 | Work item schema (required/optional fields) | Stage 01 | Yes |
 | Formatting rules (no bold, no emojis) | `../reference/ai-refinement-hybrid.md` | Yes |
 | Active persona contract (communication_style binding) | Stage 01 | Yes |
-| Selected mode (fast-track / full-interactive) | Stage 01 | Yes |
+| Selected maturity path + cadence (checkpoint / step-through) | Stage 01 | Yes |
 | Selected creation mode (bulk / single-item) | Stage 01 | Yes |
 | Drafted item set + underspecified-item report | `bulk-child-creation` (Band ③) | If bulk |
 | Cross-field conflict report (if any) | Stage 04 | If exists |
@@ -44,7 +44,11 @@ change 2026-08-05, re-gate owed; previously re-gated and promoted 2026-08-01
 on a confirmed Rovo live test)
 
 1. **Completeness scan** — walk the schema's required-field list and confirm
-   every field has a non-empty value. **Research-confidence disclosure:**
+   every field holds a state the selected path accepts
+   (`../reference/maturity-paths.md`, "What each path accepts"): on Refine,
+   every field drafted; on Scaffold, every field present, with open
+   questions only in the fields that allow them and nothing silently blank.
+   Explore never reaches this stage. **Research-confidence disclosure:**
    for any required field grounded in supporting-context research, check the
    backing document's Stage 01 `research_confidence` tag
    (`content_access_verification`, `../reference/ai-refinement-hybrid.md`);
@@ -57,7 +61,9 @@ on a confirmed Rovo live test)
    note): `refine-ai-flow-v<version>` must be present for every type; for
    `feature`, `story`, `task`, `spike`, `bug` the `<team_code>-<yyyy>-q<n>`
    planning label resolved at Stage 01 must also be present and well-formed
-   (`portfolio_epic`/`solution_epic` are exempt from this second check). This
+   (`portfolio_epic`/`solution_epic` are exempt from this second check). A
+   scaffold headed for commit must also carry `refine-scaffolded-item` and
+   its open-questions comment text (WR-11). This
    check is a warn-and-bypass, not a hard halt (see step 4) — the one check
    in this gate that isn't a stop.
 3. **Constraint validation** — check each field against its constraints:
@@ -90,7 +96,9 @@ on a confirmed Rovo live test)
    - **Halt**: missing required fields, constraint violations, unresolved cross-field conflicts — present to user for resolution, no fix attempted.
    - **Warn-and-bypass**: a missing or malformed mandatory label (step 2) — present the specific defect (which label, why it's malformed) and let the user either fix it (an updated Stage 01 resolution or a Stage 06 override) or explicitly accept the bypass and proceed. A bypass is always recorded in the validation report as a named exception — never a silent pass. This tier exists only for the mandatory-label check; nothing else moves into it without a spec amendment. When in doubt between halt and auto-correct, halt.
 6. **Validation report** — produce a structured pass/fail report for user review, naming any accepted mandatory-label bypass explicitly.
-7. **User sign-off** — user confirms the validated, formatted work item is ready for Jira commit.
+7. **Path checkpoint** — present the scaffold review or draft review defined
+   under Review, below. The user's reply is the sign-off: the item is ready
+   for the commit gate, kept as a document (Scaffold), or advanced to Refine.
 8. **Split-engine exit — when this engine cannot write to Jira.** If the
    engine running this session has no Jira write path (for example, a
    Copilot Agent Builder flow agent with read-only Jira access), do not
@@ -170,7 +178,10 @@ stages. Running this check leaves a one-line result in the run's decision log.
 - [ ] Any missing/malformed mandatory label produced a warn-and-bypass, never
       a silent pass — and any accepted bypass is named in the report with its
       specific defect
-- [ ] User explicitly signed off on the final payload
+- [ ] The user answered the path checkpoint, including each named confirm
+      on its own line
+- [ ] A scaffold headed for commit carries `refine-scaffolded-item` and its
+      open-questions comment text
 - [ ] In bulk mode, every check ran per item and the report is a per-item
       table — no item passed on the strength of the batch
 - [ ] In bulk mode, halt-level items fell out of the batch with their specific
@@ -194,22 +205,22 @@ stages. Running this check leaves a one-line result in the run's decision log.
 - **Evidence:** the validation report itself plus a one-line entry in the run's
   decision log.
 
-**Fast-track consolidation (canonical definition).** In fast-track mode,
-Stages 03, 04, and 05 do not each get their own light-review pass. Instead,
-one consolidated draft-and-review checkpoint — presented here, at the end of
-Stage 05 — covers all three together: the confirmed scope/dependency package
-(Stage 03), the complete field set with source citations for anything
-extracted (Stage 04), and this stage's validation report. The user reviews
-and confirms (or edits) the combined package once, rather than three times.
-This consolidation applies **only** to Stages 03–05. It never reaches into
-Stage 02 (heavy, always its own checkpoint — see Stage 02's Review section)
-or Stage 06 (heavy, always its own checkpoint — see Stage 06's Review
-section), and it never substitutes for the hard carve-outs that stay
-interactive regardless of mode: Stage 02's stakeholder sweep, Stage 03's
-coalition/conflict-axis annotation, Stage 04's due-date elicitation, and
-Stage 06's parent-mapping confirmation. In full-interactive mode, Stages
-03–05 keep their own separate light-review passes as described in each
-stage's own Review section.
+**Path checkpoint (runs here).** On the Scaffold and Refine paths, Stages
+03, 04, and 05 have no separate reviews. One checkpoint, presented here, covers
+them together: the Stage 02 framing (unless the framing review already took
+it), the scope and dependency package (Stage 03), the field set with its
+citations and field states (Stage 04), and this stage's validation report.
+It is the **scaffold review** or the **draft review**, per
+`../reference/maturity-paths.md`. It shows facts (with a source),
+assumptions (with why), and unknowns (marked blocking or not) separately. A
+blanket accept covers the facts and assumptions, but not the named
+confirms, which each get their own answer: the due date, and, for Feature
+and above, the stakeholder sweep and the coalition/conflict-axis
+annotation. Parent mapping is confirmed at Stage 06's commit gate. The
+checkpoint never reaches into Stage 06, which stays its own gate. Between
+checkpoints, the run pauses only for an exception interrupt (maturity-paths
+"Exception interrupts"). With the step-through preference, Stages 03–05
+keep their own light-review passes instead.
 
 ## Data boundary
 

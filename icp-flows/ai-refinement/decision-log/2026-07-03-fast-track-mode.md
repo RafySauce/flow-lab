@@ -3,7 +3,8 @@ id: decision-2026-07-03-fast-track-mode
 title: "Decision Log — Fast-Track Mode (REC-08)"
 type: decision-log
 artifact-version: "1.0"
-status: living
+status: replaced
+superseded-by: "decision-2026-12-12-ai-refinement-maturity-paths"
 truth-level: to-review
 created: 2026-07-03
 updated: 2026-07-03
