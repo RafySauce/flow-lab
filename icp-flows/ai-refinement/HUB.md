@@ -336,18 +336,12 @@ At 60% and above, the agent offers two paths:
    path is available, applied here to context exhaustion instead of a
    missing connector.
 
-This remains advisory at every threshold, including past 80% — the user
+This stays advisory at every threshold, including past 80%. The user
 always decides whether to continue, finish only what the agent recommends,
-or take the handoff immediately.
-
-This is advisory, not a hard stop — the operator decides whether to continue
-or hand off, same as every other mode choice in this pipeline — and the 70%
-figure is a trigger for the offer, not a ceiling enforced against the
-operator. The check applies throughout a run, most usefully checked at each
-stage boundary alongside the existing human-inspection gate, and explicitly
-at Stage 06's session loop decision (Run procedure step 5) before the
-operator chooses "refine another" — starting a second item's Band ② pass
-deep into an already-heavy session is exactly where this offer matters most.
+or take the handoff now. Check it at every stage boundary, and explicitly at
+Stage 06's session loop decision (Run procedure step 5) before "refine
+another", since a second item deep into a heavy session is where the offer
+matters most.
 
 ## Surfaces
 
