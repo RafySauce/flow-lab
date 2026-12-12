@@ -2,7 +2,7 @@
 id: sp-setup-profile
 title: "Skill Primer Brief — Setup Profile (Copilot memory)"
 type: skill-primer-brief
-artifact-version: "0.2"
+artifact-version: "0.3"
 status: living
 truth-level: to-review
 created: 2026-12-12
@@ -106,10 +106,15 @@ sentence with a fixed prefix and a month stamp:
 1. Ask only about missing or changed keys, one question each, using the
    registry example as a hint.
 2. Run the forbidden-content check on each answer.
-3. Write a ready-to-say statement for each key:
-   `Remember: flow-profile · cadence: 2-week sprints, quarterly PI (set 2026-12)`
-4. The user says or pastes these to Copilot, or adds them in Settings.
-5. The next run's header confirms that they landed. If they didn't, say so plainly.
+3. Prebuild one ready-to-send prompt, so the user only selects it and
+   presses Enter, with one fact per line:
+   `Remember the following:`
+   `flow-profile · cadence: 2-week sprints, quarterly PI (set 2026-12)`
+   `flow-profile · team-code: INFRA-PLAT (set 2026-12)`
+   Fall back to copy and paste where the surface can't offer a selectable prompt.
+4. Memory is available right away (confirmed by the operator), so the skill
+   re-reads `flow-profile` in the same session and confirms that each line
+   landed. If one didn't, say so plainly and offer that line again.
 
 ### 5. Review, correct, clear
 
@@ -225,9 +230,11 @@ setup skill using Copilot memory. Decision 2 of the runtime decision brief.
 
 ## Tests before build (in the operator's tenant)
 
-- [NEEDS INPUT] Does one Work IQ query for `flow-profile` return all of the
-  lines, or only the "most relevant"? Test with 10 lines.
-- [NEEDS INPUT] How soon does a new memory show up in Work IQ: in the same
-  session, or the next day?
-- [NEEDS INPUT] Does Copilot save implicit memories in this tenant? If so,
-  how do they look to Work IQ?
+- Answered 2026-12-12: new memories show up right away, so the skill can
+  confirm a save in the same session.
+- Mitigated 2026-12-12: if a read misses a line, the connector look-up in
+  step 3.5 fills the gap with a suggested value. It is still worth one quick
+  test with 10 lines, to see whether Work IQ returns them all.
+- [NEEDS INPUT] Does a multi-line "Remember the following" prompt save one
+  memory or one per line? If one, then correcting a key means re-saving the batch.
+- [NEEDS INPUT] Does Copilot save implicit memories from chats in this tenant?
