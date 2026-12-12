@@ -37,3 +37,4 @@ All at `truth-level: to-review`. Each `SKILL.md` frontmatter is authoritative; t
 | [`process-decomposition`](process-decomposition/SKILL.md) | 1.0 | `ai-refinement` Stage 01 (repetitive, procedure-driven parents) | `sp-process-decomposition` |
 | [`export-log`](export-log/SKILL.md) | 1.0 | Standalone — a sanitized record of a working session against any flow or skill | `sp-export-log` |
 | [`cab-change-manifest`](cab-change-manifest/SKILL.md) | 1.1 | Standalone — a change manifest for an upcoming CAB from ServiceNow | `sp-cab-change-manifest` |
+| [`context-harvest`](context-harvest/SKILL.md) | 1.0 | `ai-refinement` Stage 01 step 8 (shared; other flows adopt the snapshot shape only in v1) | `sp-context-harvest` |

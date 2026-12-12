@@ -4,7 +4,7 @@ title: "Stage 03 — Scope & Dependencies"
 type: stage-context
 stage: 3
 review-intensity: light
-artifact-version: "1.8"
+artifact-version: "1.9"
 status: living
 truth-level: to-review
 created: 2026-07-03
@@ -36,6 +36,7 @@ related:
 | Stakeholder-register grounding status (grounded / ungrounded) | Stage 01 | Yes |
 | Stakeholder register (coalitions, conflict axes, escalation rules), if loaded | `../reference/platform-stakeholder-register.md` or the user's own register | If grounded |
 | Supporting-context document set (typed + screened) + research record | Stage 01 | No |
+| Context snapshot, when Stage 01 ran `context-harvest` (its related work, dependencies, and stakeholder candidates seed the sweeps as cited candidates; this stage searches nothing new, and gaps are logged as snapshot gaps) | Stage 01 | No |
 | Work-focus classification (engineering/enhancement, operations, or mixed) | Stage 01 | No |
 
 ## Process

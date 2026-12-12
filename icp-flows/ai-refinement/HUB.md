@@ -2,7 +2,7 @@
 id: ai-refinement
 title: "AI-Augmented Refinement — Jira Work Item Pipeline"
 type: flowspace
-artifact-version: "1.27"
+artifact-version: "1.28"
 status: living
 truth-level: to-review
 created: 2026-07-03
@@ -440,6 +440,11 @@ Still open:
   `reference/supporting-context-research.md`, and scope became one field.
   Not run on-engine. Rationale:
   `decision-log/2026-12-12-sharepoint-ready-restructure.md`.
+- **Context harvest (2026-12-12).** Stage 01 step 8 runs the shared
+  `context-harvest` skill (`skill-foundry/review-skills/`, to-review) with
+  the harvest profile above where an engine has it deployed, and Stages
+  02 and 03 work from its snapshot. Not run on-engine. Rationale:
+  `skill-foundry/decision-log/2026-12-12-context-harvest-skill-build.md`.
 
 ## Reference material (Layer-3)
 
