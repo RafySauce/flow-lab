@@ -4,11 +4,11 @@ title: "Stage 02 — Sources of Dissatisfaction"
 type: stage-context
 stage: 2
 review-intensity: heavy
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-08-01
-updated: 2026-08-01
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -29,13 +29,11 @@ the people delivering the service — and keeps the two answers separate.
 
 ## Inputs
 
-| Input | Source | Required |
-|---|---|---|
-| Service frame (service, customer groups tagged recipient/dependant) | `work/01-service-frame.md` | Yes |
-| Fitness criteria set | `work/01-fitness-criteria.md` | Yes |
-| Mode declaration | `work/01-mode-declaration.md` | Yes |
-| Bound item set (for corroborating signal only) | `work/01-bound-set.md` | No — absent in conversation-only mode |
-| Access to people in each customer group, and to the delivery team | Operator arranges | Yes — this stage cannot be run from the board alone |
+- Service frame (service, customer groups tagged recipient/dependant). Source: `work/01-service-frame.md`. Required: Yes.
+- Fitness criteria set. Source: `work/01-fitness-criteria.md`. Required: Yes.
+- Mode declaration. Source: `work/01-mode-declaration.md`. Required: Yes.
+- Bound item set (for corroborating signal only). Source: `work/01-bound-set.md`. Required: No — absent in conversation-only mode.
+- Access to people in each customer group, and to the delivery team. Source: Operator arranges. Required: Yes — this stage cannot be run from the board alone.
 
 ## Process
 
@@ -92,13 +90,11 @@ the people delivering the service — and keeps the two answers separate.
 
 ## Outputs
 
-| Artifact | Shape | Lands in |
-|---|---|---|
-| External dissatisfaction set | Table: statement, source group, threatened fitness criterion, corroborating board signal or `none`, and `recipient`/`dependant` | `work/02-dissatisfaction-external.md` |
-| Internal dissatisfaction set | Same shape, sourced from the delivery organisation | `work/02-dissatisfaction-internal.md` |
-| Fitness-criteria amendments | Criteria added or reworded because Stage 02 surfaced them, each with the dissatisfaction that prompted it | `work/02-criteria-amendments.md` |
-| Out-of-scope list | Dissatisfactions a Kanban system will not address, with a one-line reason each, for operator routing | `work/02-out-of-scope.md` |
-| Discrepancy list | Stated dissatisfactions the board signal contradicts, unresolved, for the reviewer | `work/02-discrepancies.md` |
+- External dissatisfaction set. Shape: Table: statement, source group, threatened fitness criterion, corroborating board signal or `none`, and `recipient`/`dependant`. Lands in: `work/02-dissatisfaction-external.md`.
+- Internal dissatisfaction set. Shape: Same shape, sourced from the delivery organisation. Lands in: `work/02-dissatisfaction-internal.md`.
+- Fitness-criteria amendments. Shape: Criteria added or reworded because Stage 02 surfaced them, each with the dissatisfaction that prompted it. Lands in: `work/02-criteria-amendments.md`.
+- Out-of-scope list. Shape: Dissatisfactions a Kanban system will not address, with a one-line reason each, for operator routing. Lands in: `work/02-out-of-scope.md`.
+- Discrepancy list. Shape: Stated dissatisfactions the board signal contradicts, unresolved, for the reviewer. Lands in: `work/02-discrepancies.md`.
 
 ## Verify
 
