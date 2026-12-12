@@ -16,11 +16,11 @@ description: >
 # --- provenance (house layer) ---
 id: export-log
 type: skill
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-08-05
-updated: 2026-08-05
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -106,7 +106,7 @@ flowchart LR
    screening pattern already established in this repo
    (`produced-skills/bulk-child-creation/SKILL.md` step 4; Stage 01's
    data-safety guardrail in `icp-flows/ai-refinement/reference/
-   ai-refinement-hybrid.md`): strip personal names, customer references,
+   ai-refinement-rules.md`): strip personal names, customer references,
    hostnames, credentials, and any employer-identifying detail. This repo
    holds sanitized method and exemplars only (`AGENTS.md`) — the target
    ceiling for the produced document is `data-class: public`. Content that
@@ -199,6 +199,7 @@ A single output of this skill is acceptable when:
 
 ## Changelog
 
+- **1.1** (2026-12-12) — Rule citations point to `ai-refinement-rules.md`; the hybrid clipping is retired.
 - **1.0** (2026-08-05) — Initial build from `sp-export-log`. Staged at
   `truth-level: to-review` in `skill-foundry/review-skills/export-log/`; the
   five-point gate and promotion (including the operator's decision on where

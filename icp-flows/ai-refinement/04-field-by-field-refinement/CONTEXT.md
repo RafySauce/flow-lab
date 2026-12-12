@@ -4,7 +4,7 @@ title: "Stage 04 — Field-by-Field Refinement"
 type: stage-context
 stage: 4
 review-intensity: light
-artifact-version: "1.9"
+artifact-version: "1.10"
 status: living
 truth-level: to-review
 created: 2026-07-03
@@ -30,8 +30,8 @@ related:
 | Active persona contract (communication_style binding) | Stage 01 | Yes |
 | Selected maturity path + cadence (checkpoint / step-through) | Stage 01 | Yes |
 | Selected creation mode (bulk / single-item) + normalized item set | Stage 01 | Yes |
-| Field definitions (summary ≤ 10 words, AC starters) | `../reference/ai-refinement-hybrid.md` | Yes |
-| House amendment: due-date elicitation rule | `../reference/ai-refinement-hybrid.md` | Yes |
+| Field definitions (summary ≤ 10 words, AC starters) | `../reference/ai-refinement-rules.md` | Yes |
+| House amendment: due-date elicitation rule | `../reference/ai-refinement-rules.md` | Yes |
 | Extension field constraints (question_to_answer, timebox) | `../reference/work-item-schemas.md` | If type is spike |
 | Extension field constraints (app_code, root_cause) | `../reference/work-item-schemas.md` | If type is bug |
 
@@ -105,7 +105,7 @@ related:
    user's commitment. For a spike, obtain the timebox at the same time and
    validate it closes on or before the confirmed due date. This is the
    flowspace's `due_date_elicitation` house amendment
-   (`../reference/ai-refinement-hybrid.md`) — no path or cadence relaxes it.
+   (`../reference/ai-refinement-rules.md`) — no path or cadence relaxes it.
 6. **Summary enforcement** — validate ≤ 10 words; rewrite if exceeded.
 
 **In bulk creation mode**, this stage folds into `bulk-child-creation`'s
@@ -145,7 +145,7 @@ an effort reference. A date the agent derives from prose remains a reference
 point only, never a commitment — that part of the rule does not narrow.
 
 **Context-budget marker.** Per the `session_budget_checkpoint` house amendment
-(`../reference/ai-refinement-hybrid.md`), self-query and state context-window
+(`../reference/ai-refinement-rules.md`), self-query and state context-window
 usage at this stage's exit: "Stage 04 — context remaining: ~<percent>%."
 Informational only at 50%; an escalating quality-degradation advisory at 60%
 and 70%; past 80%, stop proposing further stages and produce the handoff

@@ -4,7 +4,7 @@ title: "Stage 01 — Intake & Guardrails"
 type: stage-context
 stage: 1
 review-intensity: heavy
-artifact-version: "1.19"
+artifact-version: "1.20"
 status: living
 truth-level: to-review
 created: 2026-07-03
@@ -16,7 +16,7 @@ generated-by-version: "1.1"
 data-class: public
 related:
   - "[[ai-refinement]]"
-  - "[[ai-refinement-hybrid]]"
+  - "[[ai-refinement-rules]]"
   - "[[supporting-context-research]]"
   - "[[work-item-schemas]]"
   - "[[value-decomposition]]"
@@ -30,7 +30,7 @@ related:
 
 - Trigger phrase ("Run AI Refinement", "Start Refinement", "I want to refine"). Source: User. Required: Yes.
 - Work item type (agent-proposed from source material when available, otherwise user-selected). Source: User + agent. Required: Yes.
-- Guardrails, persona contract, field definitions, house amendments. Source: `../reference/ai-refinement-hybrid.md`. Required: Yes.
+- Guardrails, persona contract, field definitions, house amendments. Source: `../reference/ai-refinement-rules.md`. Required: Yes.
 - Work-item schema registry (refinable set + out-of-scope types). Source: `../reference/work-item-schemas.md`. Required: Yes.
 - Source material (see HUB "Common source inputs" — email request, vendor action notice, meeting minutes/notes, chat-stated requirement, structured requirements document, incident/problem record, architecture/design artifact, prior completed work record, enumerated item set, or unclassified). Source: User. Required: No.
 - Enumerated item set, where the input is set-shaped (CSV/XLSX or Jira export, attached file, pasted table or list, vendor documentation listing required actions, conversational enumeration, or an accepted `value-decomposition` child set). Source: User. Required: No.
@@ -48,7 +48,7 @@ related:
 ## Process
 
 `Layer-3: inline` (one-off — the guardrail and persona content below is
-transcribed from ../reference/ai-refinement-hybrid.md; the schema bullets
+from ../reference/ai-refinement-rules.md; the schema bullets
 transcribe ../reference/work-item-schemas.md, the registry that completes the
 refinable set. All of it is specific to this flowspace), plus two conditional
 handoffs: at step 7 to `value-decomposition` (skill spec in
@@ -95,12 +95,12 @@ is set-shaped and the user accepts bulk creation mode
    and pending team review, and the team removes it once their review of the
    item is complete — removal is the review-completion signal. This is the
    flowspace's `mandatory_labels` house amendment
-   (`../reference/ai-refinement-hybrid.md`); step 9 below resolves this
+   (`../reference/ai-refinement-rules.md`); step 9 below resolves this
    run's second mandatory label (the planning label), which does need a
    query.
 6. **Persona activation** — load the `technical_product_service_owner`
    persona and its `communication_style` per
-   `../reference/ai-refinement-hybrid.md`'s Persona Contract. State plainly
+   `../reference/ai-refinement-rules.md`'s Persona Contract. State plainly
    that `communication_style` is binding, not descriptive, on every
    user-facing output this session produces at every stage (questions,
    pushback, drafts, previews, reports), per the House Amendment
@@ -115,10 +115,7 @@ is set-shaped and the user accepts bulk creation mode
    overrides. Without source material, ask the user directly. Load the
    corresponding schema — parent/child linkage plus required and optional
    fields for the selected type — from the registry's Schemas section at
-   `../reference/work-item-schemas.md` (for `solution_epic` and `feature`,
-   the registry transcribes `../reference/ai-refinement-hybrid.md`, which
-   stays authoritative on any divergence — a registry defect, not a schema
-   change).
+   `../reference/work-item-schemas.md`, the single schema authority.
 
    If the user asks for a `sub_task`, redirect per the registry's out-of-scope
    table (sub-tasks are created directly in Jira under an already-committed
@@ -141,7 +138,7 @@ is set-shaped and the user accepts bulk creation mode
    intent, including a run that merely has a parent link already set —
    proceeds to step 8 as before.
 8. **Supporting-context research.** This is the pipeline's active look for grounding
-   documents (`supporting_context_research`, `../reference/ai-refinement-hybrid.md`).
+   documents (`supporting_context_research`, `../reference/ai-refinement-rules.md`).
    Run it in full from `../reference/supporting-context-research.md`.
    In brief: prompt for held material, infer the work focus, propose a
    recency-defaulted, read-only research scope that the user confirms before
@@ -180,7 +177,7 @@ is set-shaped and the user accepts bulk creation mode
      preview for an item that targets a different quarter.
 
    This is the flowspace's `mandatory_labels` house amendment
-   (`../reference/ai-refinement-hybrid.md`), same as the provenance label in
+   (`../reference/ai-refinement-rules.md`), same as the provenance label in
    step 5.
 10. **Path and mode assessment** — two independent questions, assessed in
     order. They sit on different axes and compose: maturity governs *how far
@@ -203,7 +200,7 @@ is set-shaped and the user accepts bulk creation mode
     **10b. Bulk creation assessment** — assess whether the input is a *set* of
     already-decided items rather than one item needing refinement. This is the
     flowspace's `bulk_creation_acknowledgment` house amendment
-    (`../reference/ai-refinement-hybrid.md`).
+    (`../reference/ai-refinement-rules.md`).
 
     - **Set-versus-item test, applied before anything is proposed.** Would
       each row stand alone as a work item with its own acceptance criteria? If
@@ -294,7 +291,7 @@ is set-shaped and the user accepts bulk creation mode
     responsibility acknowledgment (step 3), which may be presented with it
     but stays its own explicit line. Obtain that reply before advancing.
 13. **Context-budget marker** — per the `session_budget_checkpoint` house
-    amendment (`../reference/ai-refinement-hybrid.md`), self-query and state
+    amendment (`../reference/ai-refinement-rules.md`), self-query and state
     context-window usage at this stage boundary: "Stage 01 — context
     remaining: ~<percent>%." Informational only at 50%; an escalating
     quality-degradation advisory at 60% and 70%; past 80%, stop proposing
@@ -326,12 +323,8 @@ is set-shaped and the user accepts bulk creation mode
 
 Cross-stage trace: the schema Stage 01 hands forward is the schema Stages 02–06
 consume. Check that the loaded schema's required-field list matches the selected
-work-item type's entry in `../reference/work-item-schemas.md` field-for-field —
-and, for `solution_epic` and `feature`, that the registry entry still matches
-`../reference/ai-refinement-hybrid.md` (the clipping is authoritative for those
-two; a divergence is a registry defect, not a schema change). Under the
-`scope_single_field` amendment, the registry's one `scope` field matches the
-clipping's `in_scope` and `out_of_scope`. The failure this
+work-item type's entry in `../reference/work-item-schemas.md` field-for-field.
+The failure this
 catches is a downstream stage refining against a stale or wrong-type schema.
 Running this check leaves a one-line result in the run's decision log.
 
@@ -345,8 +338,8 @@ Running this check leaves a one-line result in the run's decision log.
       team once reviewed) — grouped with the other session-start guardrails
 - [ ] Persona contract is active (all four behaviors loaded) and
       communication_style was stated as binding, not descriptive
-- [ ] Work item type is selected and its schema matches the registry (and the
-      clipping, for the two source-defined types); out-of-scope types were
+- [ ] Work item type is selected and its schema matches the registry;
+      out-of-scope types were
       redirected, not refined; if agent-proposed, the rationale is in the
       transcript and the user's confirm/override is recorded
 - [ ] If the selected type was parent-level (`portfolio_epic`, `solution_epic`,

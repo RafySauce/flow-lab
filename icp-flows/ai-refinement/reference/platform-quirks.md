@@ -2,17 +2,17 @@
 id: ai-refinement-platform-quirks
 title: "Platform Quirks — AI Refinement"
 type: specification
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
-truth-level: verified
+truth-level: to-review
 created: 2026-08-05
-updated: 2026-10-09
+updated: 2026-12-12
 owner: operator
 source: human+ai
 data-class: public
 related:
   - "[[ai-refinement]]"
-  - "[[ai-refinement-hybrid]]"
+  - "[[ai-refinement-rules]]"
 ---
 
 # Platform Quirks — AI Refinement
@@ -26,10 +26,10 @@ between runtime versions, and Copilot has not produced any of this file's
 observations at all (no Copilot skill has had a live invocation yet — see
 `HUB.md`'s Known gaps). Add to this file as future runs surface new
 platform-specific behavior; this is where that kind of finding belongs,
-distinct from the flow-design amendments in `ai-refinement-hybrid.md`. The
+distinct from the flow-design house rules in `ai-refinement-rules.md`. The
 rules that respond to these observations (reading write-API stubs before the
 first call, building content and committing in one execution block) live in
-`ai-refinement-hybrid.md`'s `commit_boundary_hardening` house amendment and
+`ai-refinement-rules.md`'s `commit_boundary_hardening` house amendment and
 Stage 06's Process — this file is the concrete, engine-specific evidence
 behind that rule, not the rule itself.
 
@@ -67,7 +67,7 @@ reading the platform's actual function stub first:
 Each cost a full retry cycle: call, error, read the stub, retry. The
 underlying rule — read the function signature for every write API before the
 first call of the session — is `api_preflight`, part of the
-`commit_boundary_hardening` house amendment in `ai-refinement-hybrid.md`,
+`commit_boundary_hardening` house amendment in `ai-refinement-rules.md`,
 cited from Stage 06's Process. This table exists to accumulate the concrete
 parameter-naming differences observed across engines as they're found, so a
 future session doesn't rediscover the same mismatch from scratch even though
@@ -82,7 +82,7 @@ multiple times over the course of one session, each add/remove cycle
 injecting a block listing every available tool name into context — pure
 overhead with no task value, and enough of it (an estimated 10,000–15,000
 tokens across the session) to be a meaningful fraction of the session's
-`session_budget_checkpoint` consumption (`ai-refinement-hybrid.md`).
+`session_budget_checkpoint` consumption (`ai-refinement-rules.md`).
 
 **What to do about it:** don't cache tool-availability assumptions from
 earlier in the session — if a previously-available action fails

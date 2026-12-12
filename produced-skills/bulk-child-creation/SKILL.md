@@ -21,7 +21,7 @@ description: >
 # --- provenance (house layer) ---
 id: bulk-child-creation
 type: skill
-artifact-version: "1.4"
+artifact-version: "1.5"
 status: living
 truth-level: to-review
 created: 2026-07-31
@@ -325,7 +325,7 @@ conversation itself); the parent item's confirmed field values or committed
 Jira content, where the set is being created beneath one; the work-item schema
 registry (`reference/work-item-schemas.md`) for each type's required field set
 and the parent→child map; the flowspace's guardrails, persona contract, and
-label amendments (`reference/ai-refinement-hybrid.md`); the session's resolved
+label amendments (`reference/ai-refinement-rules.md`); the session's resolved
 `team_code`, planning quarter, and provenance label from Stage 01. For step 7
 only: the value-delivery model's concepts and internet sources.
 
@@ -427,6 +427,7 @@ A single output of this skill is acceptable when:
 
 ## Changelog
 
+- **1.5** (2026-12-12) — Rule citations point to `ai-refinement-rules.md`; the hybrid clipping is retired.
 - **1.4** (2026-12-12) — Maturity paths supersede fast-track mode (ai-refinement HUB 1.28): bulk now composes with the maturity path, and a bulk Scaffold fills every required field with open questions where allowed. See `icp-flows/ai-refinement/decision-log/2026-12-12-maturity-paths-supersede-fast-track.md`.
 - **1.3** (2026-12-12) — In scope and out of scope are now one `scope` field with two labeled parts (ai-refinement `scope_single_field`; work-item-schemas 1.9). See `icp-flows/ai-refinement/decision-log/2026-12-12-sharepoint-ready-restructure.md`.
 - **1.2** (2026-10-21) — Step 12 points to the `ai-refinement` commit packet

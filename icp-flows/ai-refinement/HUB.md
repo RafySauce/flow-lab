@@ -2,7 +2,7 @@
 id: ai-refinement
 title: "AI-Augmented Refinement — Jira Work Item Pipeline"
 type: flowspace
-artifact-version: "1.28"
+artifact-version: "1.29"
 status: living
 truth-level: to-review
 created: 2026-07-03
@@ -13,7 +13,7 @@ generated-by: flow-foundry
 generated-by-version: "1.1"
 data-class: public
 related:
-  - "[[ai-refinement-hybrid]]"
+  - "[[ai-refinement-rules]]"
   - "[[ai-refinement-maturity-paths]]"
   - "[[ai-refinement-history]]"
   - "[[supporting-context-research]]"
@@ -79,7 +79,7 @@ flowchart LR
 
 ## Stage table
 
-- **Stage 1: Intake & Guardrails.** Review intensity: heavy¹. Max data-class: internal. Engines: Rovo, Copilot. Layer-3: inline — guardrails, persona from `reference/ai-refinement-hybrid.md`; schemas from `reference/work-item-schemas.md` (registry for all seven refinable types); plus two conditional handoffs — to `value-decomposition` (verified, `produced-skills/`) when the user asks to decompose (or "break down") a selected parent-level item, and to `bulk-child-creation` (to-review — 1.4, `produced-skills/`) when the input is set-shaped and the user accepts bulk creation mode.
+- **Stage 1: Intake & Guardrails.** Review intensity: heavy¹. Max data-class: internal. Engines: Rovo, Copilot. Layer-3: inline — guardrails, persona from `reference/ai-refinement-rules.md`; schemas from `reference/work-item-schemas.md` (registry for all seven refinable types); plus two conditional handoffs — to `value-decomposition` (verified, `produced-skills/`) when the user asks to decompose (or "break down") a selected parent-level item, and to `bulk-child-creation` (to-review — 1.4, `produced-skills/`) when the input is set-shaped and the user accepts bulk creation mode.
 - **Stage 2: Context & Problem Framing.** Review intensity: heavy¹. Max data-class: internal. Engines: Rovo, Copilot. Layer-3: `context-elicitation` (to-review — 1.8, `produced-skills/`).
 - **Stage 3: Scope & Dependencies.** Review intensity: light². Max data-class: internal. Engines: Rovo, Copilot. Layer-3: `scope-dependency-mapper` (to-review — 1.5, `produced-skills/`).
 - **Stage 4: Field-by-Field Refinement.** Review intensity: light². Max data-class: internal. Engines: Rovo, Copilot. Layer-3: `field-refinement-cadence` (to-review — 1.7, `produced-skills/`).
@@ -125,12 +125,12 @@ retrieved. The full rule text lives at each entry's source.
 
 - **WR-01 Provenance label.** Every item this flow creates or updates
   carries `refine-ai-flow-v<version>`, where `<version>` is this HUB's
-  `artifact-version` (for this version, `refine-ai-flow-v1.28`). The label
+  `artifact-version` (for this version, `refine-ai-flow-v1.29`). The label
   means "AI-produced, pending team review", and the team removes it when
   their review is done. Every type and every mode, including bulk and
   split-engine runs. Set: Stage 01 (shown at session start). Gated: Stage
   05. Applied and audited: Stage 06, and written into every commit-packet
-  item. Source: `mandatory_labels`, `reference/ai-refinement-hybrid.md`.
+  item. Source: `mandatory_labels`, `reference/ai-refinement-rules.md`.
 - **WR-02 Planning label.** Feature, Story, Task, Spike and Bug also carry
   `<team_code>-<yyyy>-q<n>`. Portfolio and Solution Epics are exempt.
   `team_code` comes from a live label query that the user confirms, never
@@ -281,7 +281,7 @@ request/solution-shaped rows.
 ## Supporting-context research
 
 Since 2026-07-21 the pipeline also goes *looking* for grounding material
-(`supporting_context_research` in `reference/ai-refinement-hybrid.md`). It
+(`supporting_context_research` in `reference/ai-refinement-rules.md`). It
 runs at Stage 01 after type selection. The full procedure is in
 `reference/supporting-context-research.md`, in four steps:
 
@@ -304,7 +304,7 @@ runs at Stage 01 after type selection. The full procedure is in
 ## Session budget & handoff checkpoint
 
 Added 2026-08-05, revised in place the same day (`session_budget_checkpoint`,
-`reference/ai-refinement-hybrid.md`). Heavy research, a large decomposition,
+`reference/ai-refinement-rules.md`). Heavy research, a large decomposition,
 or a multi-item bulk pass can approach a platform's context window before a
 run's work is done. The agent self-reports its estimated context-window
 usage at every stage boundary and after every bulk-creation sub-batch —
@@ -413,7 +413,7 @@ pauses are exception interrupts only. Maturity supersedes fast-track mode
    criteria?), states the item count and per-row type reading with its
    reasoning, and proposes bulk creation mode. On acceptance it takes the
    **bulk acknowledgment as a separate act** from the mode choice
-   (`bulk_creation_acknowledgment`, `reference/ai-refinement-hybrid.md`) and
+   (`bulk_creation_acknowledgment`, `reference/ai-refinement-rules.md`) and
    hands control to `bulk-child-creation` (Band ③), which replaces steps 3–5
    below for that set. A declined proposal, or a set the test reads as one
    item, proceeds through Band ② as normal.
@@ -474,6 +474,10 @@ Still open:
   `reference/supporting-context-research.md`, and scope became one field.
   Not run on-engine. Rationale:
   `decision-log/2026-12-12-sharepoint-ready-restructure.md`.
+- **Hybrid clipping retired (2026-12-12).** Rules now live in
+  `reference/ai-refinement-rules.md` and schemas only in
+  `reference/work-item-schemas.md`. Rationale:
+  `decision-log/2026-12-12-retire-hybrid-clipping.md`.
 - **Maturity paths (2026-12-12).** Not run on-engine. Open: whether the
   agent can read the open Outlook thread and Teams meeting summary on the
   tenant, whether the executor can add the open-questions comment from the
@@ -485,7 +489,7 @@ Still open:
 
 | Artifact | Location | Covers |
 |---|---|---|
-| AI Refinement — Hybrid Definition | `reference/ai-refinement-hybrid.md` (to-review — 1.9, clipping + house amendments) | Guardrails, persona (incl. communication_style enforcement), hierarchy, source schemas (solution_epic, feature), workflow cadence, triggers, twelve house amendments (five on-engine-proven, seven operator-raised) |
+| AI Refinement — Rules | `reference/ai-refinement-rules.md` (to-review — 1.0, house-authored; replaces the retired hybrid clipping) | Guardrails, persona (incl. communication_style enforcement), field definitions, finishing rules, triggers, twelve house rules (five on-engine-proven, seven operator-raised) |
 | Bulk Child Creation | `produced-skills/bulk-child-creation/SKILL.md` (to-review — 1.3) | Band ③'s single pass: set recognition and the set-versus-item test, the separate bulk acknowledgment, list/spreadsheet ingest, required-field drafting with the stop-at-the-evidence rule, separated suggested items, sequential creation in ≤10-item sub-batches with halt-on-failure, Markdown handoff degrade path |
 | Change History | `reference/ai-refinement-history.md` (to-review) | Not a runtime contract: HUB promotion history, closed known gaps, hybrid version notes and changelog |
 | Supporting-Context Research | `reference/supporting-context-research.md` (to-review) | Stage 01 step 8 in full: context prompt, work-focus inference, confirm-then-hunt loop, research record |

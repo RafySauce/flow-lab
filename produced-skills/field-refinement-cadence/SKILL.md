@@ -14,7 +14,7 @@ description: >
 # --- provenance (house layer) ---
 id: field-refinement-cadence
 type: skill
-artifact-version: "1.7"
+artifact-version: "1.8"
 status: living
 truth-level: to-review
 created: 2026-07-03
@@ -143,7 +143,7 @@ flowchart LR
    not leave this step, on any path. On Scaffold the user may confirm it as
    provisional. This is the flowspace's
    `due_date_elicitation` house amendment
-   (`../../icp-flows/ai-refinement/reference/ai-refinement-hybrid.md`).
+   (`../../icp-flows/ai-refinement/reference/ai-refinement-rules.md`).
 6. **Summary enforcement.** Validate ≤ 10 words; if exceeded, propose a
    meaning-preserving rewrite and confirm it.
 
@@ -152,7 +152,7 @@ flowchart LR
 Reads: confirmed outputs of Stages 02–03, the work-item schema from Stage 01,
 the selected maturity path and cadence (checkpoint / step-through) from Stage 01, and the field
 definitions (summary limit, AC starters) and house amendments in the
-flowspace's `reference/ai-refinement-hybrid.md`. Grounding rules: never invent
+flowspace's `reference/ai-refinement-rules.md`. Grounding rules: never invent
 field content the user hasn't supplied, confirmed upstream, or cited from
 source material — draft from what exists and ask for what's missing; never
 silently alter a confirmed upstream value; a due date is elicited from the
@@ -209,6 +209,7 @@ A single output of this skill is acceptable when:
 
 ## Changelog
 
+- **1.8** (2026-12-12) — Rule citations point to `ai-refinement-rules.md`; the hybrid clipping is retired.
 - **1.7** (2026-12-12) — Maturity paths supersede fast-track mode
   (ai-refinement HUB 1.28). Cadence now follows the path: drafted with
   citations and confirmed at the path checkpoint by default, one field at a

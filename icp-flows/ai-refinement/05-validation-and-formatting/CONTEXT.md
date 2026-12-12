@@ -4,7 +4,7 @@ title: "Stage 05 — Validation & Formatting"
 type: stage-context
 stage: 5
 review-intensity: light
-artifact-version: "1.10"
+artifact-version: "1.11"
 status: living
 truth-level: to-review
 created: 2026-07-03
@@ -28,7 +28,7 @@ related:
 |---|---|---|
 | Complete set of refined field values | Stage 04 | Yes |
 | Work item schema (required/optional fields) | Stage 01 | Yes |
-| Formatting rules (no bold, no emojis) | `../reference/ai-refinement-hybrid.md` | Yes |
+| Formatting rules (no bold, no emojis) | `../reference/ai-refinement-rules.md` | Yes |
 | Active persona contract (communication_style binding) | Stage 01 | Yes |
 | Selected maturity path + cadence (checkpoint / step-through) | Stage 01 | Yes |
 | Selected creation mode (bulk / single-item) | Stage 01 | Yes |
@@ -51,7 +51,7 @@ on a confirmed Rovo live test)
    Explore never reaches this stage. **Research-confidence disclosure:**
    for any required field grounded in supporting-context research, check the
    backing document's Stage 01 `research_confidence` tag
-   (`content_access_verification`, `../reference/ai-refinement-hybrid.md`);
+   (`content_access_verification`, `../reference/ai-refinement-rules.md`);
    any `excerpt-only` or `inaccessible` document backing a required field is
    named in the validation report, alongside the field it backs, rather than
    silently treated as verified grounding. This is a disclosure, not a halt
@@ -84,7 +84,7 @@ on a confirmed Rovo live test)
      acceptance criteria, value statements, any free-text field) reads as
      precise, analytical, structured, and direct, per the persona's
      `communication_style` house amendment
-     (`../reference/ai-refinement-hybrid.md`). Verbose, narrative, hedging, or
+     (`../reference/ai-refinement-rules.md`). Verbose, narrative, hedging, or
      informal phrasing is a constraint violation, not a style preference —
      flag it the same as a missing AC starter.
 4. **Formatting pass** — apply the `no_bold`, `no_emojis` rules:
@@ -137,7 +137,7 @@ per-item table visible — the batch equivalent of the single-item sign-off, and
 the input to Stage 06's batch preview.
 
 **Context-budget marker.** Per the `session_budget_checkpoint` house amendment
-(`../reference/ai-refinement-hybrid.md`), self-query and state context-window
+(`../reference/ai-refinement-rules.md`), self-query and state context-window
 usage at this stage's exit: "Stage 05 — context remaining: ~<percent>%."
 Informational only at 50%; an escalating quality-degradation advisory at 60%
 and 70%; past 80%, stop proposing further stages and produce the handoff

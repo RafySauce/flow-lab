@@ -2,7 +2,7 @@
 id: ai-refinement-confluence-instantiation-guide
 title: "Confluence Instantiation Guide — AI Refinement"
 type: specification
-artifact-version: "1.3"
+artifact-version: "1.4"
 status: living
 truth-level: to-review
 created: 2026-07-03
@@ -49,7 +49,7 @@ AI Refinement (parent page — made from HUB.md; carries its artifact-version)
   ├── Stage 05 — Validation and Formatting (05-validation-and-formatting/CONTEXT.md)
   ├── Stage 06 — Jira Commit and Close (06-jira-commit-and-close/CONTEXT.md)
   ├── Reference
-  │   ├── AI Refinement — Hybrid Definition (reference/ai-refinement-hybrid.md)
+  │   ├── AI Refinement — Rules (reference/ai-refinement-rules.md)
   │   ├── Work Item Schemas — Refinable Set (reference/work-item-schemas.md)
   │   ├── Platform Stakeholder Register (reference/platform-stakeholder-register.md)
   │   ├── Platform Stakeholder Register — Template (reference/platform-stakeholder-register-template.md)
@@ -62,7 +62,7 @@ AI Refinement (parent page — made from HUB.md; carries its artifact-version)
 Naming rule: page title and source-repo path both derive from the artifact
 `id` in each file's frontmatter. Stamp the parent page with the `HUB.md`
 `artifact-version` it was made from (source-repo-protocol §6). Restore the redacted
-internal policy link (`reference/ai-refinement-hybrid.md`'s responsibility
+internal policy link (`reference/ai-refinement-rules.md`'s responsibility
 notice) at this step — it is safe only in employer tenancy.
 
 ## 3. Publish checklist (REC-01)
