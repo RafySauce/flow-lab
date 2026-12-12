@@ -4,11 +4,11 @@ title: "Stage 04 — Field-by-Field Refinement"
 type: stage-context
 stage: 4
 review-intensity: light
-artifact-version: "1.7"
+artifact-version: "1.8"
 status: living
-truth-level: verified
+truth-level: to-review
 created: 2026-07-03
-updated: 2026-10-09
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -154,7 +154,7 @@ proceeding.
 
 Cross-stage trace: every value refined here must trace to a field the Stage 01
 schema requires (or marks optional) for the selected type, and the scope-derived
-fields (`in_scope`, `out_of_scope`, `dependencies` — where the selected schema
+fields (`scope`, `dependencies` — where the selected schema
 carries them; a spike carries none) must match what Stage 03 confirmed — the
 failure this catches is a field silently rewritten past its confirmed upstream
 content. Running this check leaves a one-line result in the

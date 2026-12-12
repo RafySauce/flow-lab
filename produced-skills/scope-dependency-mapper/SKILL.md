@@ -1,8 +1,8 @@
 ---
 name: scope-dependency-mapper
 description: >
-  Turns a confirmed problem statement into structured in_scope, out_of_scope,
-  dependency, and risk outputs for a Jira work item — every dependency
+  Turns a confirmed problem statement into a structured scope field (in-scope and
+  out-of-scope parts), dependency, and risk outputs for a Jira work item — every dependency
   classified blocking or informational, plus stakeholder coalition and
   conflict-axis annotations with decision-owner or escalation routing. Invoke
   at Stage 03 of the ai-refinement flowspace. Do NOT use to elicit the problem
@@ -11,11 +11,11 @@ description: >
 # --- provenance (house layer) ---
 id: scope-dependency-mapper
 type: skill
-artifact-version: "1.3"
+artifact-version: "1.4"
 status: living
-truth-level: verified
+truth-level: to-review
 created: 2026-07-03
-updated: 2026-08-01
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -67,8 +67,9 @@ flowchart LR
 ## Method
 
 1. **Scope boundaries.** From the confirmed problem statement, enumerate what
-   the item explicitly covers (in-scope) and explicitly excludes and why
-   (out-of-scope — at least one named exclusion; "everything else" fails).
+   the item explicitly covers (the in-scope part) and explicitly excludes and why
+   (the out-of-scope part — at least one named exclusion; "everything else" fails).
+   Both parts go in one `scope` field, "In scope:" then "Out of scope:".
    No scope element may lack a corresponding problem element.
 2. **Dependency identification and classification.** Every dependency is
    **blocking** (cannot proceed without resolution) or **informational**
@@ -169,6 +170,7 @@ A single output of this skill is acceptable when:
 
 ## Changelog
 
+- **1.4** (2026-12-12) — In scope and out of scope are now one `scope` field with two labeled parts (ai-refinement `scope_single_field`; work-item-schemas 1.9). See `icp-flows/ai-refinement/decision-log/2026-12-12-sharepoint-ready-restructure.md`.
 - **1.3** (2026-07-21) — Supporting-context research consumption, tracking
   the flowspace's `supporting_context_research` house amendment: Method
   step 2 additionally sweeps the integration seams of architecture material
