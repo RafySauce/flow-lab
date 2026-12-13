@@ -19,7 +19,7 @@ description: >
 # --- provenance (house layer) ---
 id: servicenow-accomplishments-gatherer
 type: skill
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: to-review
 created: 2026-10-27
@@ -57,7 +57,7 @@ flowchart LR
     Mode -->|"Neither live nor export"| Skip(["Output: declared skip<br/>work/05-servicenow-digest.md"]):::output
     Mode -->|"Live or export"| P2["Step 2 — Resolve attribution field<br/>Recorded per table, else run the probe"]:::process
     P2 --> P3["Step 3 — Read structured fields only<br/>Page to completion; no work notes"]:::process
-    P3 --> Screen{"Within the<br/>internal ceiling?"}:::decision
+    P3 --> Screen{"Within the<br/>ceiling?"}:::decision
     Screen -->|No| Halt["Halt — re-scope,<br/>never redact and carry on"]:::halt
     Screen -->|Yes| P4["Step 4 — Confirm record count<br/>Against the engineer's expectation"]:::process
     P4 --> Count{"Count<br/>matches?"}:::decision
@@ -318,6 +318,7 @@ One output is acceptable when:
 
 ## Changelog
 
+- **1.2** (2026-12-13) — Diagram screen node names the ceiling role, not a class. Log: `2026-12-13-post-fix-sweep`.
 - **1.1** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.0** (2026-10-27) — Initial build from `sp-servicenow-accomplishments-gatherer`
   (filed from the Layer-3 gap in `accomplishments-digest` 2.0, Stage 5).

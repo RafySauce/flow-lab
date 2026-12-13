@@ -27,13 +27,13 @@ All at `truth-level: to-review`. Each `SKILL.md` frontmatter is authoritative; t
 
 | Skill | Version | Demanded by | Primer brief |
 |---|---|---|---|
-| [`m365-accomplishments-gatherer`](m365-accomplishments-gatherer/SKILL.md) | 1.0 | `accomplishments-digest` Stage 4 | `sp-m365-accomplishments-gatherer` |
-| [`servicenow-accomplishments-gatherer`](servicenow-accomplishments-gatherer/SKILL.md) | 1.0 | `accomplishments-digest` Stage 5 | `sp-servicenow-accomplishments-gatherer` |
-| [`accomplishments-correlator`](accomplishments-correlator/SKILL.md) | 1.0 | `accomplishments-digest` Stage 6 | `sp-accomplishments-correlator` |
-| [`executive-slide-drafter`](executive-slide-drafter/SKILL.md) | 1.0 | `executive-slide-digest` Stage 3 | `sp-executive-slide-drafter` |
-| [`executive-slide-pptx-stylizer`](executive-slide-pptx-stylizer/SKILL.md) | 1.0 | `executive-slide-digest` Stage 5 | `sp-executive-slide-pptx-stylizer` |
-| [`process-decomposition`](process-decomposition/SKILL.md) | 1.0 | `ai-refinement` Stage 01 (repetitive, procedure-driven parents) | `sp-process-decomposition` |
-| [`export-log`](export-log/SKILL.md) | 1.0 | Standalone — a sanitized record of a working session against any flow or skill | `sp-export-log` |
-| [`cab-change-manifest`](cab-change-manifest/SKILL.md) | 1.1 | Standalone — a change manifest for an upcoming CAB from ServiceNow | `sp-cab-change-manifest` |
-| [`context-harvest`](context-harvest/SKILL.md) | 1.0 | `ai-refinement` Stage 01 step 8 (shared; other flows adopt the snapshot shape only in v1) | `sp-context-harvest` |
-| [`setup-profile`](setup-profile/SKILL.md) | 1.0 | Shared — every flow's runtime block (`Profile requires` / `Profile uses`); first adopter `ai-refinement` | `sp-setup-profile` |
+| [`m365-accomplishments-gatherer`](m365-accomplishments-gatherer/SKILL.md) | 1.1 | `accomplishments-digest` Stage 4 | `sp-m365-accomplishments-gatherer` |
+| [`servicenow-accomplishments-gatherer`](servicenow-accomplishments-gatherer/SKILL.md) | 1.2 | `accomplishments-digest` Stage 5 | `sp-servicenow-accomplishments-gatherer` |
+| [`accomplishments-correlator`](accomplishments-correlator/SKILL.md) | 1.1 | `accomplishments-digest` Stage 6 | `sp-accomplishments-correlator` |
+| [`executive-slide-drafter`](executive-slide-drafter/SKILL.md) | 1.1 | `executive-slide-digest` Stage 3 | `sp-executive-slide-drafter` |
+| [`executive-slide-pptx-stylizer`](executive-slide-pptx-stylizer/SKILL.md) | 1.1 | `executive-slide-digest` Stage 5 | `sp-executive-slide-pptx-stylizer` |
+| [`process-decomposition`](process-decomposition/SKILL.md) | 1.1 | `ai-refinement` Stage 01 (repetitive, procedure-driven parents) | `sp-process-decomposition` |
+| [`export-log`](export-log/SKILL.md) | 1.2 | Standalone — a sanitized record of a working session against any flow or skill | `sp-export-log` |
+| [`cab-change-manifest`](cab-change-manifest/SKILL.md) | 1.2 | Standalone — a change manifest for an upcoming CAB from ServiceNow | `sp-cab-change-manifest` |
+| [`context-harvest`](context-harvest/SKILL.md) | 1.1 | `ai-refinement` Stage 01 step 8 (shared; other flows adopt the snapshot shape only in v1) | `sp-context-harvest` |
+| [`setup-profile`](setup-profile/SKILL.md) | 1.1 | Shared — every flow's runtime block (`Profile requires` / `Profile uses`); first adopter `ai-refinement` | `sp-setup-profile` |

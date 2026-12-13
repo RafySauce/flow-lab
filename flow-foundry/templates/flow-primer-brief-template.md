@@ -9,7 +9,7 @@ created: YYYY-MM-DD
 updated: YYYY-MM-DD
 owner: <accountable human>
 source: <human | human+ai>
-data-class: <class name from your scheme; public in this repo>
+data-class: public   # this repo; in your tenancy, a class name from your scheme
 related: []
 ---
 

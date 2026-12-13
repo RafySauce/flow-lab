@@ -2,11 +2,11 @@
 id: confluence-activity-history-capability-check
 title: "Confluence Activity-History Capability Check — Accomplishments Digest"
 type: specification
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: verified
 created: 2026-07-14
-updated: 2026-07-15
+updated: 2026-12-13
 owner: operator
 source: human+ai
 data-class: public
@@ -16,7 +16,8 @@ related: ["[[accomplishments-digest]]", "[[confluence-contribution-gatherer]]"]
 # Confluence Activity-History Capability Check — Accomplishments Digest
 
 **Status: prepared, not executed.** This resolves the open question in
-`../../../backlog-flow-starters/fp-accomplishments-digest.md` ("does the
+the original accomplishments-digest primer brief, now superseded by
+`flow-foundry/completed-flow-starters/fp-accomplishments-digest-m365-servicenow.md` ("does the
 target org's Jira/Confluence instance expose enough activity history to
 make the collaboration-signal slice reliable?") into a concrete, one-time
 probe an operator runs once per Confluence tenant at instantiation, rather
