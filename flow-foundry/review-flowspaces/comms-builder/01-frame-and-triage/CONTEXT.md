@@ -4,7 +4,7 @@ title: "comms-builder · Stage 01 — Frame & Triage"
 type: stage-context
 stage: 1
 review-intensity: heavy
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: to-review
 created: 2026-11-07
@@ -47,8 +47,9 @@ assumed.
    before anything is gathered.
 6. Flag an exec status-deck ask as belonging to `executive-slide-digest` and
    offer to route there instead.
-7. Record whether the instance has a design-system binding and a template
-   folder set (`reference/design-system-binding.md`); if not, say the run
+7. Record whether the instance has a design-system binding, its brand-kit
+   kind, and a template folder set
+   (`methodology/design-system-binding-template.md`); if not, say the run
    will use plain defaults.
 
 `Layer-3: inline (one-off, described above)` — human judgment, steered by

@@ -17,7 +17,7 @@ description: >
 # --- provenance (house layer) ---
 id: executive-slide-drafter
 type: skill
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: to-review
 created: 2026-08-06
@@ -70,7 +70,7 @@ flowchart LR
 - **Does not fire on (near-misses):** gathering the source material itself
   (Stage 2 stays inline, native engine search — not this skill's job); the
   manager's align/approve pass (Stage 4 stays human, inline); stylizing
-  approved content into a `.pptx` (that's `executive-slide-pptx-stylizer`);
+  approved content into a `.pptx` (that's `deck-stylizer`);
   drafting an individual contributor's own accomplishments for a
   performance review (that's `accomplishments-drafter` — different
   audience, different content shape, different unit of analysis: initiative
@@ -168,5 +168,6 @@ A single output of this skill is acceptable when:
 
 ## Changelog
 
+- **1.2** (2026-12-13) — Near-miss now points to `deck-stylizer`. Log: `2026-12-13-deck-stylizer-skill-build`.
 - **1.1** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.0** (2026-08-06) — Initial build from `sp-executive-slide-drafter`.

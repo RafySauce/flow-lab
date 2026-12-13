@@ -27,6 +27,7 @@ It holds **method, templates, and sanitized exemplars only**. No employer conten
 | `methodology/engine-handoff-contract.md` | The commit packet: how a flow hands signed-off work to an engine that cannot read this method (e.g. Agent Builder → Rovo), with a verbatim executor brief. |
 | `methodology/governance-and-audit.md` | The gates: data classification at intake, human-only verified promotion, decision logging, review evidence. |
 | `methodology/classification-binding-template.md` | What the operator's own classification binding must answer. The repo names no classes; stages declare roles (`ceiling`, `publishable`) that the binding maps at run time. |
+| `methodology/design-system-binding-template.md` | What the operator's own design-system binding sets: brand kit, fonts, colors, voice rules. The repo names no brand; it ships a neutral default. Decks style through `deck-stylizer`. |
 | `flow-foundry/` | Builds flowspaces. `foundry-spec.md` is the method; `templates/` are the molds; `backlog-flow-starters/` is the WIP queue; finished builds stage in `review-flowspaces/` for the human gate, and a promoted flowspace's brief moves to `completed-flow-starters/` — promoted designs land in `icp-flows/`. |
 | `skill-foundry/` | Builds skills. `foundry-spec.md` is the method; `templates/` include the engine-neutral skill spec; `backlog-skill-starters/` is the WIP queue; finished builds stage in `review-skills/` for the human gate — promoted skills land in `produced-skills/`, and their primer brief moves to `completed-skill-starters/` at the same time. |
 | `icp-flows/` | DONE queue for flowspaces: designs that passed the three gates and were promoted `verified` by the operator. Human-placed only. An item here can sit at `to-review` after a later content change, pending the operator's re-gate; its own frontmatter is authoritative, not its folder. |
@@ -53,6 +54,7 @@ It holds **method, templates, and sanitized exemplars only**. No employer conten
 | Hand finished work to another engine to commit (e.g. Rovo) | `methodology/engine-handoff-contract.md` + the flow's `reference/commit-packet.md` |
 | Know which gate applies | `methodology/governance-and-audit.md` |
 | Map a stage's data-handling role to real classes | The operator's classification binding (located from the agent's configuration); shape in `methodology/classification-binding-template.md` |
+| Style a deck or timeline in the operator's brand | The operator's design-system binding (located from the agent's configuration); shape in `methodology/design-system-binding-template.md` |
 | Understand why any of this exists | `methodology/icp-primer.md` |
 | See why a past call was made | The relevant foundry's `decision-log/` (or the flowspace's own `decision-log/`) |
 

@@ -2,7 +2,7 @@
 id: comms-builder
 title: "Comms Builder — Stakeholder Communications from Ask to Ready-to-Send Pack"
 type: flowspace
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: to-review
 created: 2026-11-07
@@ -19,9 +19,9 @@ related:
   - "[[sp-audience-mapper]]"
   - "[[sp-comms-plan-builder]]"
   - "[[sp-comms-drafter]]"
-  - "[[sp-deck-stylizer]]"
+  - "[[deck-stylizer]]"
   - "[[comms-builder-commit-packet]]"
-  - "[[design-system-binding]]"
+  - "[[design-system-binding-template]]"
 ---
 
 # Comms Builder — Stakeholder Communications from Ask to Ready-to-Send Pack
@@ -38,8 +38,8 @@ anyone. One run = one pack for one subject.
 
 Its sibling `executive-slide-digest` reports where an initiative stands to
 executives; this flow prepares people for something that is about to happen
-to them. Exec status-deck asks route there. Both will style decks through
-the same `deck-stylizer` once it is built.
+to them. Exec status-deck asks route there. Both style decks through the
+same `deck-stylizer`.
 
 ## Stage Flow Diagram
 
@@ -58,8 +58,9 @@ flowchart LR
     classDef gap fill:#7f1d1d,stroke:#f87171,color:#fee2e2
 ```
 
-> Stages 2–6 carry the `gap` color: each depends on a skill whose primer
-> brief is filed but not yet built. The Stage table carries their real
+> Stages 2–6 carry the `gap` color: Stages 2–5 depend on skills whose
+> primer briefs are filed but not built, and Stage 6's `deck-stylizer` is
+> built but not promoted. The Stage table carries their real
 > review intensity. Lanes (below) decide which stages a run executes; the
 > diagram shows the full campaign path.
 
@@ -72,7 +73,7 @@ flowchart LR
 | 3 | Audience Design | heavy | internal | Copilot | TBD — brief filed (`sp-audience-mapper`) |
 | 4 | Comms Plan & Timeline | light | internal | Copilot | TBD — brief filed (`sp-comms-plan-builder`) |
 | 5 | Draft Messages | light | internal | Copilot | TBD — brief filed (`sp-comms-drafter`) |
-| 6 | Meeting Materials | light | internal | Copilot | TBD — brief filed (`sp-deck-stylizer`) for the deck; agenda and run-of-show inline |
+| 6 | Meeting Materials | light | internal | Copilot; deck tool's assistant on the brand-kit rung | `deck-stylizer` (to-review, `skill-foundry/review-skills/`) for the deck; agenda and run-of-show inline |
 | 7 | Align & Approve | heavy | internal | Copilot | inline — human judgment |
 | 8 | Publish & Hand Off | heavy | internal | Copilot (producer); Rovo (executor of packets) | inline — packet emission per `reference/commit-packet.md`; executor runs `confluence-page-commit` |
 
@@ -114,16 +115,19 @@ the plain defaults. Stage 6 builds meeting materials when an implementation
 event exists. Stage 7 is the user's review of the whole pack against Stage
 1's framing. Stage 8 delivers the pack in chat and emits a commit packet for
 anything bound for Rovo. Each boundary is a human check — that is the
-method, not an inconvenience. Visual outputs follow the instance's
-design-system binding (`reference/design-system-binding.md`).
+method, not an inconvenience. Visual outputs follow the operator's
+design-system binding (`methodology/design-system-binding-template.md`);
+decks with a brand kit are built by the user in the deck tool from a packet
+the agent emits, then read back and traced.
 
 ## Known gaps
 
 > Per `methodology/governance-and-audit.md` §5a: each entry is a pointer —
 > 1–3 sentences plus the decision-log citation.
 
-Five Layer-3 skills are filed as primer briefs in
-`skill-foundry/backlog-skill-starters/` and not built; until they are, a
+Four Layer-3 skills are filed as primer briefs in
+`skill-foundry/backlog-skill-starters/` and not built, and `deck-stylizer`
+is built and staged in `skill-foundry/review-skills/`; until they are, a
 direct run follows each stage's Process field inline. Building them is a
 separate operator go-ahead. See `decision-log/2026-11-07-scaffold-triage.md`.
 
@@ -133,12 +137,14 @@ separate operator go-ahead. See `decision-log/2026-11-07-scaffold-triage.md`.
 | `audience-mapper` | `sp-audience-mapper` | 3 | brief filed |
 | `comms-plan-builder` | `sp-comms-plan-builder` | 4 | brief filed |
 | `comms-drafter` | `sp-comms-drafter` | 5 | brief filed |
-| `deck-stylizer` | `sp-deck-stylizer` | 6 | brief filed; would later replace `executive-slide-pptx-stylizer` (separate decision) |
+| `deck-stylizer` | `sp-deck-stylizer` | 6 | built 2026-12-13, staged `to-review`; also serves `executive-slide-digest` Stage 5 |
 
-Second gap: the design-system binding contract lives in this flow's
-`reference/` until `deck-stylizer` is built, then moves into that skill.
-This repo ships only the brand-neutral default; an instance binds its own
-system. See `decision-log/2026-11-07-scaffold-triage.md` §4.
+Second gap: the binding contract now lives in
+`methodology/design-system-binding-template.md` and gained a brand-kit
+slot. This repo ships only the neutral default; an instance binds its own
+system. Whether the instance's deck tool exposes brand kits, and whether
+its agent can create files, are confirmed on the first run. See
+`decision-log/2026-12-13-brand-kit-binding.md`.
 
 Third gap: whether the instance's Copilot can render Mermaid to an image,
 and whether its Confluence has a Mermaid macro, are open; the table fallback
@@ -154,7 +160,8 @@ confirmed.
 | Audience Segment View | `reference/audience-segment-view.md` | Default segments and the per-segment view shape |
 | Timeline and Validation Tracker | `reference/timeline-and-validation-tracker.md` | Gantt conventions, color roles, legend, table fallback, tracker shape |
 | Default Message Templates | `reference/default-message-templates.md` | Plain defaults used when no operator template folder is set |
-| Design-System Binding | `reference/design-system-binding.md` | The contract a design system fills, the config keys, and the neutral default |
+| Design-System Binding Template | `methodology/design-system-binding-template.md` | The binding keys, brand-kit kinds, and the neutral default |
+| Deck Stylizer | `skill-foundry/review-skills/deck-stylizer/SKILL.md` | Stage 6 deck styling, the build ladder, and the read-back trace |
 | Commit Packet | `reference/commit-packet.md` | Rovo handoff for the Confluence plan page and the Jira comment |
 | Engine Handoff Contract | `methodology/engine-handoff-contract.md` | Packet Parts A–E |
 | Sibling flowspace | `../executive-slide-digest/HUB.md` | Exec status decks |
