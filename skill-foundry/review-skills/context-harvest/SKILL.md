@@ -17,16 +17,16 @@ description: >
 # --- provenance (house layer) ---
 id: context-harvest
 type: skill
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
 generated-by-version: "1.6"
-data-class: internal
+data-class: public
 related:
   - "[[sp-context-harvest]]"
   - "[[ai-refinement]]"
@@ -60,7 +60,7 @@ flowchart LR
     Depth --> Scope["Step 3 — Propose one scope<br/>user confirms, trims, redirects"]:::process
     Scope --> Probe["Step 4 — Probe access<br/>one test read per surface"]:::process
     Probe --> Sweep["Step 5 — Sweep and screen<br/>one pass"]:::process
-    Sweep --> Class{"Confidential content<br/>surfaced?"}:::decision
+    Sweep --> Class{"Above-ceiling content<br/>surfaced?"}:::decision
     Class -->|Yes| Halt["Stop the sweep; flag and<br/>re-scope with the user"]:::halt
     Class -->|No| Select["Step 6 — Present candidates<br/>user selects"]:::process
     Select --> Snap["Step 7 — Write the snapshot<br/>facts, assumptions, unknowns,<br/>field coverage, dates"]:::process
@@ -191,9 +191,10 @@ pause to fix access. The user chooses.
 Run every confirmed search in one pass. Before any result enters the
 session, screen it:
 
-- **Data class.** Max `internal`. If a result surfaces confidential
-  content (customer detail, credentials, security configuration), stop
-  the sweep, flag it, and re-scope with the user.
+- **Data class.** Handling role `ceiling` for Copilot, from the
+  operator's classification binding. If a result surfaces content above
+  that ceiling, or credentials, customer detail, or security
+  configuration, stop the sweep, flag it, and re-scope with the user.
 - **Mail and chat get the strictest screen.** Keep work facts only. Cite by
   reference, never paste. No quotes of personal or off-topic content. No
   attributions to named people beyond what the user approved.
@@ -323,8 +324,8 @@ same in every case.
 
 ## Data boundary
 
-- Max data-class: internal. Confidential content halts the sweep, as in
-  Step 5.
+- Handling role: `ceiling` (Copilot), per the operator's binding.
+  Above-ceiling content halts the sweep, as in Step 5.
 - Read-only on every surface. A run that wrote anything, anywhere,
   including to memory, has failed regardless of output quality.
 - Sanctioned engines: **Copilot** (all surfaces, host context, Work IQ
@@ -372,6 +373,9 @@ Story with no runbook, and one Solution Epic), a run passes when:
 
 ## Changelog
 
+- **1.1** (2026-12-13) — Frontmatter `data-class` corrected to `public`
+  (it labels this repo copy); runtime screen restated as the `ceiling` role
+  from the operator's classification binding.
 - **1.0** (2026-12-12) — First build from `sp-context-harvest` 0.2 on
   operator instruction. Defaults: Smart caps at 10 items over 6 months,
   Deep at 25 over 12 months, refresh offered past 4 hours for fast

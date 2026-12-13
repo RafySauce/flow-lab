@@ -28,6 +28,8 @@ A specific cross-stage trace check — name the two stages, the artifact, and th
 
 ## Data boundary
 
-- **Max data-class this stage handles:** `<public | internal | confidential | restricted>`
-- **Sanctioned engines for this stage:** which tools may see this stage's content, per the employer's sanctioned-tool matrix.
+- **Handling role:** `<ceiling | publishable>` for input; output `<ceiling | publishable | inherits>`. Roles, never class names: the operator's classification binding maps them (`methodology/provenance-spec.md`, "Data-handling roles").
+- **Source risk:** how sensitive this stage's sources are relative to other stages, and which screen they get (e.g., "raw mail and chat: strictest screen").
+- **Sanctioned engines for this stage:** which tools may see this stage's content. `ceiling` is resolved per engine from the binding.
+- Anything `above-ceiling` halts that source: say so, never paste it, and ask the operator.
 - A handoff into this stage from an engine outside this boundary is invalid — stop and re-route.

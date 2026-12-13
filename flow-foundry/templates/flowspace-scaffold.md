@@ -32,7 +32,7 @@ owner: <accountable human>
 source: human+ai
 generated-by: flow-foundry
 generated-by-version: "1.0"
-data-class: <class of the most sensitive content the instance will hold>
+data-class: <class name from your scheme for the most sensitive content the instance will hold; public for a design copy in this repo>
 related: []
 ---
 
@@ -57,10 +57,10 @@ flowchart LR
 
 ## Stage table
 
-| # | Stage | Review intensity | Max data-class | Sanctioned engines | Layer-3 |
+| # | Stage | Review intensity | Handling role | Sanctioned engines | Layer-3 |
 |---|---|---|---|---|---|
-| 1 | <name> | heavy | internal | Rovo | <skill-id> |
-| 2 | <name> | light | internal | Copilot | inline |
+| 1 | <name> | heavy | ceiling | Rovo | <skill-id> |
+| 2 | <name> | light | ceiling | Copilot | inline |
 | … | | | | | |
 
 ## Workflow-wide requirements

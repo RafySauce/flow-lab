@@ -2,11 +2,11 @@
 id: governance-and-audit
 title: "Governance and Audit — The Gates"
 type: specification
-artifact-version: "1.3"
+artifact-version: "1.4"
 status: living
-truth-level: verified
+truth-level: to-review
 created: 2026-07-02
-updated: 2026-08-05
+updated: 2026-12-13
 source: human+ai
 data-class: public
 related: ["[[provenance-spec]]", "[[source-repo-protocol]]"]
@@ -28,11 +28,11 @@ The controls that make an AI-heavy pipeline defensible: what gets checked, by wh
 
 Before any content enters an AI tool or an ICP structure:
 
-1. Classify it (`data-class`: public / internal / confidential / restricted — or your employer's scheme).
-2. Check the classification against the **sanctioned-tool matrix** — a one-page, employer-policy-derived table of which data classes may enter which tools (Rovo, Copilot, each external system). Maintain yours internally; this repo deliberately does not guess at it.
-3. Stamp `data-class` in the artifact's frontmatter/page properties. Highest-classified content in the document sets the class.
+1. Classify it, using **your employer's scheme**. This repo does not know your classes and does not guess them.
+2. Check the class against your **sanctioned-tool matrix**: which classes may enter which tools (Rovo, Copilot, each external system). Together, the scheme and the matrix are your **classification binding** (`classification-binding-template.md` lists what it must answer). Keep it in your tenancy, and point the agent at it from the agent's own configuration (its instructions or knowledge), so every run finds it.
+3. Stamp `data-class` in the artifact's frontmatter/page properties with a class name from your scheme. Highest-classified content in the document sets the class.
 
-A stage's **Data boundary** field (stage-contract extension) re-applies this check per stage: what class may this stage's engine see? A handoff into a stage whose boundary excludes the receiving engine is invalid.
+A stage's **Data boundary** field (stage-contract extension) re-applies this check per stage, using the data-handling roles in `provenance-spec.md`: the stage declares `ceiling` (or `publishable`), and the binding says what that means for the stage's engine. Content `above-ceiling` halts that source. A handoff into a stage whose boundary excludes the receiving engine is invalid. With no binding found, the run takes the degrade path in `provenance-spec.md`.
 
 ## 3. Gate 2 — Foreign-material vetting
 
@@ -96,7 +96,7 @@ Quarterly (or before any formal review), run and record:
 
 1. **Structural re-validation** — re-run validation gate 1 against promoted flowspaces (`flow-foundry/foundry-spec.md` §6); report findings, never re-promote.
 2. **Gate sampling** — pick N recent `verified` artifacts; confirm each has review evidence (provenance rule 5).
-3. **Classification sampling** — pick N artifacts; confirm `data-class` matches content and no boundary was crossed. A grep for missing or invalid `data-class` frontmatter across the source-repo is a cheap starting list.
+3. **Classification sampling** — pick N artifacts; confirm `data-class` matches content under your binding and no boundary was crossed. A grep for missing or invalid `data-class` frontmatter across the source-repo is a cheap starting list.
 4. **Backlog hygiene** — starters stuck in backlogs older than a set age are re-triaged or dropped.
 5. **Decision-log synthesis** — read the quarter's entries; propose foundry/spec revisions from what they teach.
 
@@ -106,6 +106,7 @@ The audit pass produces one decision-log entry summarizing findings and actions.
 
 ## Changelog
 
+- **1.4** (2026-12-13) — Gate 1 made scheme-neutral: classes and the sanctioned-tool matrix come from the operator's classification binding, located through the agent's own configuration; stage boundaries use the data-handling roles. Rationale: `flow-foundry/decision-log/2026-12-13-data-class-neutrality.md`.
 - **1.3** (2026-08-05) — Added §5a "Pointer-section discipline": Changelog and
   Known-gaps sections are pointers, not archives — 1–3 sentences per entry,
   full rationale stays in the cited decision-log entry only. Added a §7

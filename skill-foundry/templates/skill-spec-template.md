@@ -21,7 +21,7 @@ owner: <accountable human>
 source: human+ai
 generated-by: skill-foundry
 generated-by-version: "1.0"
-data-class: <max class this skill may handle>
+data-class: public   # this repo; the skill's runtime limit is its handling role below
 related: []
 ---
 
@@ -69,8 +69,9 @@ say "not found" rather than fabricate.
 
 ## Data boundary
 
-- Max data-class: <…>
-- Sanctioned engines: <Rovo | Copilot | both>, per the employer matrix.
+- Handling role: <ceiling | publishable> (`methodology/provenance-spec.md`, "Data-handling roles"). Never a class name.
+- Sanctioned engines: <Rovo | Copilot | both>; `ceiling` resolves per engine from the operator's classification binding.
+- Anything above-ceiling halts that source and goes to the operator.
 
 ## What this skill is not
 

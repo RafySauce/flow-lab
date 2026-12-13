@@ -2,11 +2,11 @@
 id: provenance-spec
 title: "Provenance Spec — Canonical Artifact Schema (Work Edition)"
 type: specification
-artifact-version: "1.2"
+artifact-version: "1.3"
 status: living
-truth-level: verified
+truth-level: to-review
 created: 2026-07-02
-updated: 2026-07-16
+updated: 2026-12-13
 source: human+ai
 data-class: public
 related: ["[[icp-primer]]", "[[governance-and-audit]]"]
@@ -36,7 +36,7 @@ owner: <accountable human>
 source: human | human+ai | ai       # AI-involvement disclosure — see below
 generated-by: <agent/skill name>    # omit if hand-authored
 generated-by-version: "<version>"   # travels with generated-by
-data-class: public | internal | confidential | restricted
+data-class: <a class name from your scheme>   # in this repo: always public
 related: []                         # sibling document ids
 ---
 ```
@@ -74,7 +74,23 @@ In an instantiated source-repo and in this repo alike, these fields are literal 
 
 ### Governance
 
-- **`data-class`** — the classification of the *most sensitive content in the document*: `public | internal | confidential | restricted`. Adapt the enum to your employer's classification scheme — the field is mandatory either way. Checked at intake and at every stage's Data boundary (see `governance-and-audit.md`). Everything in this public repo is `public` by definition.
+- **`data-class`** — the classification of the *most sensitive content in the document*, written as a class name **from the operator's own scheme**. This repo does not define or assume a scheme: the names, their order, and which engines may hold each come from the operator's classification binding (see "Data-handling roles" below and `classification-binding-template.md`). The field is mandatory either way. Checked at intake and at every stage's Data boundary (see `governance-and-audit.md`).
+  - **In this repo the value is always `public`**, and here it is a publication label: "this copy is safe to sit in a public repository." It is not a claim about any employer's scheme.
+
+### Data-handling roles
+
+Stage contracts, HUBs, and skills never name a class. They declare a **role**, relative to the run's ceiling, and the operator's binding turns the role into real class names at run time.
+
+| Role | Means | Typical use |
+|---|---|---|
+| `publishable` | May leave the tenancy (this repo, a public page). | Design copies, sanitized exemplars, outputs meant for wide release. |
+| `ceiling` | Up to the highest class the operator's scheme sanctions for **this stage's engine**. The ceiling can differ per engine. | Most stages: they read and write work content. |
+| `above-ceiling` | Anything higher than that engine's ceiling. Never pasted or processed: the run halts that source, says so, and asks the operator. | The halt rule in every screen. |
+
+- A stage may also say `inherits` for its output: no new content is sourced, so the output carries the input's class (formatting and assembly stages).
+- A stage states *how risky its sources are* alongside its role (for example, "raw mail and chat: strictest screen"). That relative risk is method; the class names are not.
+- The PII and credential screens are not scheme-specific and stay in every contract as written.
+- **No binding found** (degrade path): the run says so, treats every source as `above-ceiling` until the operator confirms it sits within what their scheme sanctions for the engine, and records `scheme: not bound` in its packet or handoff header.
 
 ### Graph
 
@@ -117,12 +133,14 @@ Rules any validator (or reviewing human) must apply beyond the flat field list:
 3. `generated-by` and `generated-by-version` travel together.
 4. `truth-level: claimed` never pairs with `source: human`.
 5. `truth-level: verified` requires review evidence — a decision-log entry naming reviewer and date (see `governance-and-audit.md`). Verified without evidence is invalid.
-6. `data-class` above `public` is invalid **in this repository** — such content belongs in employer tenancy.
+6. `data-class` other than `public` is invalid **in this repository** — such content belongs in employer tenancy.
+7. Stage contracts, HUBs, and skills in this repository declare a data-handling role, never a class name from any scheme.
 
 ---
 
 ## Changelog
 
+- **1.3** (2026-12-13) — Made the spec neutral to classification schemes: `data-class` takes a name from the operator's scheme (always `public` in this repo, as a publication label); added Data-handling roles (`publishable`, `ceiling`, `above-ceiling`, `inherits`) and the no-binding degrade path; rule 6 reworded, rule 7 added. Rationale: `flow-foundry/decision-log/2026-12-13-data-class-neutrality.md`.
 - **1.2** (2026-07-16) — Aligned with the architecture correction (GitLab as sole source of truth, `source-repo-protocol.md` 2.0): removed the Confluence page-property/label mapping (frontmatter is always literal YAML) and the Confluence sign-off variant of review evidence (rule 5 — decision-log entry only). Schema fields unchanged.
 - **1.1** (2026-07-15) — Added `stage-context` to the Type enum and the Stage-context extension fields (`stage`, `review-intensity`), documenting the schema every instantiated flowspace's stage `CONTEXT.md` has been stamped with since the ai-refinement and documentarian builds — the spec had not yet caught up to house practice.
 - **1.0** (2026-07-02) — Initial work edition. Derived from the private homelab DNA spec v1.5: kept identity, lifecycle, provenance, and `related`; dropped Obsidian graph fields (`aliases`, entity `## Connections`), homelab classification (`domain`, `phase`, `systems`), and the `execution-tier` routing field; added `owner`, `data-class`, and the review-evidence rule.

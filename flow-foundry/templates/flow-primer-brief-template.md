@@ -9,7 +9,7 @@ created: YYYY-MM-DD
 updated: YYYY-MM-DD
 owner: <accountable human>
 source: <human | human+ai>
-data-class: <public | internal | confidential | restricted>
+data-class: <class name from your scheme; public in this repo>
 related: []
 ---
 
@@ -38,7 +38,7 @@ Best current guess at the stages, in order, one line each — name + what happen
 
 ## Data profile
 
-The classes of data each run touches, and any stage-specific boundaries you already know (e.g., "stage 2 handles customer names — internal engines only").
+How sensitive each stage's sources are, in data-handling roles (`publishable`, `ceiling`, `above-ceiling`; see `methodology/provenance-spec.md`), and any stage-specific boundaries you already know (e.g., "stage 2 reads raw mail: strictest screen, Copilot only"). Name roles, not your scheme's class names; the classification binding maps them at run time.
 
 ## Layer-3 inventory
 

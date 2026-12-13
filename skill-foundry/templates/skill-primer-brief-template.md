@@ -10,7 +10,7 @@ updated: YYYY-MM-DD
 owner: <accountable human>
 source: <human | human+ai>
 generated-by: <flow-foundry, if this brief comes from a Layer-3 gap; omit if hand-raised>
-data-class: <public | internal | confidential | restricted>
+data-class: <class name from your scheme; public in this repo>
 related: ["[[<flowspace-id>]] (if filed from a flowspace gap)"]
 ---
 
@@ -32,7 +32,7 @@ Best current understanding of how the skill should work: steps, quality bar, kno
 
 ## Inputs and data boundary
 
-What context/sources the skill needs (pages, boards, repos, documents). Max `data-class` it will handle. Which engine(s) it should run on — and note if that's a constraint with its reason (e.g., "must be Rovo: the invoking users work in Atlassian chat," or "this data class isn't sanctioned for Copilot per the employer matrix"). Both engines ground on the source-repo (Rovo via the GitLab connector), so repo access alone is never the constraint.
+What context/sources the skill needs (pages, boards, repos, documents). The data-handling role it works at (`ceiling` or `publishable`; see `methodology/provenance-spec.md`). Which engine(s) it should run on — and note if that's a constraint with its reason (e.g., "must be Rovo: the invoking users work in Atlassian chat," or "this content sits above Copilot's ceiling in our binding"). Both engines ground on the source-repo (Rovo via the GitLab connector), so repo access alone is never the constraint.
 
 ## Demand source
 
