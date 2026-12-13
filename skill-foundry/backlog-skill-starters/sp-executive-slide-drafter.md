@@ -2,11 +2,11 @@
 id: sp-executive-slide-drafter
 title: "Skill Primer Brief — Executive Slide Drafter"
 type: skill-primer-brief
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-08-06
-updated: 2026-08-06
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -78,7 +78,7 @@ defensible status call rather than a guessed one.
 Stage 2's gathered Jira/Confluence material; Stage 1's scope, audience, time
 period, and framing; the house `executive-slide-shape.md` content-shape
 reference (authored when `executive-slide-digest` is scaffolded, per that
-flow's Layer-3 inventory). Max `data-class: internal` (inherits Stage 2's
+flow's Layer-3 inventory). Handling role `ceiling` (inherits Stage 2's
 classification — work-item content, no new external source touched). Engine:
 Rovo, Copilot both — drafting from already-gathered material is not
 engine-specific the way live search is.

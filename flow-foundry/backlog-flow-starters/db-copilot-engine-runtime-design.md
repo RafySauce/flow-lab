@@ -2,9 +2,9 @@
 id: db-copilot-engine-runtime-design
 title: "Copilot Flow-Agent Runtime Design — Decision Brief"
 type: specification
-artifact-version: "1.0"
+artifact-version: "1.1"
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-13
 status: living
 truth-level: to-review
 owner: operator
@@ -112,7 +112,7 @@ a new environment.
   can switch it off. The profile holds only light-internal facts (role, team
   code, recurring Jira and Confluence areas, planning cadence, output and
   approval preferences). It never holds names of people, ticket content, or
-  anything confidential.
+  anything above Copilot memory's ceiling.
 - Agents can't write memory. Saving the profile is a user action, so setup
   produces short "remember" statements for the user to confirm.
 - A generated SharePoint copy adds an export step, and it can drift out of

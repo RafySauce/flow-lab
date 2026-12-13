@@ -4,11 +4,11 @@ title: "accomplishments-digest · Stage 03 — Gather — Confluence & Collabora
 type: stage-context
 stage: 3
 review-intensity: light
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: verified
 created: 2026-07-08
-updated: 2026-10-27
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -75,7 +75,7 @@ a one-line entry in the run's decision log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** `internal` (page content; may
+- **Handling role this stage works at:** `ceiling` (page content; may
   reference other people as co-authors or reviewers — do not expand scope to
   their individual performance, and do not quote review comments in ways
   that read as evaluating a colleague rather than the engineer's own work).

@@ -2,11 +2,11 @@
 id: session-continuation-handoff
 title: "Session-Continuation Handoff — Resuming AI Refinement in a Fresh Session"
 type: specification
-artifact-version: "1.2"
+artifact-version: "1.3"
 status: living
 truth-level: verified
 created: 2026-08-05
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -53,7 +53,7 @@ type: clipping            # records state; not itself reviewed work
 truth-level: claimed
 source: human+ai
 owner: <human driving the session>
-data-class: internal
+data-class: <the run's ceiling, as a class name from your scheme>
 ---
 
 # Handoff: ai-refinement — session continuation
@@ -115,12 +115,13 @@ date not yet elicited>
 - **The package names its human owner**, the person carrying it into the
   fresh session — delivery is to the user, never an automated session
   hand-off.
-- **Data-class stays internal**, matching the rest of the pipeline; the same
+- **Handling role stays `ceiling`**, matching the rest of the pipeline; the same
   screening that applied to the source material at intake still governs what
   can appear in this document.
 
 ## Changelog
 
+- **1.3** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.0** (2026-08-05) — Initial build, alongside the
   `session_budget_checkpoint` house amendment it serves as the handoff target
   for. Modeled structurally on `ai-refinement-handoff-contract.md` (frontmatter

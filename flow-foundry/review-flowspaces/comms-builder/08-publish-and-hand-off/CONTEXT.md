@@ -4,11 +4,11 @@ title: "comms-builder · Stage 08 — Publish & Hand Off"
 type: stage-context
 stage: 8
 review-intensity: heavy
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-11-07
-updated: 2026-11-07
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -69,7 +69,7 @@ added or changed after approval. One-line result in the run's decision log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** `internal`.
+- **Handling role this stage works at:** `ceiling`.
 - **Sanctioned engines for this stage:** Copilot produces; Rovo executes
   packets only.
 - A handoff into this stage from an engine outside this boundary is invalid —

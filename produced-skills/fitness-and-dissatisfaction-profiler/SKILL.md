@@ -20,11 +20,11 @@ description: >
 # --- provenance (house layer) ---
 id: fitness-and-dissatisfaction-profiler
 type: skill
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: verified
 created: 2026-08-01
-updated: 2026-08-01
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -241,7 +241,7 @@ bound Jira item set.
 
 ## Data boundary
 
-- **Max data-class:** `internal`
+- **Handling role:** `ceiling`
 - **Sanctioned engines:** Rovo, Copilot — per the employer matrix.
 - This is the most sensitive conversational surface in the flowspace. Elicitation
   routinely surfaces named individuals and inter-team friction. **Individual names
@@ -285,4 +285,5 @@ A human judges one output acceptable when:
 
 ## Changelog
 
+- **1.1** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.0** (2026-08-01) — Initial build from `sp-fitness-and-dissatisfaction-profiler`.

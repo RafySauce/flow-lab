@@ -4,11 +4,11 @@ title: "ai-refinement · Stage 04 — Field-by-Field Refinement"
 type: stage-context
 stage: 4
 review-intensity: light
-artifact-version: "1.10"
+artifact-version: "1.11"
 status: living
 truth-level: verified
 created: 2026-07-03
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -197,7 +197,7 @@ run's decision log.
 - [ ] In bulk mode, the due date traces to the parent's date, a user-supplied
       sheet column, or an explicit batch elicitation — never to a date the
       agent derived from prose
-- [ ] No PII or confidential data in any field
+- [ ] No PII or above-ceiling data in any field
 - [ ] Context-remaining marker was stated at stage exit, with the correct
       threshold advisory (or handoff, past 80%) attached if usage warranted it
 
@@ -212,10 +212,10 @@ run's decision log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** internal
+- **Handling role this stage works at:** `ceiling`
 - **Sanctioned engines for this stage:** Rovo, Copilot
-- Field values are `internal` classification; acceptance criteria may reference
-  internal systems — acceptable at `internal`.
+- Field values sit at the ceiling; acceptance criteria may reference
+  internal systems — acceptable at the ceiling.
 - No credentials, tokens, or PII in any field value.
 - A handoff into this stage from an engine outside this boundary is invalid —
   stop and re-route.

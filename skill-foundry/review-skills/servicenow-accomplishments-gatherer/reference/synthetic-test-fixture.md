@@ -2,11 +2,11 @@
 id: servicenow-accomplishments-gatherer-synthetic-fixture
 title: "Synthetic Test Fixture — ServiceNow Accomplishments Gatherer"
 type: reference
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -81,4 +81,4 @@ not appear in any form.
 **Halts and skips to also test:** (a) a stated expected count of 12 against
 this export's 13 rows halts; (b) removing the export and the live
 connection yields a declared skip, not an empty digest; (c) adding a row
-whose content is marked `confidential` halts the run.
+whose content is marked above the ceiling halts the run.

@@ -4,11 +4,11 @@ title: "statik-adoption · Stage 08 — Socialization & Rollout"
 type: stage-context
 stage: 8
 review-intensity: heavy
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: verified
 created: 2026-08-01
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -152,7 +152,7 @@ decision log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** `internal`
+- **Handling role this stage works at:** `ceiling`
 - **Sanctioned engines for this stage:** Rovo, Copilot — per the employer
   sanctioned-tool matrix.
 - The objection register carries candid statements from named *groups* and

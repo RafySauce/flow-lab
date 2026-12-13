@@ -4,11 +4,11 @@ title: "statik-adoption · Stage 02 — Sources of Dissatisfaction"
 type: stage-context
 stage: 2
 review-intensity: heavy
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: verified
 created: 2026-08-01
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -129,7 +129,7 @@ axis. Running this check leaves a one-line result in the run's decision log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** `internal`
+- **Handling role this stage works at:** `ceiling`
 - **Sanctioned engines for this stage:** Rovo, Copilot — per the employer
   sanctioned-tool matrix.
 - This is the flow's most sensitive conversational surface. Elicited statements

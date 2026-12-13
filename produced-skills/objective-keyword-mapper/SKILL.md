@@ -19,11 +19,11 @@ description: >
 # --- provenance (house layer) ---
 id: objective-keyword-mapper
 type: skill
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: verified
 created: 2026-07-28
-updated: 2026-08-01
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -188,9 +188,9 @@ it silently in either direction.
 
 ## Data boundary
 
-- **Max data-class: internal** for the item set — **but the dictionary itself
-  may be higher.** Objective-area statements are often `internal` or
-  `confidential` strategy content.
+- **Handling role: `ceiling`** for the item set — **but the dictionary itself
+  may be higher.** Objective-area statements are often
+  strategy content that sits above the item set's class.
 - **Confirm the dictionary's own `data-class` at instantiation and route this
   skill to engines sanctioned for *that* class**, not merely for the
   portfolio's. This is a real constraint and the main reason this skill's
@@ -249,4 +249,5 @@ plausible.
 
 ## Changelog
 
+- **1.1** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.0** (2026-07-28) — Initial build from `sp-objective-keyword-mapper`.

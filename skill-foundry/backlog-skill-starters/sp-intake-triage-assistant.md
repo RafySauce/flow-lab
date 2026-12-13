@@ -2,11 +2,11 @@
 id: sp-intake-triage-assistant
 title: "Skill Primer Brief — Intake Triage Assistant"
 type: skill-primer-brief
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: dead
 truth-level: to-review
 created: 2026-07-02
-updated: 2026-07-07
+updated: 2026-12-13
 owner: operator
 source: human+ai
 data-class: public
@@ -36,7 +36,7 @@ Assist the triage front door shared by both foundries: classify an incoming star
 
 ## Inputs and data boundary
 
-Reads backlog folders and, for foreign material, external sources. Max data-class: internal. Engine: **Rovo agent** when backlogs live in Confluence (native), Copilot adapter for the source-repo side.
+Reads backlog folders and, for foreign material, external sources. Handling role: ceiling. Engine: **Rovo agent** when backlogs live in Confluence (native), Copilot adapter for the source-repo side.
 
 ## Demand source
 

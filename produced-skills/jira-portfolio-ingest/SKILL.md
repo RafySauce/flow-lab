@@ -23,11 +23,11 @@ description: >
 # --- provenance (house layer) ---
 id: jira-portfolio-ingest
 type: skill
-artifact-version: "1.2"
+artifact-version: "1.3"
 status: living
 truth-level: verified
 created: 2026-07-28
-updated: 2026-08-01
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -143,10 +143,10 @@ flowchart LR
    higher-risk carrier: every column comes along, and comments and custom
    fields routinely carry personal names, customer references, hostnames, and
    occasionally credentials pasted into a ticket by someone in a hurry.
-   Content above the instance's sanctioned ceiling (`internal` by default)
+   Content above the instance's sanctioned ceiling (set by the operator's classification binding)
    **halts the run.** It is not redacted and carried forward — redaction at
    portfolio volume is not reliably verifiable. Assignee names are expected and
-   permitted at `internal`.
+   permitted at the ceiling.
 5. **Confirm the item count** against the operator's stated expectation. A
    mismatch halts: it means the scope, the filter, or the parse is wrong, and
    every count in Stage 02 would be wrong with it.
@@ -243,12 +243,12 @@ silently. A halt is a valid, complete output of this skill.
 
 ## Data boundary
 
-- **Max data-class: internal.** This skill is the flow's classification gate —
+- **Handling role: `ceiling`.** This skill is the flow's classification gate —
   it screens before anything else touches the data, and content above the
   instance's sanctioned ceiling halts the run rather than being redacted and
   carried forward.
 - Assignee names enter the cycle here and persist through Stage 06. They are
-  permitted at `internal` and are the flow's only sustained personal-data
+  permitted at the ceiling and are the flow's only sustained personal-data
   surface.
 - Real portfolio content never enters this public design repo — instance data
   lives in employer tenancy per `methodology/source-repo-protocol.md`.
@@ -328,6 +328,7 @@ downstream.
 
 ## Changelog
 
+- **1.3** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.2** (2026-08-01) — Field-completion denominator redesigned: now the
   count of `export-and-field-requirements.md` §2's canonical fields resolved
   in this cycle's field map, not the source's raw column count. Closes the

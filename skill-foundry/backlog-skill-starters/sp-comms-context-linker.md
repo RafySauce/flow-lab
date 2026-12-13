@@ -2,11 +2,11 @@
 id: sp-comms-context-linker
 title: "Skill Primer Brief — Comms Context Linker"
 type: skill-primer-brief
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-11-07
-updated: 2026-11-07
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -53,8 +53,8 @@ email.
 
 ## Inputs and data boundary
 
-Record numbers from the framing brief. Reads up to `confidential` (security
-and incident records); outputs at most `internal`. Engine: Copilot,
+Record numbers from the framing brief. Reads at the read engine's ceiling (security
+and incident records, which may sit above the output ceiling); outputs at the ceiling at most. Engine: Copilot,
 read-only — the operator runs this flow entirely in Copilot.
 
 ## Demand source

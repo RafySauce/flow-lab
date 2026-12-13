@@ -13,11 +13,11 @@ description: >
 # --- provenance (house layer) ---
 id: confluence-page-commit
 type: skill
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: verified
 created: 2026-07-15
-updated: 2026-10-28
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -122,7 +122,7 @@ response, never assumed.
 
 ## Data boundary
 
-- Max data-class: internal. Page URLs and links are internal — shareable
+- Handling role: ceiling. Page URLs and links are internal — shareable
   within the organization. API credentials are the platform's concern,
   never present in flowspace artifacts.
 - Sanctioned engines: **Rovo** — native Atlassian actions; content stays in
@@ -166,5 +166,6 @@ On a test space, a run is acceptable when:
 
 ## Changelog
 
+- **1.2** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.1** (2026-10-21) — Applies the provenance label `<flow>-flow-v<version>` on create and update, shown in the preview with its meaning, mirroring `jira-commit`'s `refine-ai-flow-v<version>`. Citation fix: handoff boundary now points to `source-repo-protocol.md` §4 and the commit packet. `truth-level` back to `to-review`; gate re-run owed.
 - **1.0** (2026-07-15) — Initial build from `sp-confluence-page-commit`.

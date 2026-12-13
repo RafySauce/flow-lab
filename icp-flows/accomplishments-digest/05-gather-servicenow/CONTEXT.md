@@ -4,11 +4,11 @@ title: "accomplishments-digest · Stage 05 — Gather — ServiceNow"
 type: stage-context
 stage: 5
 review-intensity: light
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: verified
 created: 2026-10-27
-updated: 2026-10-28
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -99,16 +99,16 @@ recorded as a one-line entry in the run's decision log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** `internal`. Incident records
+- **Handling role this stage works at:** `ceiling`. Incident records
   routinely carry customer references and hostnames, which is why only
   structured fields are read and sensitive short descriptions are cited by
-  number only. If a record surfaces `confidential` or `restricted` content,
+  number only. If a record surfaces above-ceiling content,
   halt and re-scope. Assignment groups and other people's names appear only as
   context. **No peer comparison:** never compare the engineer's volume
   with a colleague's or with a team average.
 - **Sanctioned engines for this stage:** whichever engine the employer's
   sanctioned-tool matrix allows to read ServiceNow, decided at runtime by the
-  Stage 1 capability probe. Export mode works on any engine sanctioned for
-  `internal`. **Read-only always:** no ITSM action is ever taken.
+  Stage 1 capability probe. Export mode works on any engine whose ceiling
+  covers this content. **Read-only always:** no ITSM action is ever taken.
 - A handoff into this stage from an engine outside this boundary is invalid —
   stop and re-route.

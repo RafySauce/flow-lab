@@ -21,11 +21,11 @@ description: >
 # --- provenance (house layer) ---
 id: workflow-modeler
 type: skill
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: verified
 created: 2026-08-01
-updated: 2026-08-01
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -218,7 +218,7 @@ queues); and the delivery team's own account, which is **required**.
 
 ## Data boundary
 
-- **Max data-class:** `internal`
+- **Handling role:** `ceiling`
 - **Sanctioned engines:** Rovo, Copilot — per the employer matrix.
 - Workflow modelling makes organisational handoffs visible, which makes it easy to
   slide into naming teams and individuals as bottlenecks. **States are named for
@@ -265,4 +265,5 @@ A human judges one output acceptable when:
 
 ## Changelog
 
+- **1.1** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.0** (2026-08-01) — Initial build from `sp-workflow-modeler`.

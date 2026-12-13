@@ -2,11 +2,11 @@
 id: sp-accomplishments-correlator
 title: "Skill Primer Brief — Accomplishments Correlator"
 type: skill-primer-brief
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -56,8 +56,8 @@ engineer's own.
 
 - **Inputs:** the Stage 1 framing brief, plus whichever of the four digests
   ran, including declared skips.
-- **Max data-class:** `internal`. No external queries.
-- **Engine:** any engine sanctioned for `internal`.
+- **Handling role:** `ceiling`. No external queries.
+- **Engine:** any engine whose ceiling covers this content.
 
 ## Demand source
 

@@ -13,11 +13,11 @@ description: >
 # --- provenance (house layer) ---
 id: doc-standards-validator
 type: skill
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: verified
 created: 2026-07-15
-updated: 2026-08-01
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -115,7 +115,7 @@ the operator).
 
 ## Data boundary
 
-- Max data-class: internal. Validation reads the draft and the two
+- Handling role: ceiling. Validation reads the draft and the two
   reference specs; it introduces no new content and touches no platform.
 - Sanctioned engines: **Rovo or Copilot** — pure read-and-report against
   written specs.
@@ -150,4 +150,5 @@ from a doctored enumeration list), a run is acceptable when:
 
 ## Changelog
 
+- **1.1** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.0** (2026-07-15) — Initial build from `sp-doc-standards-validator`.

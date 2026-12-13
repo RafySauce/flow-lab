@@ -4,11 +4,11 @@ title: "executive-slide-digest · Stage 02 — Gather"
 type: stage-context
 stage: 2
 review-intensity: light
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-08-06
-updated: 2026-08-06
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -67,7 +67,7 @@ one-line entry in the run's decision log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** `internal` (work-item content; may
+- **Handling role this stage works at:** `ceiling` (work-item content; may
   include other contributors' names incidentally — do not expand scope to
   their individual performance).
 - **Sanctioned engines for this stage:** Rovo, per the employer's matrix, for

@@ -2,11 +2,11 @@
 id: accomplishments-digest
 title: "Accomplishments Digest — Multi-Source Performance-Review Prep"
 type: flowspace
-artifact-version: "2.2"
+artifact-version: "2.3"
 status: living
 truth-level: verified
 created: 2026-07-08
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -68,15 +68,15 @@ flowchart LR
 
 ## Stage table
 
-- **Stage 1: Frame.** Review intensity: heavy. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: inline — human judgment + capability probe, no skill.
-- **Stage 2: Gather — Jira.** Review intensity: light. Max data-class: internal. Sanctioned engines: Rovo (Copilot if sanctioned). Layer-3: `jira-accomplishments-gatherer` (verified — 1.1, `produced-skills/`).
-- **Stage 3: Gather — Confluence & Collaboration.** Review intensity: light. Max data-class: internal. Sanctioned engines: Rovo (Copilot if sanctioned). Layer-3: `confluence-contribution-gatherer` (verified — 1.1, `produced-skills/`).
-- **Stage 4: Gather — Microsoft 365.** Review intensity: light. Max data-class: internal (after screen). Sanctioned engines: runtime — any engine sanctioned for Graph. Layer-3: `m365-accomplishments-gatherer` (1.0, to-review, `skill-foundry/review-skills/`).
-- **Stage 5: Gather — ServiceNow.** Review intensity: light. Max data-class: internal. Sanctioned engines: runtime — any engine sanctioned for ServiceNow; export mode on any. Layer-3: `servicenow-accomplishments-gatherer` (1.0, to-review, `skill-foundry/review-skills/`).
-- **Stage 6: Correlate.** Review intensity: heavy. Max data-class: internal. Sanctioned engines: any sanctioned for internal. Layer-3: `accomplishments-correlator` (1.0, to-review, `skill-foundry/review-skills/`).
-- **Stage 7: Draft.** Review intensity: light. Max data-class: internal. Sanctioned engines: any sanctioned for internal. Layer-3: `accomplishments-drafter` (verified — 2.0, `produced-skills/`).
-- **Stage 8: Align & Publish.** Review intensity: heavy. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: inline — human judgment, no skill.
-- **Stage 9: Word Output (optional).** Review intensity: light. Max data-class: internal. Sanctioned engines: runtime — any that can produce `.docx`. Layer-3: `accomplishments-docx-stylizer` (verified — 2.0, `produced-skills/`).
+- **Stage 1: Frame.** Review intensity: heavy. Handling role: ceiling. Sanctioned engines: Rovo, Copilot. Layer-3: inline — human judgment + capability probe, no skill.
+- **Stage 2: Gather — Jira.** Review intensity: light. Handling role: ceiling. Sanctioned engines: Rovo (Copilot if sanctioned). Layer-3: `jira-accomplishments-gatherer` (verified — 1.2, `produced-skills/`).
+- **Stage 3: Gather — Confluence & Collaboration.** Review intensity: light. Handling role: ceiling. Sanctioned engines: Rovo (Copilot if sanctioned). Layer-3: `confluence-contribution-gatherer` (verified — 1.2, `produced-skills/`).
+- **Stage 4: Gather — Microsoft 365.** Review intensity: light. Handling role: ceiling (after screen). Sanctioned engines: runtime — any engine sanctioned for Graph. Layer-3: `m365-accomplishments-gatherer` (1.0, to-review, `skill-foundry/review-skills/`).
+- **Stage 5: Gather — ServiceNow.** Review intensity: light. Handling role: ceiling. Sanctioned engines: runtime — any engine sanctioned for ServiceNow; export mode on any. Layer-3: `servicenow-accomplishments-gatherer` (1.0, to-review, `skill-foundry/review-skills/`).
+- **Stage 6: Correlate.** Review intensity: heavy. Handling role: ceiling. Sanctioned engines: any whose ceiling covers it. Layer-3: `accomplishments-correlator` (1.0, to-review, `skill-foundry/review-skills/`).
+- **Stage 7: Draft.** Review intensity: light. Handling role: ceiling. Sanctioned engines: any whose ceiling covers it. Layer-3: `accomplishments-drafter` (verified — 2.1, `produced-skills/`).
+- **Stage 8: Align & Publish.** Review intensity: heavy. Handling role: ceiling. Sanctioned engines: Rovo, Copilot. Layer-3: inline — human judgment, no skill.
+- **Stage 9: Word Output (optional).** Review intensity: light. Handling role: ceiling. Sanctioned engines: runtime — any that can produce `.docx`. Layer-3: `accomplishments-docx-stylizer` (verified — 2.1, `produced-skills/`).
 
 **Engine selection is at runtime (2.0).** No single engine carries the whole
 run. Stage 1 probes what the running engine can reach, and each gather stage
@@ -102,7 +102,7 @@ retrieved.
   one. A missing filter stops the run so Stage 1 can be re-run. Set: Stage
   1. Checked: Stages 2 to 5, Stage 7 (mechanically), Stage 8 (human read),
   Stage 9.
-- **WR-03 Data class and screen.** Internal at most after screening. Mail
+- **WR-03 Data class and screen.** At the engine's ceiling at most (per the operator's classification binding) after screening. Mail
   and chat get the strictest screen, and anything above internal halts the
   run for re-scoping. Never a whole-mailbox sweep. Applies: Stages 4 and 5.
 - **WR-04 Other people.** Colleagues appear only as context (thankers,

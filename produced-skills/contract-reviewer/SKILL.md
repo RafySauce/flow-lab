@@ -12,11 +12,11 @@ description: >
 # --- provenance (house layer) ---
 id: contract-reviewer
 type: skill
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: verified
 created: 2026-07-07
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -120,7 +120,7 @@ guess what it might have meant or invent a plausible target.
 
 ## Data boundary
 
-- Max data-class: internal.
+- Handling role: ceiling.
 - Sanctioned engines: **Copilot** (custom agent grounded on the source-repo, or on
   a static document copy while it cannot reach it) — primary, since flowspace
   contracts live in the source-repo where this skill's users work. A Rovo (Confluence-native) surface is deferred as
@@ -154,5 +154,6 @@ deliberately weak field of each of the six kinds:
 
 ## Changelog
 
+- **1.2** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.1** (2026-12-12) — Step 3a checks the HUB's WR list and Runtime block (audit H4). Content change, so `to-review` until the gate is re-run.
 - **1.0** (2026-07-07) — Initial build from `sp-contract-reviewer`.

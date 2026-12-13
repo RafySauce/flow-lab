@@ -4,11 +4,11 @@ title: "executive-slide-digest · Stage 01 — Frame"
 type: stage-context
 stage: 1
 review-intensity: heavy
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-08-06
-updated: 2026-08-06
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -66,7 +66,7 @@ decision log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** `internal` (the manager's own
+- **Handling role this stage works at:** `ceiling` (the manager's own
   framing; may reference sensitive asks or decisions).
 - **Sanctioned engines for this stage:** per the employer's sanctioned-tool
   matrix — Rovo or Copilot, whichever the manager is using; no data leaves

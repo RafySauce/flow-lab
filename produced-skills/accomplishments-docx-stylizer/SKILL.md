@@ -11,11 +11,11 @@ description: >
 # --- provenance (house layer) ---
 id: accomplishments-docx-stylizer
 type: skill
-artifact-version: "2.0"
+artifact-version: "2.1"
 status: living
 truth-level: verified
 created: 2026-07-14
-updated: 2026-10-27
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -153,9 +153,9 @@ approved document.
 
 ## Data boundary
 
-- Max data-class: `internal` (inherits the Stage 8 document's classification;
+- Handling role: `ceiling` (inherits the Stage 8 document's classification;
   pure formatting, no new content sourced).
-- Sanctioned engines: any engine sanctioned for `internal` content that can
+- Sanctioned engines: any engine whose ceiling covers this content that can
   write a `.docx`, decided at runtime by step 1. Not locked to Copilot. An
   engine outside the employer's sanctioned set must not receive the document.
 
@@ -199,6 +199,7 @@ A single run of this skill is acceptable when:
 
 ## Changelog
 
+- **2.1** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **2.0** (2026-10-27) — Revision for `accomplishments-digest` 2.0, Stage 9,
   from `sp-accomplishments-docx-stylizer-revision`. Input is now Stage 8's
   published document (was the finisher's enriched content set); flagged-addition

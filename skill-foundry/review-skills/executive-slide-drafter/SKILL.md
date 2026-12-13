@@ -17,11 +17,11 @@ description: >
 # --- provenance (house layer) ---
 id: executive-slide-drafter
 type: skill
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-08-06
-updated: 2026-08-06
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -129,9 +129,9 @@ inputs state; this skill performs no external query of its own.
 
 ## Data boundary
 
-- Max data-class: internal (inherits the classification of its two inputs;
+- Handling role: ceiling (inherits the classification of its two inputs;
   does not independently query Jira or Confluence).
-- Sanctioned engines: Rovo or Copilot, either is fine for `internal` content
+- Sanctioned engines: Rovo or Copilot, either is fine within its ceiling
   — this stage is pure synthesis, so no Atlassian-native-access constraint
   applies the way it does for Stage 2's native search.
 
@@ -168,4 +168,5 @@ A single output of this skill is acceptable when:
 
 ## Changelog
 
+- **1.1** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.0** (2026-08-06) — Initial build from `sp-executive-slide-drafter`.

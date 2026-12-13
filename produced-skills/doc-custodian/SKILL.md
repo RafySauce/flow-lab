@@ -13,11 +13,11 @@ description: >
 # --- provenance (house layer) ---
 id: doc-custodian
 type: skill
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: verified
 created: 2026-07-15
-updated: 2026-08-01
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -126,7 +126,7 @@ confirmations recorded.
 
 ## Data boundary
 
-- Max data-class: internal. Archive actions move content within the tenant;
+- Handling role: ceiling. Archive actions move content within the tenant;
   nothing leaves the platform, and nothing is destroyed.
 - Sanctioned engines: **Rovo** — registry rows, page properties, and
   archive actions are all Atlassian-side writes, so this skill is Rovo-only.
@@ -163,4 +163,5 @@ archive line declined), a run is acceptable when:
 
 ## Changelog
 
+- **1.1** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.0** (2026-07-15) — Initial build from `sp-doc-custodian`.

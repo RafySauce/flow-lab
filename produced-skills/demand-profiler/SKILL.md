@@ -20,11 +20,11 @@ description: >
 # --- provenance (house layer) ---
 id: demand-profiler
 type: skill
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: verified
 created: 2026-08-01
-updated: 2026-08-01
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -223,7 +223,7 @@ criteria and external dissatisfaction sets; the mode declaration.
 
 ## Data boundary
 
-- **Max data-class:** `internal`
+- **Handling role:** `ceiling`
 - **Sanctioned engines:** Rovo, Copilot — per the employer matrix.
 - Clustering reads summary and description text carrying customer references and
   hostnames. Cluster labels are abstractions and never quote them.
@@ -271,4 +271,5 @@ A human judges one output acceptable when:
 
 ## Changelog
 
+- **1.1** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.0** (2026-08-01) — Initial build from `sp-demand-profiler`.

@@ -4,11 +4,11 @@ title: "documentarian · Stage 05 — Standards Validation"
 type: stage-context
 stage: 5
 review-intensity: light
-artifact-version: "1.2"
+artifact-version: "1.3"
 status: living
 truth-level: verified
 created: 2026-07-15
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -113,7 +113,7 @@ run's decision log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** internal
+- **Handling role this stage works at:** `ceiling`
 - **Sanctioned engines for this stage:** Rovo, Copilot
 - Validation reads the draft and the two reference specs; it introduces no
   new content and touches no platform.

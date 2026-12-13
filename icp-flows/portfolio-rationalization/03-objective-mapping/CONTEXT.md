@@ -4,11 +4,11 @@ title: "portfolio-rationalization · Stage 03 — Objective Mapping"
 type: stage-context
 stage: 3
 review-intensity: heavy
-artifact-version: "1.2"
+artifact-version: "1.3"
 status: living
 truth-level: verified
 created: 2026-07-28
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -204,11 +204,11 @@ judgment call.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** internal
+- **Handling role this stage works at:** `ceiling`
 - **Sanctioned engines for this stage:** Rovo, Copilot
 - The objective dictionary itself may carry a higher classification than the
-  portfolio data — objective-area statements are often `internal` or
-  `confidential` strategy content. Confirm the dictionary's own `data-class` at
+  portfolio data — objective-area statements are often
+  strategy content that sits above the item set's class. Confirm the dictionary's own `data-class` at
   instantiation and route this stage to engines sanctioned for **that** class,
   not merely for the item set's class.
 - The dictionary lives in the instance, never in this public repo

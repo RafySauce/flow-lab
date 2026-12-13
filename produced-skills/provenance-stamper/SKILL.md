@@ -13,11 +13,11 @@ description: >
 # --- provenance (house layer) ---
 id: provenance-stamper
 type: skill
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: verified
 created: 2026-07-07
-updated: 2026-10-28
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -119,7 +119,7 @@ stamp is worse than an unstamped field because it looks done.
 
 ## Data boundary
 
-- Max data-class: internal (it reads document bodies far enough to infer
+- Handling role: ceiling (it reads document bodies far enough to infer
   `type`, which may expose internal content in the process).
 - Sanctioned engines: **Copilot** (prompt file, for the source-repo and this
   public repo), per the employer matrix. Rovo has no role here: frontmatter is
@@ -156,5 +156,6 @@ A single run's output is acceptable when:
 
 ## Changelog
 
+- **1.2** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.1** (2026-10-21) — Step 3 drops the Confluence page-property/label mapping (retired; frontmatter is always literal YAML, `methodology/source-repo-protocol.md` §1). Engines narrowed to Copilot: Rovo's "page-properties side" had no mapping left; Rovo's version-label stamp lives in `confluence-page-commit` 1.1.
 - **1.0** (2026-07-07) — Initial build from `sp-provenance-stamper`.

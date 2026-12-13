@@ -20,11 +20,11 @@ description: >
 # --- provenance (house layer) ---
 id: accomplishments-drafter
 type: skill
-artifact-version: "2.0"
+artifact-version: "2.1"
 status: living
 truth-level: verified
 created: 2026-07-14
-updated: 2026-10-27
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -194,9 +194,9 @@ confirmation is the engineer's, not this skill's to second-guess.
 
 ## Data boundary
 
-- Max data-class: internal (inherits the classification of its two inputs;
+- Handling role: ceiling (inherits the classification of its two inputs;
   does not independently query any external system).
-- Sanctioned engines: any engine sanctioned for `internal` content (Rovo or
+- Sanctioned engines: any engine whose ceiling covers this content (Rovo or
   Copilot) — this stage is pure synthesis, so no system-access constraint
   applies the way it does for the gatherer skills.
 
@@ -244,6 +244,7 @@ A single output of this skill is acceptable when:
 
 ## Changelog
 
+- **2.1** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **2.0** (2026-10-27) — Revision demanded by `accomplishments-digest` 2.0,
   Stage 7. Input changes from the Jira and Confluence digests to Stage 6's
   confirmed correlation map (one group, one bullet; dropped groups never

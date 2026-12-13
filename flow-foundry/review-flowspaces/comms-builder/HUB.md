@@ -2,11 +2,11 @@
 id: comms-builder
 title: "Comms Builder — Stakeholder Communications from Ask to Ready-to-Send Pack"
 type: flowspace
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-11-07
-updated: 2026-11-07
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -65,10 +65,10 @@ flowchart LR
 
 ## Stage table
 
-| # | Stage | Review intensity | Max data-class | Sanctioned engines | Layer-3 |
+| # | Stage | Review intensity | Handling role | Sanctioned engines | Layer-3 |
 |---|---|---|---|---|---|
 | 1 | Frame & Triage | heavy | internal | Copilot | inline — human judgment, lane and type proposal per `reference/comms-types-and-lanes.md` |
-| 2 | Link Source Records | light | confidential (read) / internal (output) | Copilot | TBD — brief filed (`sp-comms-context-linker`) |
+| 2 | Link Source Records | light | ceiling (read engine) / ceiling (output) | Copilot | TBD — brief filed (`sp-comms-context-linker`) |
 | 3 | Audience Design | heavy | internal | Copilot | TBD — brief filed (`sp-audience-mapper`) |
 | 4 | Comms Plan & Timeline | light | internal | Copilot | TBD — brief filed (`sp-comms-plan-builder`) |
 | 5 | Draft Messages | light | internal | Copilot | TBD — brief filed (`sp-comms-drafter`) |

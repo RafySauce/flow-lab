@@ -2,11 +2,11 @@
 id: sp-deck-stylizer
 title: "Skill Primer Brief — Deck Stylizer"
 type: skill-primer-brief
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-11-07
-updated: 2026-11-07
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -54,7 +54,7 @@ editing one config, not a skill.
 ## Inputs and data boundary
 
 Approved deck content (Markdown outline), binding config, optional `.pptx`
-template. Max `internal`. Engine: Copilot.
+template. Handling role `ceiling`. Engine: Copilot.
 
 ## Demand source
 

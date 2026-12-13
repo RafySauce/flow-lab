@@ -19,11 +19,11 @@ description: >
 # --- provenance (house layer) ---
 id: value-decomposition
 type: skill
-artifact-version: "1.2"
+artifact-version: "1.3"
 status: living
 truth-level: verified
 created: 2026-07-15
-updated: 2026-08-01
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -188,7 +188,7 @@ fails.
 
 ## Data boundary
 
-- Max data-class: internal (parent field values and proposed child content),
+- Handling role: ceiling (parent field values and proposed child content),
   matching the rest of the `ai-refinement` pipeline.
 - Sanctioned engines: Rovo and Copilot, per the employer matrix.
 
@@ -254,6 +254,7 @@ A single output of this skill is acceptable when:
 
 ## Changelog
 
+- **1.3** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.2** (2026-08-01) — Boundary cross-reference added ("Not the process
   decomposer") for the new sibling `process-decomposition`
   (`skill-foundry/review-skills/process-decomposition/`, `to-review`,

@@ -4,11 +4,11 @@ title: "portfolio-rationalization · Stage 03P — Current State Analysis (Pivot
 type: stage-context
 stage: "3p"
 review-intensity: heavy
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: verified
 created: 2026-07-29
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -164,7 +164,7 @@ check leaves a one-line result in the cycle's decision log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** internal
+- **Handling role this stage works at:** `ceiling`
 - **Sanctioned engines for this stage:** Rovo, Copilot
 - This stage classifies strictly less than Stage 03 does, since no
   dictionary of any kind — operator-authored or inferred — is in scope

@@ -4,11 +4,11 @@ title: "accomplishments-digest · Stage 02 — Gather — Jira"
 type: stage-context
 stage: 2
 review-intensity: light
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: verified
 created: 2026-07-08
-updated: 2026-10-27
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -72,7 +72,7 @@ one-line entry in the run's decision log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** `internal` (project/ticket content;
+- **Handling role this stage works at:** `ceiling` (project/ticket content;
   may include other engineers' names as collaborators — do not expand scope
   to their individual performance).
 - **Sanctioned engines for this stage:** Rovo, if the employer's matrix

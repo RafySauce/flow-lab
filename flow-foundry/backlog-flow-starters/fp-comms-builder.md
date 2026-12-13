@@ -2,11 +2,11 @@
 id: fp-comms-builder
 title: "Flow Primer Brief — Comms Builder"
 type: flow-primer-brief
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-11-07
-updated: 2026-11-07
+updated: 2026-12-13
 owner: operator
 source: human+ai
 data-class: public
@@ -74,13 +74,13 @@ teams, and (c) projects with many different stakeholders. The user decides.
 
 Work-item and change-record content (summaries, windows, affected services,
 impact statements), audience descriptions by role or group, and the user's
-own framing. The instance runs at `data-class: internal`. Two boundaries:
+own framing. The instance runs at the `ceiling` role. Two boundaries:
 
 - **Response plans (CVE, incident).** Comms carry impact, timing, and the
   actions people must take. Exploit details, configurations, IP addresses,
   and control descriptions never enter a draft; they stay in the security
-  record and are linked by number only. Stage 2 may *read* records at
-  `confidential`; nothing above `internal` leaves Stage 2.
+  record and are linked by number only. Stage 2 may *read* records at its read engine's
+  ceiling, which may sit above the output ceiling; nothing above the ceiling leaves Stage 2.
 - **Audiences are groups and roles, never named individuals.** Distribution
   lists and team names are fine; people's names are not carried into plans
   or drafts unless the user adds them at Stage 7.
@@ -128,8 +128,8 @@ Outlook drafts are created by the user. The flow sends nothing.
 4. **Source-repo mapping:** above.
 5. **Review intensity:** heavy at 1, 3, 7, 8; light at 2, 4, 5, 6. Stage 3 is
    heavy because who gets told what is the flow's central judgment.
-6. **Data boundary:** `internal` everywhere except Stage 2 reads up to
-   `confidential`. Engine: Copilot for every stage; Rovo only as the executor
+6. **Data boundary:** `ceiling` everywhere; Stage 2 reads at the read
+   engine's ceiling, which may sit above the output ceiling. Engine: Copilot for every stage; Rovo only as the executor
    of Stage 8's packets.
 7. **Layer-3 status:** above.
 8. **Intake path:** clean design from this backfilled brief.

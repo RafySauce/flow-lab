@@ -4,11 +4,11 @@ title: "portfolio-rationalization · Stage 05 — Recommendation & Disposition P
 type: stage-context
 stage: 5
 review-intensity: light
-artifact-version: "1.2"
+artifact-version: "1.3"
 status: living
 truth-level: verified
 created: 2026-07-28
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -162,7 +162,7 @@ in the cycle's decision log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** internal
+- **Handling role this stage works at:** `ceiling`
 - **Sanctioned engines for this stage:** Rovo, Copilot
 - Packets pair assignee names with recommendations about their work. That
   combination is more sensitive than either part alone — treat the outreach

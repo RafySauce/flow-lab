@@ -4,11 +4,11 @@ title: "portfolio-rationalization · Stage 01 — Intake & Source Binding"
 type: stage-context
 stage: 1
 review-intensity: heavy
-artifact-version: "1.3"
+artifact-version: "1.4"
 status: living
 truth-level: verified
 created: 2026-07-28
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -71,9 +71,9 @@ related:
    the higher-risk carrier: every column comes along, and comments and custom
    fields routinely carry personal names, customer references, hostnames, and
    occasionally credentials. Content above the instance's sanctioned ceiling
-   (`internal` by default) **halts the run** — it is not redacted and carried
+   (set by the operator's classification binding) **halts the run** — it is not redacted and carried
    forward, because redaction at portfolio volume is not reliably verifiable.
-   Assignee names are expected and permitted at `internal`.
+   Assignee names are expected and permitted at the ceiling.
 5. **Confirm the item count** against the operator's stated expectation. A
    mismatch halts: it means the scope, the filter, or the parse is wrong, and
    every count in Stage 02 would be wrong with it.
@@ -226,15 +226,15 @@ by itself explain a mismatch here.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** internal
+- **Handling role this stage works at:** `ceiling`
 - **Sanctioned engines for this stage:** Rovo, Copilot
-- This is the flow's classification gate. Content above `internal` halts the
+- This is the flow's classification gate. Content above the ceiling halts the
   run rather than being redacted and carried forward.
 - Live binding is **read-only** via the engine's native Jira capability — the
   same access class `ai-refinement` Stage 01 uses for its label query. No write
   scope is requested or needed at any point in this flow.
 - Assignee names enter here and persist through Stage 06. They are permitted at
-  `internal` and are the flow's only sustained personal-data surface.
+  the ceiling and are the flow's only sustained personal-data surface.
 - Real portfolio content never enters this public design repo — it lives only in
   the instance, per `methodology/source-repo-protocol.md`.
 - **Connected-space discovery is the one narrow exception to the single-project

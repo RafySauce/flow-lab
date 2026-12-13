@@ -22,11 +22,11 @@ description: >
 # --- provenance (house layer) ---
 id: jira-commit
 type: skill
-artifact-version: "1.15"
+artifact-version: "1.16"
 status: living
 truth-level: verified
 created: 2026-07-03
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -287,7 +287,7 @@ the platform's actual response, never a presumed success.
 
 ## Data boundary
 
-- Max data-class: internal. Payloads travel only over the platform's
+- Handling role: ceiling. Payloads travel only over the platform's
   authenticated, encrypted channels; issue keys/URLs are internal-shareable.
 - The skill never stores, logs, or requests API credentials — authentication
   is the platform's (Rovo/Copilot integration) concern.
@@ -372,6 +372,7 @@ A single output of this skill is acceptable when:
 
 ## Changelog
 
+- **1.16** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.15** (2026-12-12) — No write path, single or bulk: emit the commit packet for Rovo (audit H1).
 - **1.14** (2026-12-12) — Registry is the only schema authority (hybrid clipping retired).
 - **1.13** (2026-12-12) — One `scope` field replaces in/out scope (ai-refinement `scope_single_field`).

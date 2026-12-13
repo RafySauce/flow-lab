@@ -4,11 +4,11 @@ title: "documentarian · Stage 03 — Doc Plan & Template Match"
 type: stage-context
 stage: 3
 review-intensity: heavy
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: verified
 created: 2026-07-15
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -119,10 +119,10 @@ check leaves a one-line result in the run's decision log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** internal
+- **Handling role this stage works at:** `ceiling`
 - **Sanctioned engines for this stage:** Rovo, Copilot
 - The work order references evidence by link; it does not duplicate
-  confidential content. If a proposed document would require content above
-  `internal`, the line is flagged and re-scoped, not planned.
+  above-ceiling content. If a proposed document would require content above
+  the ceiling, the line is flagged and re-scoped, not planned.
 - A handoff into this stage from an engine outside this boundary is invalid —
   stop and re-route.

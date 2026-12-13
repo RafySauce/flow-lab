@@ -4,11 +4,11 @@ title: "ai-refinement · Stage 01 — Intake & Guardrails"
 type: stage-context
 stage: 1
 review-intensity: heavy
-artifact-version: "1.22"
+artifact-version: "1.23"
 status: living
 truth-level: verified
 created: 2026-07-03
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -69,7 +69,7 @@ is set-shaped and the user accepts bulk creation mode
 3. **Responsibility acknowledgment** — present the responsibility notice and obtain explicit user confirmation:
    > "You, the user, are responsible for the output of this process and committing to the work it produces."
    > Policy reference: `<internal policy link — set at instantiation; redacted from this public design copy>`
-4. **Data safety reminder** — state the PII / confidential-data prohibition.
+4. **Data safety reminder** — state the PII / above-ceiling-data prohibition.
    If the user brings source material, identify which common input type it is
    (HUB "Common source inputs" — now ten types, including structured
    requirements documents, incident/problem records, architecture/design
@@ -77,8 +77,7 @@ is set-shaped and the user accepts bulk creation mode
    catch-all "unclassified document" row) and screen it
    before it enters the session: emails and meeting minutes routinely carry
    names and addresses — have the user strip them; vendor material and
-   third-party SOWs are external — confirm safe to ingest at data-class
-   `internal`; an unclassified document gets the strictest screen of the set
+   third-party SOWs are external — confirm safe to ingest at the run's ceiling; an unclassified document gets the strictest screen of the set
    (assume it may carry names, credentials, or confidential terms until
    checked) before it is typed further. **An enumerated item set (row 10) —
    spreadsheet, export, or attached file — is the higher-risk carrier of the
@@ -446,9 +445,9 @@ Running this check leaves a one-line result in the run's decision log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** internal
+- **Handling role this stage works at:** `ceiling`
 - **Sanctioned engines for this stage:** Rovo, Copilot
-- No PII or confidential data enters the session at this stage; if it appears,
+- No PII or above-ceiling data enters the session at this stage; if it appears,
   halt per the data-safety guardrail.
 - Team-code inference queries the target Jira project/space live (read-only
   label search) via the engine's native Jira capabilities — the same access
@@ -456,7 +455,7 @@ Running this check leaves a one-line result in the run's decision log.
   occurs at this stage.
 - Supporting-context research adds a read-only Confluence/Jira search surface
   in the same engine-native access class — search scope is user-confirmed
-  before any query runs, results are capped at data-class `internal`, and
+  before any query runs, results are capped at the run's ceiling, and
   every retrieved document passes the data-safety screen before entering the
   session; no write action occurs. The default proposed scope is
   recency-drawn (the requesting user's most recently created/touched spaces
@@ -464,7 +463,7 @@ Running this check leaves a one-line result in the run's decision log.
   though it stays fully user-confirmable like any other proposal. Where
   Copilot is the host engine and a live Microsoft Graph/OneDrive connector
   is confirmed present (per `START-HERE.md`'s capability probe), the same
-  read-only/user-confirmed/`internal`-ceiling access class extends to
+  read-only/user-confirmed/ceiling-bound access class extends to
   OneDrive/SharePoint — this extension is strictly gated on that probe and
   never assumed. Space-key resolution (a space-title search) and the
   content-access probe (one page's full-body read per resolved space) are
@@ -475,7 +474,7 @@ Running this check leaves a one-line result in the run's decision log.
   stage handles: a spreadsheet or export brings every column, including
   description and comment columns that routinely carry personal names,
   customer references, hostnames, and occasionally credentials. It is screened
-  before any row is typed further, and content above the `internal` ceiling
+  before any row is typed further, and content above the ceiling
   halts the run rather than being redacted and carried forward — redaction at
   batch volume is not reliably verifiable. Still no write action at this
   stage: bulk mode's writes happen at Stage 06.

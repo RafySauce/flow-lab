@@ -13,11 +13,11 @@ description: >
 # --- provenance (house layer) ---
 id: sad-diagram-maintainer
 type: skill
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: verified
 created: 2026-07-15
-updated: 2026-08-01
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -115,7 +115,7 @@ never reconstructed from the rendered image.
 
 ## Data boundary
 
-- Max data-class: internal.
+- Handling role: ceiling.
 - Sanctioned engines: **Copilot** for diagram sources in the source-repo, **Rovo**
   where the source lives in Confluence macros — which surface holds the
   sources is confirmed per tenant at instantiation.
@@ -151,6 +151,7 @@ service and one changed interface, a run is acceptable when:
 
 ## Changelog
 
+- **1.1** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.0** (2026-07-15) — Initial build from `sp-sad-diagram-maintainer`.
   Built standalone; the brief's merge-into-`doc-drafter` option was
   declined (batch decision-log entry records the reasoning).

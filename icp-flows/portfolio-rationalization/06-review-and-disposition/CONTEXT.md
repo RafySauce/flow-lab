@@ -4,11 +4,11 @@ title: "portfolio-rationalization · Stage 06 — Review & Disposition Capture"
 type: stage-context
 stage: 6
 review-intensity: heavy
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: verified
 created: 2026-07-28
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -160,12 +160,12 @@ cycle's decision log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** internal
+- **Handling role this stage works at:** `ceiling`
 - **Sanctioned engines for this stage:** Rovo, Copilot
 - This stage handles the flow's most sensitive combination: named individuals,
   their work, and recommendations about it. Per-assignee distribution (step 1)
   is a data-handling constraint, not a courtesy.
-- Owner rationales are free text and may introduce content above `internal`
+- Owner rationales are free text and may introduce content above the ceiling
   (customer names, commercial detail, personnel context). Screen captured
   rationales before they enter the cycle record, and summarize rather than
   transcribe where a rationale carries sensitive specifics.

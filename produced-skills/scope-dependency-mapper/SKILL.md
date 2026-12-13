@@ -11,11 +11,11 @@ description: >
 # --- provenance (house layer) ---
 id: scope-dependency-mapper
 type: skill
-artifact-version: "1.5"
+artifact-version: "1.6"
 status: living
 truth-level: verified
 created: 2026-07-03
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -132,7 +132,7 @@ accepted from the document.
 
 ## Data boundary
 
-- Max data-class: internal (dependency lists may name internal systems and
+- Handling role: ceiling (dependency lists may name internal systems and
   teams; never credentials or connection strings).
 - Sanctioned engines: Rovo and Copilot, per the employer matrix.
 
@@ -174,6 +174,7 @@ A single output of this skill is acceptable when:
 
 ## Changelog
 
+- **1.6** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.5** (2026-12-12) — Maturity paths supersede fast-track mode (ai-refinement HUB 1.28): the coalition/conflict-axis annotation becomes a named confirm for Feature and above, the package is confirmed at the path checkpoint, and Scaffold allows open questions in `scope` and dependencies. See `icp-flows/ai-refinement/decision-log/2026-12-12-maturity-paths-supersede-fast-track.md`.
 - **1.4** (2026-12-12) — In scope and out of scope are now one `scope` field with two labeled parts (ai-refinement `scope_single_field`; work-item-schemas 1.9). See `icp-flows/ai-refinement/decision-log/2026-12-12-sharepoint-ready-restructure.md`.
 - **1.3** (2026-07-21) — Supporting-context research consumption, tracking

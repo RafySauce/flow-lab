@@ -4,11 +4,11 @@ title: "accomplishments-digest · Stage 09 — Word Output"
 type: stage-context
 stage: 9
 review-intensity: light
-artifact-version: "2.0"
+artifact-version: "2.1"
 status: living
 truth-level: verified
 created: 2026-07-08
-updated: 2026-10-28
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -78,10 +78,10 @@ and re-run. Result recorded as a one-line entry in the run's decision log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** `internal` (inherits Stage 8's
+- **Handling role this stage works at:** `ceiling` (inherits Stage 8's
   published document).
-- **Sanctioned engines for this stage:** any engine sanctioned for
-  `internal` content that can produce a `.docx`, decided at runtime by step 1.
+- **Sanctioned engines for this stage:** any engine whose ceiling
+  covers this content that can produce a `.docx`, decided at runtime by step 1.
   No longer locked to Copilot.
 - A handoff into this stage from an engine outside this boundary is invalid —
   stop and re-route.

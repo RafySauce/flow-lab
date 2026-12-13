@@ -4,11 +4,11 @@ title: "accomplishments-digest · Stage 07 — Draft"
 type: stage-context
 stage: 7
 review-intensity: light
-artifact-version: "2.0"
+artifact-version: "2.1"
 status: living
 truth-level: verified
 created: 2026-07-08
-updated: 2026-10-28
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -81,10 +81,10 @@ decision log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** `internal` (synthesized content
+- **Handling role this stage works at:** `ceiling` (synthesized content
   carries forward whatever the gather stages collected, at the same
   classification).
-- **Sanctioned engines for this stage:** any engine sanctioned for
-  `internal` content. This stage is pure synthesis, with no new external query.
+- **Sanctioned engines for this stage:** any engine whose ceiling
+  covers this content. This stage is pure synthesis, with no new external query.
 - A handoff into this stage from an engine outside this boundary is invalid —
   stop and re-route.

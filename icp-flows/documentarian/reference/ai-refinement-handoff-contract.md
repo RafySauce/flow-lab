@@ -2,11 +2,11 @@
 id: ai-refinement-handoff-contract
 title: "AI-Refinement Handoff Contract — Candidate Work Items"
 type: specification
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: verified
 created: 2026-07-15
-updated: 2026-07-15
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -49,7 +49,7 @@ type: clipping            # records state; not itself reviewed work
 truth-level: claimed
 source: human+ai
 owner: <human driving the documentarian run>
-data-class: internal
+data-class: <the run's ceiling, as a class name from your scheme>
 ---
 
 # Handoff: documentarian — candidate work items for ai-refinement

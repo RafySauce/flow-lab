@@ -4,11 +4,11 @@ title: "portfolio-rationalization · Stage 02 — Portfolio Profiling"
 type: stage-context
 stage: 2
 review-intensity: light
-artifact-version: "1.3"
+artifact-version: "1.4"
 status: living
 truth-level: verified
 created: 2026-07-28
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -196,10 +196,10 @@ mismatch here.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** internal
+- **Handling role this stage works at:** `ceiling`
 - **Sanctioned engines for this stage:** Rovo, Copilot
 - Assignee names are handled here for workload distribution. They stay at
-  `internal`, and the distribution-not-ranking rule in step 3 is a data-handling
+  the ceiling, and the distribution-not-ranking rule in step 3 is a data-handling
   constraint, not a presentation preference.
 - This stage performs no external queries — it reads Stage 01's normalized set,
   and any connected-space hierarchy context Stage 01 already resolved, only.

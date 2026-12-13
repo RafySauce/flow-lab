@@ -2,11 +2,11 @@
 id: ai-refinement-maturity-paths
 title: "Maturity Paths — Explore, Scaffold, Refine, Commit"
 type: specification
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -47,7 +47,7 @@ Before asking anything, intake reads the context the user is already in:
 - In any host, what the user pasted or attached.
 
 That item is the anchor for the context harvest and the first source for
-drafting fields. It is cited like any other source. If it looks confidential
+drafting fields. It is cited like any other source. If it looks above the ceiling
 (customer data, internal financials, HR matters), the governance interrupt
 fires before anything is drafted from it.
 
@@ -183,8 +183,8 @@ short question, and the run resumes after the answer.
   scope, owner, or date.
 - **Scope growth:** the item looks like a different type, or needs a
   different path.
-- **Governance:** anything above internal data class, or content that looks
-  confidential.
+- **Governance:** anything above the ceiling in the operator's
+  classification binding, or content that looks sensitive.
 - **Context budget past 80 percent:** the existing stop-and-handoff rule.
 
 ## Field completeness

@@ -21,11 +21,11 @@ description: >
 # --- provenance (house layer) ---
 id: kanban-system-designer
 type: skill
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: verified
 created: 2026-08-01
-updated: 2026-08-01
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -234,7 +234,7 @@ declines and names what is missing.
 
 ## Data boundary
 
-- **Max data-class:** `internal`
+- **Handling role:** `ceiling`
 - **Sanctioned engines:** Rovo, Copilot — per the employer matrix.
 - **The metric set is a data-boundary artifact, not only a design one.** It
   specifies what the operating system will report on an ongoing basis, and the
@@ -281,4 +281,5 @@ A human judges one output acceptable when:
 
 ## Changelog
 
+- **1.1** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.0** (2026-08-01) — Initial build from `sp-kanban-system-designer`.

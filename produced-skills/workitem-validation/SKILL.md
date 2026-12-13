@@ -14,11 +14,11 @@ description: >
 # --- provenance (house layer) ---
 id: workitem-validation
 type: skill
-artifact-version: "1.6"
+artifact-version: "1.7"
 status: living
 truth-level: verified
 created: 2026-07-03
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -140,7 +140,7 @@ always named with its specific defect, never folded silently into "pass."
 
 ## Data boundary
 
-- Max data-class: internal (the payload and report reference field values).
+- Handling role: ceiling (the payload and report reference field values).
 - Sanctioned engines: Rovo and Copilot, per the employer matrix.
 
 ## What this skill is not
@@ -178,6 +178,7 @@ A single output of this skill is acceptable when:
 
 ## Changelog
 
+- **1.7** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.6** (2026-12-12) — Rule citations point to `ai-refinement-rules.md`; the hybrid clipping is retired.
 - **1.5** (2026-12-12) — Maturity paths (ai-refinement HUB 1.28): the completeness scan checks each required field against the selected path's accepted states, so a Scaffold's provisional values and open questions pass only in the fields that allow them. `truth-level` moves from `verified` to `to-review`. See `icp-flows/ai-refinement/decision-log/2026-12-12-maturity-paths-supersede-fast-track.md`.
 - **1.4** (2026-08-05) — Method step 1's completeness scan gains a

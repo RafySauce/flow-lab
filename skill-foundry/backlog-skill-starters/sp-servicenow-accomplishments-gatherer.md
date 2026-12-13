@@ -2,11 +2,11 @@
 id: sp-servicenow-accomplishments-gatherer
 title: "Skill Primer Brief — ServiceNow Accomplishments Gatherer"
 type: skill-primer-brief
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -58,9 +58,9 @@ write or ITSM action; incident investigation.
 
 - **Inputs:** the Stage 1 framing brief (period, ServiceNow identity, themes)
   and the tenant's attribution field.
-- **Max data-class:** `internal`. Halt on `confidential` or `restricted`.
+- **Handling role:** `ceiling`. Halt on above-ceiling.
 - **Engine:** any engine sanctioned for ServiceNow reads, decided at runtime.
-  Export mode works on any engine sanctioned for `internal`. Read-only always.
+  Export mode works on any engine whose ceiling covers this content. Read-only always.
 
 ## Demand source
 

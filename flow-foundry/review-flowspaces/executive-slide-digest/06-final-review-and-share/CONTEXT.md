@@ -4,11 +4,11 @@ title: "executive-slide-digest · Stage 06 — Final Review & Share"
 type: stage-context
 stage: 6
 review-intensity: heavy
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-08-06
-updated: 2026-08-06
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -63,8 +63,8 @@ entry in the run's decision log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** `internal` (inherits Stage 5's
-  classification; the shared file itself may leave `internal` scope once it
+- **Handling role this stage works at:** `ceiling` (inherits Stage 5's
+  classification; the shared file itself may leave the ceiling's scope once it
   reaches its executive audience — that handoff is outside this flow's
   boundary).
 - **Sanctioned engines for this stage:** Rovo or Copilot, wherever the

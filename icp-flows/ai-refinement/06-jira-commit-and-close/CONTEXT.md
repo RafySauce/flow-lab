@@ -4,11 +4,11 @@ title: "ai-refinement · Stage 06 — Jira Commit & Close"
 type: stage-context
 stage: 6
 review-intensity: heavy
-artifact-version: "1.16"
+artifact-version: "1.17"
 status: living
 truth-level: verified
 created: 2026-07-03
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -356,16 +356,16 @@ Running these checks leaves a one-line result in the run's decision log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** internal
+- **Handling role this stage works at:** `ceiling`
 - **Sanctioned engines for this stage:** Rovo, Copilot
-- Jira API payloads contain `internal` data — transmitted over authenticated, encrypted channels only.
-- Issue keys and URLs are `internal` — shareable within the organization.
+- Jira API payloads carry work content at the ceiling — transmitted over authenticated, encrypted channels only.
+- Issue keys and URLs are work content at the ceiling — shareable within the organization.
 - API credentials are handled by the platform (Rovo/Copilot) — never included in flowspace artifacts.
 - The hierarchy-validation query (target project's issue-type hierarchy
   levels) and the post-commit field-audit re-fetch are additional read-only
   calls, the same access class as the existing parent-candidate query —
   neither is a write action.
-- A commit packet carries `internal` content and is delivered by its named
+- A commit packet carries content at the ceiling and is delivered by its named
   owner, never pasted outside the sanctioned engines.
 - A handoff into this stage from an engine outside this boundary is invalid —
   stop and re-route.

@@ -4,11 +4,11 @@ title: "ai-refinement · Stage 03 — Scope & Dependencies"
 type: stage-context
 stage: 3
 review-intensity: light
-artifact-version: "1.11"
+artifact-version: "1.12"
 status: living
 truth-level: verified
 created: 2026-07-03
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -162,7 +162,7 @@ party. Running these checks leaves a one-line result in the run's decision log.
 - [ ] The scope package was confirmed at the path checkpoint (or here,
       with step-through); on Scaffold, open questions are written as
       questions, never left blank
-- [ ] No PII or confidential data introduced
+- [ ] No PII or above-ceiling data introduced
 - [ ] Context-remaining marker was stated at stage exit, with the correct
       threshold advisory (or handoff, past 80%) attached if usage warranted it
 
@@ -178,10 +178,10 @@ party. Running these checks leaves a one-line result in the run's decision log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** internal
+- **Handling role this stage works at:** `ceiling`
 - **Sanctioned engines for this stage:** Rovo, Copilot
 - Dependency references may include internal system names or team names —
-  `internal` classification.
+  at the ceiling.
 - No external system credentials or connection strings in dependency
   descriptions.
 - A handoff into this stage from an engine outside this boundary is invalid —

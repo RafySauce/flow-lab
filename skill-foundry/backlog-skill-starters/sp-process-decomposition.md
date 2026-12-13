@@ -2,11 +2,11 @@
 id: sp-process-decomposition
 title: "Skill Primer Brief — Process Decomposition"
 type: skill-primer-brief
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-08-01
-updated: 2026-08-01
+updated: 2026-12-13
 owner: operator
 source: human+ai
 data-class: public
@@ -177,7 +177,7 @@ read-only, never authored here); the work-item schema registry
 (`reference/work-item-schemas.md`) for the hierarchy's parent→child map and
 each child type's field set.
 
-Max data-class: internal, matching the rest of the `ai-refinement`
+Handling role: ceiling, matching the rest of the `ai-refinement`
 pipeline. Runbooks for infrastructure/OS-level work are a higher-risk
 carrier (credentials, internal hostnames, network topology may appear
 inline) — the same data-class screen the rest of the pipeline applies runs
