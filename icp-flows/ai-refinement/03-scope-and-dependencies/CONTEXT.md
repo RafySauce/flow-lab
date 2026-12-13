@@ -1,12 +1,12 @@
 ---
 id: ai-refinement-stage-03
-title: "Stage 03 — Scope & Dependencies"
+title: "ai-refinement · Stage 03 — Scope & Dependencies"
 type: stage-context
 stage: 3
 review-intensity: light
 artifact-version: "1.11"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-03
 updated: 2026-12-12
 owner: operator
@@ -20,7 +20,7 @@ related:
   - "[[platform-stakeholder-register]]"
 ---
 
-# Stage 03 — Scope & Dependencies
+# ai-refinement · Stage 03 — Scope & Dependencies
 
 ## Inputs
 

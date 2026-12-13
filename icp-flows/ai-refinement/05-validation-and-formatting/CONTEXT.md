@@ -1,12 +1,12 @@
 ---
 id: ai-refinement-stage-05
-title: "Stage 05 — Validation & Formatting"
+title: "ai-refinement · Stage 05 — Validation & Formatting"
 type: stage-context
 stage: 5
 review-intensity: light
 artifact-version: "1.11"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-03
 updated: 2026-12-12
 owner: operator
@@ -20,7 +20,7 @@ related:
   - "[[ai-refinement-commit-packet]]"
 ---
 
-# Stage 05 — Validation & Formatting
+# ai-refinement · Stage 05 — Validation & Formatting
 
 ## Inputs
 
@@ -39,9 +39,8 @@ related:
 ## Process
 
 `Layer-3: workitem-validation` (skill spec in
-`produced-skills/workitem-validation/`, `to-review` as of 1.4 — content
-change 2026-08-05, re-gate owed; previously re-gated and promoted 2026-08-01
-on a confirmed Rovo live test)
+`produced-skills/workitem-validation/`, `verified`, operator promotion
+2026-12-12; last confirmed Rovo live test 2026-08-01)
 
 1. **Completeness scan** — walk the schema's required-field list and confirm
    every field holds a state the selected path accepts

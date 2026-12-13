@@ -2,9 +2,9 @@
 id: ai-refinement-rules
 title: "AI Refinement — Rules"
 type: specification
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-12-12
 updated: 2026-12-12
 owner: operator
@@ -204,71 +204,19 @@ house_rules:
 
   supporting_context_research:
     rule: >
-      Refinement does not rely solely on whatever material the user pastes
-      in: at intake, after the work-item type is selected, the pipeline runs
-      a supporting-context research step. First, the user is prompted for
-      context they already hold — Confluence documents, exported Miro
-      content, PDF files, email content, meeting notes — each item typed
-      against the source-input taxonomy and screened by the data-safety
-      guardrail before it enters the session. Second, the agent infers the
-      work focus from the user's initial prompt and supplied material and
-      states its rationale: an engineering or enhancement focus targets
-      architecture, data, and topology documentation — SAD (systems
-      architecture diagram) first, then HLD/LLD design documents, ADRs, data
-      models, and network/topology diagrams; an operations focus (OS
-      upgrades, hardware refreshes, maintenance) targets runbooks, MOPs/SOPs,
-      upgrade and refresh guides, and especially prior completed processes of
-      the same type in the same areas (closed Jira items, closure notes,
-      past change records); a mixed or unclear focus proposes both sets for
-      the user to trim. Third, the agent proposes a concrete research scope —
-      which Confluence spaces, Jira projects, search terms, and document
-      types it intends to search, read-only, via the engine's native
-      Confluence/Jira capabilities — and the user confirms, trims, or
-      redirects that scope before any search runs. The proposed spaces and
-      projects default to recency, never a blanket sweep: the top 3 most
-      recently created and most recently touched Confluence spaces and Jira
-      projects for the requesting user, determined via the engine's native
-      lookup, form the starting proposal; where a person or team is named —
-      by the user directly, or surfaced from supplied material such as a
-      transcript or meeting summary — the agent also proposes spaces and
-      projects associated with that person or team, expanding the top-3
-      default rather than replacing it. This recency default governs only
-      what the agent proposes; the user may accept, trim, or replace it
-      entirely, same as any other proposed scope. Where the session's host
-      engine is Copilot and a live Microsoft Graph/OneDrive connector is
-      present (per START-HERE.md's capability probe), the agent folds an
-      OneDrive/SharePoint proposal — the same top-3 recency default — into
-      this same single scope confirmation, never a separate approval step;
-      absent Copilot or a live connector, this surface is skipped and
-      recorded as a gap, never silently proposed. Search terms combine both
-      sources in one proposal: the agent's work-focus-inferred terms and any
-      terms the user supplies directly — technology stack names, app/system
-      codes, team names, and team member names are named as explicit
-      examples to offer the user. A user-supplied term is additive by
-      default; an explicit user statement that it replaces an
-      agent-proposed term is honored and named, never silently dropped.
-      Documents are filtered to a default 6-month window (creation or
-      last-updated date) across every surface in scope, unless the user
-      states a different window, which overrides the default; the confirmed
-      window is named in the proposal and carried into the research record.
-      Search results are presented as a candidate list (title, location,
-      relevance rationale); the user selects what enters the session, and
-      every selected document is screened and taxonomy-typed like
-      user-supplied material. A Confluence page entering the session —
-      supplied by the user or surfaced by the hunt — that is a parent page
-      gets a quick relevance pass over its immediate child pages; relevant
-      children join the candidate list the user selects from, one level
-      deep by default (a deeper crawl is an explicit widening, not
-      automatic). The same one-level check applies to a nested
-      OneDrive/SharePoint folder when that surface is in scope. The user
-      may widen the hunt to further Confluence documents or Jira projects;
-      each widening is explicitly user-confirmed — the agent never expands
-      its own search scope silently. What was sought, found, selected, and
-      not found is recorded, along with the surfaces actually searched, the
-      confirmed time window, and any child-page or child-folder sweep
-      results; a missing expected document (e.g., no SAD for
-      an engineering item) is recorded as a gap, never a blocker, and never
-      silently substituted with invented content.
+      Refinement does not rely only on what the user pastes in. At intake,
+      after type selection, the pipeline gathers grounding documents once:
+      it prompts for material the user holds, infers the work focus,
+      proposes one read-only research scope that defaults to recency, and
+      searches only after the user confirms that scope. Every widening is
+      confirmed too, every selected document is screened and typed like
+      user-supplied material, and what was sought, found, selected, and not
+      found is recorded. A missing expected document is a recorded gap,
+      never a blocker, and never filled with invented content. The
+      procedure lives in one place: the `context-harvest` skill where it is
+      deployed, otherwise `supporting-context-research.md` (the fallback).
+      Both hold the defaults (time window, recency, child-page sweep,
+      Copilot-only OneDrive/SharePoint surface).
     origin: 2026-07-21, operator request — the pipeline previously only
       classified user-supplied source material and never went looking for
       the SAD or other grounding documents that anchor scope, stakeholders,

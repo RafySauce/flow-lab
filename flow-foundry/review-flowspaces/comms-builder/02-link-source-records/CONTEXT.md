@@ -1,6 +1,6 @@
 ---
 id: comms-builder-stage-02
-title: "Stage 02 — Link Source Records"
+title: "comms-builder · Stage 02 — Link Source Records"
 type: stage-context
 stage: 2
 review-intensity: light
@@ -19,7 +19,7 @@ related:
   - "[[sp-comms-context-linker]]"
 ---
 
-# Stage 2 — Link Source Records (`CONTEXT.md`)
+# comms-builder · Stage 2 — Link Source Records (`CONTEXT.md`)
 
 ## Inputs
 

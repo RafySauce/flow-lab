@@ -1,12 +1,12 @@
 ---
 id: ai-refinement-stage-02
-title: "Stage 02 — Context & Problem Framing"
+title: "ai-refinement · Stage 02 — Context & Problem Framing"
 type: stage-context
 stage: 2
 review-intensity: heavy
 artifact-version: "1.12"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-03
 updated: 2026-12-12
 owner: operator
@@ -20,7 +20,7 @@ related:
   - "[[platform-stakeholder-register]]"
 ---
 
-# Stage 02 — Context & Problem Framing
+# ai-refinement · Stage 02 — Context & Problem Framing
 
 ## Inputs
 

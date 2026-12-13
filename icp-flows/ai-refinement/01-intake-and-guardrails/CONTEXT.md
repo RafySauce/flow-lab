@@ -1,12 +1,12 @@
 ---
 id: ai-refinement-stage-01
-title: "Stage 01 — Intake & Guardrails"
+title: "ai-refinement · Stage 01 — Intake & Guardrails"
 type: stage-context
 stage: 1
 review-intensity: heavy
 artifact-version: "1.22"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-03
 updated: 2026-12-12
 owner: operator
@@ -25,7 +25,7 @@ related:
   - "[[platform-stakeholder-register]]"
 ---
 
-# Stage 01 — Intake & Guardrails
+# ai-refinement · Stage 01 — Intake & Guardrails
 
 ## Inputs
 

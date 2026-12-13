@@ -1,12 +1,12 @@
 ---
 id: portfolio-rationalization-stage-04
-title: "Stage 04 — Rationalization Scoring"
+title: "portfolio-rationalization · Stage 04 — Rationalization Scoring"
 type: stage-context
 stage: 4
 review-intensity: light
 artifact-version: "1.2"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-28
 updated: 2026-12-12
 owner: operator
@@ -19,7 +19,7 @@ related:
   - "[[close-score-model]]"
 ---
 
-# Stage 04 — Rationalization Scoring
+# portfolio-rationalization · Stage 04 — Rationalization Scoring
 
 ## Inputs
 

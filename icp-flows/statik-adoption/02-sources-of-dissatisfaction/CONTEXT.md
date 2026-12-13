@@ -1,12 +1,12 @@
 ---
 id: statik-adoption-stage-02
-title: "Stage 02 — Sources of Dissatisfaction"
+title: "statik-adoption · Stage 02 — Sources of Dissatisfaction"
 type: stage-context
 stage: 2
 review-intensity: heavy
 artifact-version: "1.1"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-08-01
 updated: 2026-12-12
 owner: operator
@@ -20,7 +20,7 @@ related:
   - "[[statik-method-reference]]"
 ---
 
-# Stage 02 — Sources of Dissatisfaction
+# statik-adoption · Stage 02 — Sources of Dissatisfaction
 
 Covers **STATIK step 2**. Dissatisfaction is the method's engine: it is what
 makes a Kanban system worth designing and what the finished system is judged

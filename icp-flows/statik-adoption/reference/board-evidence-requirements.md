@@ -4,7 +4,7 @@ title: "Board Evidence Requirements — Fields, History, Floors, and Parity"
 type: specification
 artifact-version: "1.2"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-08-01
 updated: 2026-08-01
 owner: operator

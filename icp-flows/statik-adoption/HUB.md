@@ -4,7 +4,7 @@ title: "STATIK Adoption — Evidence-Grounded Kanban System Design"
 type: flowspace
 artifact-version: "1.4"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-08-01
 updated: 2026-12-12
 owner: operator
@@ -78,8 +78,8 @@ flowchart LR
 > including the Stage 5→4 and Stage 6 stale-basis loop-back paths), promoted
 > to `truth-level: verified` in `produced-skills/` on 2026-08-01. Evidence:
 > `skill-foundry/decision-log/2026-08-01-statik-adoption-skill-batch-promotion.md`.
-> **Not yet closed:** no on-engine invocation, and this flowspace design
-> itself stays `to-review` — see Known gaps for the remaining
+> **Not yet closed:** no on-engine invocation. The operator promoted this
+> flowspace design to `verified` on 2026-12-12 — see Known gaps for the remaining
 > operator-owned items (unreached source articles, uncalibrated
 > sufficiency floors). ServiceNow ingest and the ingest history delta were
 > both resolved 2026-08-01 — see below.
@@ -242,7 +242,7 @@ take the loop-back rather than patching forward; see Iteration above.
 **Gap closure (2026-08-01):** all six Layer-3 skills were authored in the
 same pass as this flowspace and promoted `verified` following a simulated
 end-to-end live-test pass. Still open: no on-engine invocation for any of
-the six, and this flowspace design itself remains `to-review`. Evidence:
+the six. The flowspace design itself was promoted `verified` on 2026-12-12. Evidence:
 `skill-foundry/decision-log/2026-08-01-statik-adoption-skill-batch-promotion.md`.
 
 - **`fitness-and-dissatisfaction-profiler`.** Primer brief: `sp-fitness-and-dissatisfaction-profiler`. Target stage: 1–2. Status: verified — 1.0; gated 2026-08-01 on a simulated run; on-engine test pending.
@@ -304,10 +304,10 @@ entries, one-for-one, no drift — the gap was stale before this session.
 
 | Artifact | Location | Covers |
 |---|---|---|
-| STATIK Method Reference | `reference/statik-method-reference.md` (to-review) | The eight steps, what each answers, the iteration rule, sources used, and the explicit note that the two operator-supplied articles were unreachable |
-| Board Evidence Requirements | `reference/board-evidence-requirements.md` (to-review) | Which Jira fields and history each stage needs, the live-vs-export-vs-conversation parity contract, sufficiency floors, and the per-stage degrade paths |
-| Classes of Service Model | `reference/classes-of-service-model.md` (to-review) | The four classes, their cost-of-delay shapes, capacity-allocation guidance, per-class policy shape, and the work-item-type-vs-class distinction |
-| Kanban System Design Canvas | `reference/kanban-system-design-canvas.md` (to-review) | The seven elements of a designed Kanban system and the evidence trace each must carry |
-| Rollout and Socialization Guide | `reference/rollout-and-socialization-guide.md` (to-review) | Stage 08's inline structure: stakeholder-group framing, the objection-to-design-change map, and the agreement test |
+| STATIK Method Reference | `reference/statik-method-reference.md` (verified) | The eight steps, what each answers, the iteration rule, sources used, and the explicit note that the two operator-supplied articles were unreachable |
+| Board Evidence Requirements | `reference/board-evidence-requirements.md` (verified) | Which Jira fields and history each stage needs, the live-vs-export-vs-conversation parity contract, sufficiency floors, and the per-stage degrade paths |
+| Classes of Service Model | `reference/classes-of-service-model.md` (verified) | The four classes, their cost-of-delay shapes, capacity-allocation guidance, per-class policy shape, and the work-item-type-vs-class distinction |
+| Kanban System Design Canvas | `reference/kanban-system-design-canvas.md` (verified) | The seven elements of a designed Kanban system and the evidence trace each must carry |
+| Rollout and Socialization Guide | `reference/rollout-and-socialization-guide.md` (verified) | Stage 08's inline structure: stakeholder-group framing, the objection-to-design-change map, and the agreement test |
 | Provenance spec | `methodology/provenance-spec.md` | Frontmatter rules for all artifacts |
 | Governance & Audit | `methodology/governance-and-audit.md` | Gate requirements |

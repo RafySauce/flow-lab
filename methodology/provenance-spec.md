@@ -4,7 +4,7 @@ title: "Provenance Spec — Canonical Artifact Schema (Work Edition)"
 type: specification
 artifact-version: "1.2"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-02
 updated: 2026-07-16
 source: human+ai

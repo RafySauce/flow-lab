@@ -4,7 +4,7 @@ title: "Maturity Paths — Explore, Scaffold, Refine, Commit"
 type: specification
 artifact-version: "1.0"
 status: living
-truth-level: draft
+truth-level: to-review
 created: 2026-12-12
 updated: 2026-12-12
 owner: operator

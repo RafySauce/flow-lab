@@ -1,6 +1,6 @@
 ---
 id: comms-builder-stage-08
-title: "Stage 08 — Publish & Hand Off"
+title: "comms-builder · Stage 08 — Publish & Hand Off"
 type: stage-context
 stage: 8
 review-intensity: heavy
@@ -20,7 +20,7 @@ related:
   - "[[confluence-page-commit]]"
 ---
 
-# Stage 8 — Publish & Hand Off (`CONTEXT.md`)
+# comms-builder · Stage 8 — Publish & Hand Off (`CONTEXT.md`)
 
 ## Inputs
 

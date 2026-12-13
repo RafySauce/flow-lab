@@ -1,7 +1,7 @@
 # Completed — Skill Starters (DONE record)
 
 Primer briefs (`sp-<slug>.md`) whose corresponding skill has cleared the
-five-point human gate (`../foundry-spec.md` §5) and been promoted to
+five-point human gate (`../foundry-spec.md` §4) and been promoted to
 `../../produced-skills/`. This is the intake-record's terminal home — the
 foundry's answer to "where did the primer brief for a finished skill end up."
 

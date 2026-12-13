@@ -1,12 +1,12 @@
 ---
 id: accomplishments-digest-stage-06
-title: "Stage 06 — Correlate"
+title: "accomplishments-digest · Stage 06 — Correlate"
 type: stage-context
 stage: 6
 review-intensity: heavy
 artifact-version: "1.0"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-10-27
 updated: 2026-10-28
 owner: operator
@@ -19,7 +19,7 @@ related:
   - "[[sp-accomplishments-correlator]]"
 ---
 
-# Stage 6 — Correlate (`CONTEXT.md`)
+# accomplishments-digest · Stage 6 — Correlate (`CONTEXT.md`)
 
 > A deliberate mid-flow heavy gate, which deviates from the U-curve default.
 > The reason: this is the point where all gathered context is loaded together

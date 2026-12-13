@@ -1,12 +1,12 @@
 ---
 id: documentarian-stage-05
-title: "Stage 05 — Standards Validation"
+title: "documentarian · Stage 05 — Standards Validation"
 type: stage-context
 stage: 5
 review-intensity: light
 artifact-version: "1.2"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-15
 updated: 2026-12-12
 owner: operator
@@ -22,7 +22,7 @@ related:
   - "[[documentarian-commit-packet]]"
 ---
 
-# Stage 05 — Standards Validation
+# documentarian · Stage 05 — Standards Validation
 
 ## Inputs
 

@@ -4,7 +4,7 @@ title: "Documentarian — Documentation Production & Custody Pipeline"
 type: flowspace
 artifact-version: "1.4"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-15
 updated: 2026-12-12
 owner: operator
@@ -13,7 +13,6 @@ generated-by: flow-foundry
 generated-by-version: "1.4"
 data-class: public
 related:
-  - "[[fp-documentarian]]"
   - "[[ai-refinement]]"
   - "[[doc-type-registry]]"
   - "[[documentation-standards]]"
@@ -91,7 +90,7 @@ flowchart LR
 ## Stage table
 
 - **Stage 1: Intake & Routing.** Review intensity: heavy¹. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: inline — guardrails, job-type routing, registry pointers (`reference/doc-type-registry.md`, `reference/documentation-standards.md`).
-- **Stage 2: Evidence Gathering.** Review intensity: light. Max data-class: internal. Sanctioned engines: Rovo, Copilot (read-only). Layer-3: `doc-evidence-gatherer` (to-review — 1.1, Copilot sanctioned 2026-10-21, `produced-skills/`).
+- **Stage 2: Evidence Gathering.** Review intensity: light. Max data-class: internal. Sanctioned engines: Rovo, Copilot (read-only). Layer-3: `doc-evidence-gatherer` (verified — 1.1, Copilot sanctioned 2026-10-21, `produced-skills/`).
 - **Stage 3: Doc Plan & Template Match.** Review intensity: heavy². Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `doc-planner` (verified, `produced-skills/`).
 - **Stage 4: Draft & Update.** Review intensity: light. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `doc-drafter` (verified, `produced-skills/`); `sad-diagram-maintainer` (verified, `produced-skills/`) for the sad-update job type.
 - **Stage 5: Standards Validation.** Review intensity: light. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `doc-standards-validator` (verified, `produced-skills/`); `provenance-stamper` (verified — 1.1, `produced-skills/`) referenced for source-repo artifact stamping.
@@ -165,8 +164,6 @@ retrieved.
 - **Profile uses:** `jira-projects`, `team-code`, `default-depth`,
   `checkpoint-style`, `output-prefs`. These are read if present and never
   asked for.
-- **Not from the profile:** the provenance label (WR-01 derives it from
-  this HUB's version).
 - **Harvest profile:** not adopted yet. Stage 02's `doc-evidence-gatherer`
   runs its job-type modes as today. Adoption is step 2 of the
   context-harvest rollout (`skill-foundry/backlog-skill-starters/sp-context-harvest.md`).
@@ -221,7 +218,7 @@ order. All five converge on the same Bands ③–④.
 - **`tree-audit`.** Trigger: Scheduled or requested doc-hygiene pass over a tree. Primary evidence: Full tree inventory + staleness signals + registry conformance scan. Typical work order: An audit report plus a (often large) work order: restructure moves, per-doc remediation lines, archive candidates.
 - **`meeting`.** Trigger: A meeting transcript or summary exists. Primary evidence: The transcript/summary (strictest PII screen of the set). Typical work order: One meeting page; links to discussed Jira items; candidate work items packaged for ai-refinement.
 
-## Surfaces
+## Source-repo
 
 - **Source-repo:** `<internal repo>` → `flows/documentarian/` — the sole
   source of truth (`methodology/source-repo-protocol.md` §1).
@@ -290,7 +287,7 @@ test per skill against its spec's seeded Review-criteria scenario;
 had a true on-engine invocation. Evidence:
 `skill-foundry/decision-log/2026-08-01-documentarian-skill-batch-promotion.md`.
 
-- **`doc-evidence-gatherer`.** Primer brief: `sp-doc-evidence-gatherer`. Target stage: 2. Status: to-review — 1.1 (Copilot sanctioned for read-only sweeps incl. Microsoft 365 sources, 2026-10-21); previously built and gated 2026-08-01; on-engine test pending.
+- **`doc-evidence-gatherer`.** Primer brief: `sp-doc-evidence-gatherer`. Target stage: 2. Status: verified — 1.1, operator promotion 2026-12-12 (Copilot sanctioned for read-only sweeps incl. Microsoft 365 sources, 2026-10-21); previously built and gated 2026-08-01; on-engine test pending.
 - **`doc-planner`.** Primer brief: `sp-doc-planner`. Target stage: 3. Status: verified — built and gated 2026-08-01; on-engine test pending.
 - **`doc-drafter`.** Primer brief: `sp-doc-drafter`. Target stage: 4. Status: verified — built and gated 2026-08-01; on-engine test pending.
 - **`sad-diagram-maintainer`.** Primer brief: `sp-sad-diagram-maintainer`. Target stage: 4 (sad-update jobs). Status: verified — built standalone (merge into `doc-drafter` declined), gated 2026-08-01; on-engine test pending.
@@ -331,10 +328,9 @@ the operator. Rationale:
 | Documentation Standards | `reference/documentation-standards.md` (verified — 1.1, house-drafted) | The Stage 5 baseline: naming, structure, labeling, link hygiene, staleness thresholds, archive criteria |
 | Collaborative Sections Protocol | `reference/collaborative-sections-protocol.md` (verified — 1.1, house-drafted) | Open-section marker syntax, ownership, resolution rules, and the Stage 6 waiver gate |
 | AI-Refinement Handoff Contract | `reference/ai-refinement-handoff-contract.md` (verified, house-drafted) | The meeting job type's candidate-work-item output, shaped as ai-refinement Stage 01 input |
-| Commit Packet | `reference/commit-packet.md` (to-review) | Split-engine handoff into Rovo's Stages 06–07: header, validated pages with work-order lines, open sections, archive proposals, decisions left to the user, return slip — prefixed by the shared executor brief from `methodology/engine-handoff-contract.md` |
+| Commit Packet | `reference/commit-packet.md` (verified) | Split-engine handoff into Rovo's Stages 06–07: header, validated pages with work-order lines, open sections, archive proposals, decisions left to the user, return slip — prefixed by the shared executor brief from `methodology/engine-handoff-contract.md` |
 | Custody Model | `reference/custody-model.md` (verified — 1.1, house-drafted) | Doc-registry index shape, freshness signals, archive procedure, standing-custodian operating notes |
 | Confluence Instantiation Guide | `reference/confluence-instantiation-guide.md` (verified — 1.1, house-drafted) | Page-tree structure, property mapping, and operator checklist for Confluence migration and Rovo deployment — prepared, not executed |
-| Flow Primer Brief | `flow-foundry/backlog-flow-starters/fp-documentarian.md` | Original crystallized intent this flowspace was built from |
 | Provenance spec | `methodology/provenance-spec.md` | Frontmatter rules for all artifacts |
 | Governance & Audit | `methodology/governance-and-audit.md` | Gate requirements |
 | Source-Repo Protocol | `methodology/source-repo-protocol.md` | Source-repo rules, engine handoffs (§4), published copies (§6) |

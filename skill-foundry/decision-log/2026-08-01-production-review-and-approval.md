@@ -1,5 +1,5 @@
 ---
-id: production-review-20260801
+id: skill-foundry-production-review-20260801
 type: decision-log
 created: 2026-08-01
 title: "Verified Production Skills Audit & Approval — August 2026"

@@ -1,12 +1,12 @@
 ---
 id: portfolio-rationalization-stage-03p
-title: "Stage 03P — Current State Analysis (Pivot)"
+title: "portfolio-rationalization · Stage 03P — Current State Analysis (Pivot)"
 type: stage-context
 stage: "3p"
 review-intensity: heavy
 artifact-version: "1.1"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-29
 updated: 2026-12-12
 owner: operator
@@ -20,7 +20,7 @@ related:
   - "[[portfolio-rationalization-stage-03]]"
 ---
 
-# Stage 03P — Current State Analysis (Pivot)
+# portfolio-rationalization · Stage 03P — Current State Analysis (Pivot)
 
 > Not a numbered stage in the main 1–6 sequence — a documented alternate
 > terminal, reached only when Stage 03 ends without a confirmed dictionary

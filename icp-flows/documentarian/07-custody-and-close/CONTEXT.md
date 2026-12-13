@@ -1,12 +1,12 @@
 ---
 id: documentarian-stage-07
-title: "Stage 07 — Custody & Close"
+title: "documentarian · Stage 07 — Custody & Close"
 type: stage-context
 stage: 7
 review-intensity: heavy
 artifact-version: "1.2"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-15
 updated: 2026-12-12
 owner: operator
@@ -21,7 +21,7 @@ related:
   - "[[documentarian-commit-packet]]"
 ---
 
-# Stage 07 — Custody & Close
+# documentarian · Stage 07 — Custody & Close
 
 ## Inputs
 

@@ -1,12 +1,12 @@
 ---
 id: accomplishments-digest-stage-04
-title: "Stage 04 — Gather — Microsoft 365"
+title: "accomplishments-digest · Stage 04 — Gather — Microsoft 365"
 type: stage-context
 stage: 4
 review-intensity: light
 artifact-version: "1.0"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-10-27
 updated: 2026-10-28
 owner: operator
@@ -20,7 +20,7 @@ related:
   - "[[doc-evidence-gatherer]]"
 ---
 
-# Stage 4 — Gather — Microsoft 365 (`CONTEXT.md`)
+# accomplishments-digest · Stage 4 — Gather — Microsoft 365 (`CONTEXT.md`)
 
 ## Inputs
 

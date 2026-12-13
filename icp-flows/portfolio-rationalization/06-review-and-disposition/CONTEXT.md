@@ -1,12 +1,12 @@
 ---
 id: portfolio-rationalization-stage-06
-title: "Stage 06 — Review & Disposition Capture"
+title: "portfolio-rationalization · Stage 06 — Review & Disposition Capture"
 type: stage-context
 stage: 6
 review-intensity: heavy
 artifact-version: "1.1"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-28
 updated: 2026-12-12
 owner: operator
@@ -20,7 +20,7 @@ related:
   - "[[close-score-model]]"
 ---
 
-# Stage 06 — Review & Disposition Capture
+# portfolio-rationalization · Stage 06 — Review & Disposition Capture
 
 > The human loop, and the flow's terminal stage. Everything upstream produced a
 > recommendation; this stage records what people actually decided — which is

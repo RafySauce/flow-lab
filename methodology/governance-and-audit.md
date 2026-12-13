@@ -4,7 +4,7 @@ title: "Governance and Audit — The Gates"
 type: specification
 artifact-version: "1.3"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-02
 updated: 2026-08-05
 source: human+ai

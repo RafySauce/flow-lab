@@ -1,6 +1,6 @@
 ---
 id: comms-builder-stage-03
-title: "Stage 03 — Audience Design"
+title: "comms-builder · Stage 03 — Audience Design"
 type: stage-context
 stage: 3
 review-intensity: heavy
@@ -20,7 +20,7 @@ related:
   - "[[audience-segment-view]]"
 ---
 
-# Stage 3 — Audience Design (`CONTEXT.md`)
+# comms-builder · Stage 3 — Audience Design (`CONTEXT.md`)
 
 ## Inputs
 

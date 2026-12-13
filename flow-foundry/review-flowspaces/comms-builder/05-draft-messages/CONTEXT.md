@@ -1,6 +1,6 @@
 ---
 id: comms-builder-stage-05
-title: "Stage 05 — Draft Messages"
+title: "comms-builder · Stage 05 — Draft Messages"
 type: stage-context
 stage: 5
 review-intensity: light
@@ -20,7 +20,7 @@ related:
   - "[[default-message-templates]]"
 ---
 
-# Stage 5 — Draft Messages (`CONTEXT.md`)
+# comms-builder · Stage 5 — Draft Messages (`CONTEXT.md`)
 
 ## Inputs
 

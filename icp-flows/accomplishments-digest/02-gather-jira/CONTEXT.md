@@ -1,12 +1,12 @@
 ---
 id: accomplishments-digest-stage-02
-title: "Stage 02 — Gather — Jira"
+title: "accomplishments-digest · Stage 02 — Gather — Jira"
 type: stage-context
 stage: 2
 review-intensity: light
 artifact-version: "1.1"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-08
 updated: 2026-10-27
 owner: operator
@@ -19,7 +19,7 @@ related:
   - "[[jira-accomplishments-gatherer]]"
 ---
 
-# Stage 2 — Gather — Jira (`CONTEXT.md`)
+# accomplishments-digest · Stage 2 — Gather — Jira (`CONTEXT.md`)
 
 ## Inputs
 

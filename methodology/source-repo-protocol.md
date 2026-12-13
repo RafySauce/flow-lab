@@ -2,11 +2,11 @@
 id: source-repo-protocol
 title: "Source-Repo Protocol — GitLab as the Sole Source of Truth"
 type: specification
-artifact-version: "3.1"
+artifact-version: "3.2"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-02
-updated: 2026-10-21
+updated: 2026-12-12
 owner: operator
 source: human+ai
 data-class: public
@@ -100,10 +100,25 @@ Rules unchanged from v1, for the same-repo handoff: the handoff **names its huma
 
 ## 6. Published copies (interim operating mode)
 
-While engines cannot reach the source-repo, a flow runs from a **published copy**: a snapshot of the flow's files placed where an engine can read it.
+While engines cannot reach the source-repo, a flow runs from a **published copy**: a snapshot of the method placed where an engine can read it.
 
-| Surface | Reader | Typical carrier |
-|---|---|---|
+- **Static document copy (Copilot).** The operator downloads the repository as a zip at a merged version, deletes the build history listed below, and replaces the whole SharePoint copy with what is left. An Agent Builder agent uses that copy as its knowledge source. It can read it but not write to it.
+- **Engine handoff (Rovo).** Rovo does not need a copy of the method. It runs the commit stage from the commit packet the producing engine hands it (`engine-handoff-contract.md`). A Confluence page copy of a flow is optional and follows the same rules.
+
+**What to delete after unzipping.** These folders and files are build history. They don't belong in the runtime copy, and leaving them in crowds out runtime files in SharePoint retrieval.
+
+- `flow-foundry/` and `skill-foundry/`, except the shared skills a live flow calls from `skill-foundry/review-skills/` (each HUB's stage list names them)
+- every `decision-log/` folder
+- every `reference/*-history.md` file
+
+Rules:
+
+- **Read-only.** A published copy is never edited in place. A fix found while running from a copy goes back to the source-repo as a change, then is republished.
+- **Version-stamped.** Each flow's `HUB.md` frontmatter carries its `artifact-version`, and the copy carries those files unchanged, so the reading engine and the human both see the version. No separate version table is kept here, because a hand-kept table in a public repo is always behind.
+- **Published by hand, after merge.** Publishing is a manual step the operator takes once a change merges. Nothing syncs automatically.
+- **Stale is visible, not silent.** At run time, the commit packet's version check (`engine-handoff-contract.md`, executor brief rule 1) catches a copy that is behind before anything is written.
+
+---|---|---|
 | The source-repo | Humans; agents with repo access | GitLab — the only editable copy |
 | Static document copy | Copilot (e.g. an Agent Builder agent's knowledge source) | Files uploaded to a SharePoint/OneDrive location |
 | Confluence page copy | Rovo | A page tree reproducing a flow's HUB, stages, and references |
@@ -126,6 +141,7 @@ Rules:
 
 ## Changelog
 
+- **3.2** (2026-12-12) — §6 describes the current practice: a whole-repo zip with build history deleted, for Copilot, and the commit packet for Rovo. The hand-kept version table is dropped because HUB frontmatter carries the version (2026-12-12 audit, M8 and S1).
 - **3.1** (2026-10-21) — **Renamed** `mirroring-protocol.md` → `source-repo-protocol.md`, `id` `mirroring-protocol` → `source-repo-protocol`. Section numbers unchanged. Citing documents swept in the same change: handoff citations that read §5 now read §4; documents describing the retired structure mapping, sync, drift check, and "mirror" were rewritten to the source-repo / published-copy model. Decision logs are append-only and keep the old name. Rationale: `flow-foundry/decision-log/2026-10-21-source-repo-protocol-rename-and-citation-sweep.md`.
 - **3.0** (2026-10-21) — **Interim operating mode recorded.** Engines cannot yet reach the source-repo; flows run from hand-published copies, and Rovo commits work produced by a Copilot Agent Builder agent. §1 now separates the target state (engines ground on GitLab) from the interim (published copies); §4 splits into same-repo handoffs (state only, unchanged) and the **commit packet** for blind executors (new `engine-handoff-contract.md`); new §6 defines published copies — read-only, version-stamped, published by hand after merge — with a version note. Section numbers 1–5 kept stable for existing citations; filename and `id` kept, rename queued. Raised by the operator. Rationale: `flow-foundry/decision-log/2026-10-21-engine-handoff-contract-and-published-copies.md`.
 - **2.0** (2026-07-16) — **Architecture correction: GitLab is the sole source of truth.** Retitled from "Mirroring Protocol — Atlassian Primary ⇄ Copilot Git Mirror" to "Source-Repo Protocol" (filename and `id` kept stable so existing references resolve); operator confirmed **source-repo** as the house term for the instance repository, and that Rovo's read access to it is via the Rovo GitLab connector. Removed the Confluence-primary/git-mirror split and everything that existed to serve it: the structure mapping (old §2), the sync procedure and `MIRROR-STATE.md` (old §3), the drift check (old §4), and Confluence-native mechanics (old §7). Added: external-systems section (Confluence/Jira/ServiceNow as integration targets), git-native change discipline. Kept: the Rovo⇄Copilot handoff artifact (simplified to single-surface paths) and the what-does-not-enter rules. Rationale and impact: `flow-foundry/decision-log/2026-07-16-gitlab-sole-source-of-truth.md`.

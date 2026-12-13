@@ -1,12 +1,12 @@
 ---
 id: documentarian-stage-04
-title: "Stage 04 — Draft & Update"
+title: "documentarian · Stage 04 — Draft & Update"
 type: stage-context
 stage: 4
 review-intensity: light
 artifact-version: "1.1"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-15
 updated: 2026-12-12
 owner: operator
@@ -22,7 +22,7 @@ related:
   - "[[sp-sad-diagram-maintainer]]"
 ---
 
-# Stage 04 — Draft & Update
+# documentarian · Stage 04 — Draft & Update
 
 ## Inputs
 

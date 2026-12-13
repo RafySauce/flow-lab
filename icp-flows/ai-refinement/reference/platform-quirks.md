@@ -4,7 +4,7 @@ title: "Platform Quirks — AI Refinement"
 type: specification
 artifact-version: "1.1"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-08-05
 updated: 2026-12-12
 owner: operator

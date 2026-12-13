@@ -1,12 +1,12 @@
 ---
 id: documentarian-stage-01
-title: "Stage 01 — Intake & Routing"
+title: "documentarian · Stage 01 — Intake & Routing"
 type: stage-context
 stage: 1
 review-intensity: heavy
 artifact-version: "1.1"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-15
 updated: 2026-12-12
 owner: operator
@@ -20,7 +20,7 @@ related:
   - "[[documentation-standards]]"
 ---
 
-# Stage 01 — Intake & Routing
+# documentarian · Stage 01 — Intake & Routing
 
 ## Inputs
 

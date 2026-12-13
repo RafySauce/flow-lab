@@ -4,7 +4,7 @@ title: "Decision Log — Maturity Paths Supersede Fast-Track (ai-refinement)"
 type: decision-log
 artifact-version: "1.0"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-12-12
 updated: 2026-12-12
 owner: operator

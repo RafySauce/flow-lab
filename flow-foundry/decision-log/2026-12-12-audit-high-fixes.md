@@ -4,7 +4,7 @@ title: "Decision Log — 2026-12-12 Audit, High Findings H1 to H4"
 type: decision-log
 artifact-version: "1.0"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-12-12
 updated: 2026-12-12
 owner: operator

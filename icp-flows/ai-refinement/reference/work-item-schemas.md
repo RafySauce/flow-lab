@@ -4,7 +4,7 @@ title: "Work Item Schemas — Refinable Set (House Extension)"
 type: specification
 artifact-version: "1.12"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-03
 updated: 2026-12-12
 owner: operator
@@ -19,58 +19,14 @@ related:
 
 # Work Item Schemas — Refinable Set
 
-The single schema registry Stage 01 loads from, and since 1.10 the only
-schema authority for every type. The retired hybrid clipping used to define
-`solution_epic` and `feature` and win on divergence; that split ended when the
-clipping was retired (`../decision-log/2026-12-12-retire-hybrid-clipping.md`),
-and `feature.children` here (which includes `bug`) is now simply correct
-rather than a documented divergence. The `story`, `task`, and
-`spike` schemas below are house extensions at `truth-level: to-review`:
-operator ratification, and confirmation against the real Jira project
-configuration at instantiation, are still owed (see the decision log,
-`../decision-log/2026-07-03-work-item-schema-extension.md`). **1.1** adds
-`type_of_work`/`work_category` to `story` and `spike` (they were already on
-`feature` and `task`) per an operator-observed defect on the first on-engine
-run — see `../decision-log/2026-07-03-stage06-feedback-revision.md`; this
-lands in the same to-review bundle awaiting ratification, not a separate
-approval. **1.2** brings `portfolio_epic` into the refinable set (top of the
-hierarchy, parent of `solution_epic`) and adds `bug` as a house-authored peer
-of `story`/`task`/`spike` under `feature` — both are house extensions at
-`truth-level: to-review`, same as `story`/`task`/`spike` before them; see
-`../decision-log/2026-07-07-portfolio-epic-and-bug-type-extension.md`. **1.3** (operator feedback) simplifies `bug` from
-four bug-specific custom fields down to a single standard `description`
-field (steps to reproduce, expected result, actual result, severity, and
-environment now fold into that one field's content instead of living as
-separate custom fields) and confirms `portfolio_epic`'s field set is
-unchanged — the operator affirmed it should carry every field `solution_epic`
-carries, which 1.2 already implemented; see
-`../decision-log/2026-07-07-bug-field-simplification-and-portfolio-epic-confirmation.md`.
-**1.4** adds a cross-cutting note (see "Mandatory labels," below) that every
-committed item carries the two labels defined by the `mandatory_labels` house
-amendment in `ai-refinement-rules.md` — no `fields:` changes for any type,
-since labels aren't schema fields; see
-`../decision-log/2026-07-15-provenance-and-planning-labels.md`. **1.5**
-updates that note: the provenance label is now `refine-ai-flow-v<version>`
-(this flowspace's own `artifact-version`), replacing the static
-`refine-ai-built`, and states the label's purpose (pending-review flag,
-removed by the team once review is complete); see
-`../decision-log/2026-07-28-provenance-label-versioning.md`. **1.6** adds a
-second cross-cutting note (see "Bulk creation mode," below) recording that
-bulk creation mode changes cadence only — every schema here applies per item
-unchanged, and a row whose context cannot support a required field is reported
-underspecified rather than padded to satisfy it; no `fields:` changes for any
-type; see `../decision-log/2026-07-31-bulk-creation-mode.md`. **1.7** adds a
-third cross-cutting note ("Hierarchy levels and field capability," below)
-clarifying that this registry's `children:` relationships encode design
-intent, not a live project's actual configured hierarchy or field metadata —
-both are now confirmed at Stage 06 commit time per the
-`commit_boundary_hardening` house amendment; no `fields:` changes for any
-type; see `../decision-log/2026-08-05-rovo-session-friction-fixes.md`. **1.8**
-adds `app_code` and `root_cause` to `bug` as required custom fields (operator
-instruction: every bug the ai-refinement flow generates must state which
-application it affects and why the defect occurs, not only what was
-observed) — `bug` moves from three required fields to five; see
-`../decision-log/2026-08-21-bug-root-cause-and-app-code-fields.md`.
+The single schema registry Stage 01 loads from, and the only schema
+authority for every type. The `story`, `task`, `spike`, `portfolio_epic` and
+`bug` schemas are house extensions, still to be confirmed against the real
+Jira project configuration at instantiation. Rules that apply to every type
+(labels, bulk, maturity, hierarchy, the scope field) are defined in
+`ai-refinement-rules.md` and `maturity-paths.md`. The notes below only say
+how each one touches this registry. Version history is in
+`ai-refinement-history.md` and the decision logs.
 
 ## Refinable set and out-of-scope types
 
@@ -88,82 +44,24 @@ Spike | Bug) → Sub-Task. This pipeline refines seven of the eight:
 | `bug` | Yes | House extension below — peer of `story`/`task`/`spike` under `feature`; reported defect captured as summary + description + app_code + root_cause + acceptance criteria, same shape discipline as every other type. |
 | `sub_task` | No | Execution breakdown created directly in Jira under an already-committed parent; carries no independent business value to elicit, so the pipeline adds nothing. If selected at Stage 01, redirect. |
 
-## Mandatory labels (cross-cutting; house extension, 2026-07-15; revised 2026-07-28)
+## Cross-cutting rules that touch this registry
 
-Every item this pipeline commits carries the two labels defined by the
-`mandatory_labels` house amendment in `ai-refinement-rules.md`:
-`refine-ai-flow-v<version>` (the concrete value WR-01 states in `../HUB.md`,
-which is the HUB's own `artifact-version` — all seven refinable types, every mode; replaces the
-earlier static `refine-ai-built`, not added alongside it) and, for `feature`,
-`story`, `task`, `spike`, `bug` only, a `<team_code>-<yyyy>-q<n>` planning
-label (`portfolio_epic`/`solution_epic` sit at a multi-year/multi-quarter
-outcome horizon and are exempt from the second label's gate). The provenance
-label's purpose: it flags an item as AI-produced and pending team review; the
-team removes it once their review of the item is complete. These are Jira
-labels, not schema fields, so no `fields:` entry changes below — Stage 01
-states the provenance label (no query needed, unlike team_code) and resolves
-the planning label's two components, Stage 05 runs a distinct mandatory-label
-check (a warn-and-bypass gate, not a hard halt), and Stage 06 applies them at
-commit. See `../decision-log/2026-07-28-provenance-label-versioning.md` (and
-`../decision-log/2026-07-15-provenance-and-planning-labels.md` for the
-labels' original introduction).
-
-## Bulk creation mode (cross-cutting; house extension, 2026-07-31)
-
-Nothing in this registry changes for bulk creation mode
-(`bulk_creation_acknowledgment` in `ai-refinement-rules.md`), and that is the
-point worth stating rather than leaving to inference: **bulk compresses
-cadence, not standards.** Every schema below applies per item exactly as it
-does in a single-item run — the same required-field set for the type, the same
-extension field constraints, the same mandatory labels, the same formatting
-rules. Acceptance criteria in particular stays a hard gate for every item in a
-batch; nothing about an item arriving in a set of forty relaxes it.
-
-What differs is only how the fields get filled and confirmed: drafted from the
-provided context and confirmed per item at one batch review, rather than
-elicited and confirmed per field. Where a row's context does not support a
-required field, the item is reported **underspecified with that field named**
-and falls out of the batch — it is never padded to satisfy the schema, because
-a fabricated field passes this registry's checks exactly as well as a real one.
-A mixed-type set is permitted (a feature's children may legitimately include
-stories, tasks, and a spike); each row loads its own type's schema from below.
-See `../decision-log/2026-07-31-bulk-creation-mode.md`.
-
-## Maturity paths (cross-cutting; house extension, 2026-12-12)
-
-The required-field lists below hold on every path that commits. What changes
-by path is the state each field may be in, not which fields are required.
-On the Scaffold path every required field is present, but some may be
-provisional or hold open questions, written as questions. The canonical
-rules, including which fields may hold what, are in `maturity-paths.md`
-("Field completeness"). A committed scaffold also carries the
-`refine-scaffolded-item` label (WR-11), a Jira label, not a schema field.
-
-## Hierarchy levels and field capability (cross-cutting; house extension, 2026-08-05)
-
-This registry's `children:` relationships below encode this pipeline's
-*design intent* for the hierarchy — Portfolio Epic → Solution Epic → Feature
-→ (Story | Task | Spike | Bug) → Sub-Task. They are not a substitute for the
-target Jira project's own configured issue-type hierarchy, which can diverge
-from this design (a different project's board may not carry every level, or
-may number them differently). Stage 06 confirms the actual live hierarchy
-level of both the proposed parent and the item being committed before
-setting any parent link — `parent.hierarchyLevel == child.hierarchyLevel +
-1` — rather than relying on this registry's `children:` list alone; a
-mismatch halts the commit and offers structurally valid alternatives instead
-of reaching the API as a failed write. See the `commit_boundary_hardening`
-house amendment in `ai-refinement-rules.md` and Stage 06's Process for the
-full validation and recovery flow.
-
-The same commit-time discipline applies to custom-field mapping: this
-registry names the required fields per type, but a project's actual field
-metadata (e.g. a field typed `string` rather than `doc`) does not by itself
-determine what content that field will accept. Stage 06 tests each custom
-field's real capability (ADF, then plain text, then a description fallback
-with the gap named) rather than assuming the safest-looking option — the
-registry stays the source of *which* fields are required; it does not claim
-to know how each will actually accept content on a given instance. See
-`../decision-log/2026-08-05-rovo-session-friction-fixes.md`.
+- **Mandatory labels** (`mandatory_labels`, WR-01 and WR-02 in `../HUB.md`).
+  The provenance label and the planning label are Jira labels, not schema
+  fields, so no `fields:` entry below carries them. Portfolio and Solution
+  Epics are exempt from the planning label.
+- **Bulk creation mode** (`bulk_creation_acknowledgment`). Bulk changes
+  cadence, not standards: every schema applies per item unchanged, and a row
+  whose context can't support a required field is reported underspecified,
+  never padded. A mixed-type set loads each row's own schema.
+- **Maturity paths** (`maturity-paths.md`, "Field completeness"). The
+  required-field lists hold on every path that commits. The path changes the
+  state a field may be in, not which fields are required. A committed
+  scaffold also carries `refine-scaffolded-item` (WR-11).
+- **Hierarchy and field capability** (`commit_boundary_hardening`). The
+  `children:` lists encode design intent, not a live project's hierarchy.
+  Stage 06 confirms the live hierarchy levels and each custom field's real
+  capability before writing.
 
 ## Schemas
 

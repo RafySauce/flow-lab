@@ -1,12 +1,12 @@
 ---
 id: statik-adoption-stage-04
-title: "Stage 04 — Capability Analysis"
+title: "statik-adoption · Stage 04 — Capability Analysis"
 type: stage-context
 stage: 4
 review-intensity: light
 artifact-version: "1.1"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-08-01
 updated: 2026-12-12
 owner: operator
@@ -20,7 +20,7 @@ related:
   - "[[board-evidence-requirements]]"
 ---
 
-# Stage 04 — Capability Analysis
+# statik-adoption · Stage 04 — Capability Analysis
 
 Covers **STATIK step 4**: what the service is actually capable of delivering,
 from historical data — lead time, throughput, predictability, quality, and

@@ -4,7 +4,7 @@ title: "Skill Primer Brief — Accomplishments Docx Stylizer 2.0 (Revision)"
 type: skill-primer-brief
 artifact-version: "1.0"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-10-27
 updated: 2026-10-27
 owner: operator
@@ -19,7 +19,7 @@ related: ["[[accomplishments-digest]]", "[[accomplishments-docx-stylizer]]", "[[
 > A revision of the verified `produced-skills/accomplishments-docx-stylizer`
 > (1.0), demanded by `accomplishments-digest` 2.0, Stage 9 (Word Output).
 > Intake record:
-> `flow-foundry/backlog-flow-starters/fp-accomplishments-digest-m365-servicenow.md`.
+> `flow-foundry/completed-flow-starters/fp-accomplishments-digest-m365-servicenow.md`.
 > When this revision is built, the skill returns to `to-review` until it passes the gate again.
 
 ## Purpose

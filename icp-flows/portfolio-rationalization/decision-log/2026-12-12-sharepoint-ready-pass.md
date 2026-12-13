@@ -4,7 +4,7 @@ title: "Decision Log — SharePoint-Ready Pass (portfolio-rationalization)"
 type: decision-log
 artifact-version: "1.0"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-12-12
 updated: 2026-12-12
 owner: operator

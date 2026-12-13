@@ -4,7 +4,7 @@ title: "Docx Minimal Default Style — Accomplishments Word Output"
 type: template
 artifact-version: "1.1"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-14
 updated: 2026-10-27
 owner: operator

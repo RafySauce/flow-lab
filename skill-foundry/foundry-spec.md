@@ -4,7 +4,7 @@ title: "Skill Foundry — Method Spec"
 type: specification
 artifact-version: "1.6"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-02
 updated: 2026-10-09
 source: human+ai
@@ -69,7 +69,7 @@ Then the operator — never the foundry — moves the skill from `review-skills/
 - A deployed skill that changes engines, changes behavior, or goes stale gets re-reviewed; superseded versions go `status: replaced` + `superseded-by`.
 - A periodic collision/coverage audit (fold into the quarterly audit pass, `governance-and-audit.md` §8) reads all skill boundaries against each other.
 
-## 7. What this foundry is not
+## 6. What this foundry is not
 
 - **Not an explorer.** It doesn't decide whether a capability should exist; a reopened "what is this for" goes back to a thinking session.
 - **Not the flow-foundry.** Multi-stage workflows are flowspaces; it hands them off.

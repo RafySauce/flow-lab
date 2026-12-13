@@ -1,6 +1,6 @@
 ---
 id: executive-slide-digest-stage-05
-title: "Stage 05 — Stylize to .pptx"
+title: "executive-slide-digest · Stage 05 — Stylize to .pptx"
 type: stage-context
 stage: 5
 review-intensity: light
@@ -19,7 +19,7 @@ related:
   - "[[executive-slide-pptx-stylizer]]"
 ---
 
-# Stage 5 — Stylize to .pptx (`CONTEXT.md`)
+# executive-slide-digest · Stage 5 — Stylize to .pptx (`CONTEXT.md`)
 
 ## Inputs
 

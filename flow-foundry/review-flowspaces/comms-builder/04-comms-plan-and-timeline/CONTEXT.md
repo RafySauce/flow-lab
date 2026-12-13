@@ -1,6 +1,6 @@
 ---
 id: comms-builder-stage-04
-title: "Stage 04 — Comms Plan & Timeline"
+title: "comms-builder · Stage 04 — Comms Plan & Timeline"
 type: stage-context
 stage: 4
 review-intensity: light
@@ -21,7 +21,7 @@ related:
   - "[[design-system-binding]]"
 ---
 
-# Stage 4 — Comms Plan & Timeline (`CONTEXT.md`)
+# comms-builder · Stage 4 — Comms Plan & Timeline (`CONTEXT.md`)
 
 ## Inputs
 

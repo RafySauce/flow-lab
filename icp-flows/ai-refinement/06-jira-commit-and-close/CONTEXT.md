@@ -1,12 +1,12 @@
 ---
 id: ai-refinement-stage-06
-title: "Stage 06 — Jira Commit & Close"
+title: "ai-refinement · Stage 06 — Jira Commit & Close"
 type: stage-context
 stage: 6
 review-intensity: heavy
 artifact-version: "1.16"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-03
 updated: 2026-12-12
 owner: operator
@@ -21,7 +21,7 @@ related:
   - "[[ai-refinement-commit-packet]]"
 ---
 
-# Stage 06 — Jira Commit & Close
+# ai-refinement · Stage 06 — Jira Commit & Close
 
 ## Inputs
 
@@ -43,9 +43,8 @@ related:
 ## Process
 
 `Layer-3: jira-commit` (skill spec in
-`produced-skills/jira-commit/`, `to-review` as of 1.11 — content change
-2026-08-05, re-gate owed; previously re-gated and promoted 2026-08-01 on a
-confirmed Rovo live test)
+`produced-skills/jira-commit/`, `verified`, operator promotion 2026-12-12;
+last confirmed Rovo live test 2026-08-01)
 
 **Entering from a commit packet (split-engine run).** When Stages 01–05 ran
 in another engine, this stage starts from the commit packet

@@ -4,7 +4,7 @@ title: "Jira Portfolio Rationalization — Hygiene & Objective Alignment Review"
 type: flowspace
 artifact-version: "1.6"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-28
 updated: 2026-12-12
 owner: operator
@@ -76,10 +76,9 @@ flowchart LR
 > (a synthetic portfolio walked through all five skills in sequence),
 > evidence in
 > `skill-foundry/decision-log/2026-08-01-portfolio-rationalization-skill-batch-promotion.md`.
-> **Not yet closed:** no on-engine invocation, and the flowspace design
-> itself (this `HUB.md`) stays `to-review` pending the operator's sign-off on
-> that dry-run plus the three ratification items below (score calibration,
-> label rename, objective dictionary). Stage 6 remains an inline one-off with
+> **Not yet closed:** no on-engine invocation. The operator promoted this
+> `HUB.md` to `verified` on 2026-12-12; the three ratification items below
+> (score calibration, label rename, objective dictionary) stay open. Stage 6 remains an inline one-off with
 > no skill dependency.
 >
 > The diamond after Stage 3 is this flowspace's one genuine topology split,
@@ -253,7 +252,7 @@ on it.
 **Gap closure (2026-08-01):** all five Layer-3 skills were authored
 2026-07-28 and promoted `verified` 2026-08-01 following a simulated
 end-to-end run. Still open: no on-engine invocation for any of the five,
-and this flowspace design itself remains `to-review`. Evidence:
+and the flowspace design itself was promoted `verified` on 2026-12-12. Evidence:
 `skill-foundry/decision-log/2026-07-28-portfolio-rationalization-skill-batch.md`
 and
 `skill-foundry/decision-log/2026-08-01-portfolio-rationalization-skill-batch-promotion.md`.
@@ -301,8 +300,8 @@ instead of the source's raw column count; `jira-portfolio-ingest` and
 | Artifact | Location | Covers |
 |---|---|---|
 | Objective Dictionary — Template | `reference/objective-dictionary-template.md` (template) | Domain-neutral mold for authoring objective areas, keyword sets and weights, confidence thresholds, tie-break and secondary-match rules, the `Needs objective review` floor, and (§9) the method for inferring a candidate dictionary from the portfolio itself when none is supplied |
-| Close-Score Model & Recommendation Taxonomy | `reference/close-score-model.md` (to-review) | The five scoring dimensions with ceilings and ramps, the corroboration rule, the four recommendation bands, worked synthetic examples |
-| Export & Field Requirements | `reference/export-and-field-requirements.md` (to-review) | Required field set, live-Jira ⇄ export parity contract, normalization rules, field-completion denominator rule, degraded-signal handling |
+| Close-Score Model & Recommendation Taxonomy | `reference/close-score-model.md` (verified) | The five scoring dimensions with ceilings and ramps, the corroboration rule, the four recommendation bands, worked synthetic examples |
+| Export & Field Requirements | `reference/export-and-field-requirements.md` (verified) | Required field set, live-Jira ⇄ export parity contract, normalization rules, field-completion denominator rule, degraded-signal handling |
 | Provenance spec | `methodology/provenance-spec.md` | Frontmatter rules for all artifacts |
 | Governance & Audit | `methodology/governance-and-audit.md` | Gate requirements |
 | Work Item Schemas | `icp-flows/ai-refinement/reference/work-item-schemas.md` | Jira field names, type hierarchy, and label conventions this flow reads (never writes) |

@@ -1,12 +1,12 @@
 ---
 id: documentarian-stage-06
-title: "Stage 06 — Commit & Link"
+title: "documentarian · Stage 06 — Commit & Link"
 type: stage-context
 stage: 6
 review-intensity: heavy
 artifact-version: "1.3"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-15
 updated: 2026-12-12
 owner: operator
@@ -23,7 +23,7 @@ related:
   - "[[documentarian-commit-packet]]"
 ---
 
-# Stage 06 — Commit & Link
+# documentarian · Stage 06 — Commit & Link
 
 ## Inputs
 

@@ -1,12 +1,12 @@
 ---
 id: ai-refinement-stage-04
-title: "Stage 04 — Field-by-Field Refinement"
+title: "ai-refinement · Stage 04 — Field-by-Field Refinement"
 type: stage-context
 stage: 4
 review-intensity: light
 artifact-version: "1.10"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-07-03
 updated: 2026-12-12
 owner: operator
@@ -19,7 +19,7 @@ related:
   - "[[field-refinement-cadence]]"
 ---
 
-# Stage 04 — Field-by-Field Refinement
+# ai-refinement · Stage 04 — Field-by-Field Refinement
 
 ## Inputs
 

@@ -4,7 +4,7 @@ title: "Commit Packet — Documentarian to a Confluence Executor"
 type: specification
 artifact-version: "1.1"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-10-21
 updated: 2026-10-21
 owner: operator

@@ -1,6 +1,6 @@
 ---
 id: executive-slide-digest-stage-03
-title: "Stage 03 — Draft"
+title: "executive-slide-digest · Stage 03 — Draft"
 type: stage-context
 stage: 3
 review-intensity: light
@@ -19,7 +19,7 @@ related:
   - "[[executive-slide-drafter]]"
 ---
 
-# Stage 3 — Draft (`CONTEXT.md`)
+# executive-slide-digest · Stage 3 — Draft (`CONTEXT.md`)
 
 ## Inputs
 

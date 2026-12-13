@@ -4,7 +4,7 @@ title: "Supporting-Context Research — Stage 01 Step 8"
 type: specification
 artifact-version: "1.1"
 status: living
-truth-level: to-review
+truth-level: verified
 created: 2026-12-12
 updated: 2026-12-12
 owner: operator
