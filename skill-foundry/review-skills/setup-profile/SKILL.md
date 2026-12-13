@@ -17,11 +17,11 @@ description: >
 # --- provenance (house layer) ---
 id: setup-profile
 type: skill
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -106,8 +106,9 @@ define their own. A key that isn't listed here is not a profile key.
 **Forbidden in any value, whatever the request:** names of people, ticket or
 page content, customer data, financials, security architecture (hostnames,
 IPs, configurations, controls), unreleased org changes, and credentials.
-Copilot memory has no Purview audit or retention, so it holds only light
-internal facts.
+Copilot memory has no Purview audit or retention, so it holds only what
+the operator's classification binding allows for Copilot memory, which is
+often lower than the agent's own ceiling.
 
 ### Encoding
 
@@ -220,8 +221,10 @@ source tags.
 
 ## Data boundary
 
-- **Max data-class:** light internal: team codes, project and space keys,
-  and preferences.
+- **Handling role:** `ceiling` for **Copilot memory**, as the operator's
+  classification binding sets it (`methodology/provenance-spec.md`). In
+  practice: team codes, project and space keys, and preferences. With no
+  binding found, save nothing beyond those three kinds and say so.
 - **Engine:** the Copilot agent only, because it needs Work IQ. Rovo gets
   the values through the commit packet.
 - **Size:** about 14k characters, under the 20k per-skill limit. The
@@ -277,6 +280,9 @@ return slip.
 
 ## Changelog
 
+- **1.1** (2026-12-13) — Data boundary made scheme-neutral: the invented
+  "light internal" class is replaced by the Copilot-memory ceiling from the
+  operator's classification binding. Same intent, no class name.
 - **1.0** (2026-12-12) — Initial build from `sp-setup-profile` v0.4, on the
   operator's go-ahead. Change from the brief: the `provenance-label` key is
   dropped from the registry, because the `ai-refinement` runtime block (PR 69)

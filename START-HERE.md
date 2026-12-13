@@ -2,11 +2,11 @@
 id: start-here
 title: "Start Here — Running a Flow or Skill Right Now"
 type: specification
-artifact-version: "1.3"
+artifact-version: "1.4"
 status: living
 truth-level: draft
 created: 2026-07-27
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 data-class: public
@@ -140,7 +140,15 @@ Once the user names or picks one:
    requirements** list (WR entries) and a **Runtime block**, carry both for
    the whole run: every WR entry from where it is set to where it is
    checked, even when the stage file that applies it was not retrieved.
-2. Carry the Step 1 probe result in as context for the whole run. When a
+2. Find the operator's **classification binding** through the agent's own
+   configuration (its instructions or knowledge name where the corporate
+   guidance lives). It turns each stage's data-handling role (`ceiling`,
+   `publishable`) into real class names for the engine in use. This repo
+   never supplies class names. With no binding found, take the degrade path
+   in `methodology/provenance-spec.md`: every source is treated as
+   above-ceiling until the user confirms it, and the run records
+   `scheme: not bound`.
+3. Carry the Step 1 probe result in as context for the whole run. When a
    stage or skill reaches a point that assumes a live external system
    (a Jira commit, a Confluence read, a repo write) and the probe found that
    system unavailable, use that skill's stated degrade path rather than
@@ -163,7 +171,7 @@ Once the user names or picks one:
    - Any skill without a stated degrade path and a hard dependency on an
      unavailable system: say so plainly and ask the user how they'd like to
      proceed, rather than silently skipping a step.
-3. Everything else about the flow — human confirmation at every stage
+4. Everything else about the flow — human confirmation at every stage
    boundary, the persona, the review criteria — runs exactly as documented.
    This entry point changes *what happens at an external-system touchpoint
    when that system isn't connected*; it does not relax any review or
