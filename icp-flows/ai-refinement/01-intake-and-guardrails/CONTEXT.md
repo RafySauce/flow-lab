@@ -4,7 +4,7 @@ title: "Stage 01 — Intake & Guardrails"
 type: stage-context
 stage: 1
 review-intensity: heavy
-artifact-version: "1.21"
+artifact-version: "1.22"
 status: living
 truth-level: to-review
 created: 2026-07-03
@@ -90,9 +90,9 @@ is set-shaped and the user accepts bulk creation mode
    reliably verifiable.
 5. **Provenance label notice** — grouped with the other session-start
    guardrails above: tell the user plainly that every item this run commits
-   will carry `refine-ai-flow-v<version>` (state the concrete current value,
-   e.g. `refine-ai-flow-v1.18` — this flowspace's own `artifact-version`, no
-   query needed) as a Jira label, and why: it flags the item as AI-produced
+   will carry `refine-ai-flow-v<version>` (state the concrete value that
+   WR-01 states in `../HUB.md`, which is the HUB's own `artifact-version`;
+   no query needed) as a Jira label, and why: it flags the item as AI-produced
    and pending team review, and the team removes it once their review of the
    item is complete — removal is the review-completion signal. This is the
    flowspace's `mandatory_labels` house amendment

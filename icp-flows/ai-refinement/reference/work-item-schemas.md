@@ -2,7 +2,7 @@
 id: work-item-schemas
 title: "Work Item Schemas — Refinable Set (House Extension)"
 type: specification
-artifact-version: "1.11"
+artifact-version: "1.12"
 status: living
 truth-level: to-review
 created: 2026-07-03
@@ -92,8 +92,8 @@ Spike | Bug) → Sub-Task. This pipeline refines seven of the eight:
 
 Every item this pipeline commits carries the two labels defined by the
 `mandatory_labels` house amendment in `ai-refinement-rules.md`:
-`refine-ai-flow-v<version>` (this flowspace's own `artifact-version`, e.g.
-`refine-ai-flow-v1.18` — all seven refinable types, every mode; replaces the
+`refine-ai-flow-v<version>` (the concrete value WR-01 states in `../HUB.md`,
+which is the HUB's own `artifact-version` — all seven refinable types, every mode; replaces the
 earlier static `refine-ai-built`, not added alongside it) and, for `feature`,
 `story`, `task`, `spike`, `bug` only, a `<team_code>-<yyyy>-q<n>` planning
 label (`portfolio_epic`/`solution_epic` sit at a multi-year/multi-quarter

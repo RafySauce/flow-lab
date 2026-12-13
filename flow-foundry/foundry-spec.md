@@ -2,11 +2,11 @@
 id: flow-foundry-spec
 title: "Flow Foundry — Method Spec"
 type: specification
-artifact-version: "1.5"
+artifact-version: "1.6"
 status: living
 truth-level: to-review
 created: 2026-07-02
-updated: 2026-07-16
+updated: 2026-12-12
 source: human+ai
 data-class: public
 related: ["[[icp-primer]]", "[[provenance-spec]]", "[[skill-foundry-spec]]"]
@@ -53,7 +53,7 @@ Nine questions, answered (or consciously deferred, with a note) before authoring
 
 Produce the structure per [`templates/flowspace-scaffold.md`](templates/flowspace-scaffold.md):
 
-- **`HUB.md`**: provenance frontmatter (`type: flowspace`), purpose, the **Stage Flow Diagram** (a Mermaid `flowchart LR`, one node per stage — per `references/flow-diagram-guide.md`), the stage table (number, name, review-intensity, data boundary, Layer-3 status), and links.
+- **`HUB.md`**: provenance frontmatter (`type: flowspace`), purpose, the **Stage Flow Diagram** (a Mermaid `flowchart LR`, one node per stage — per `references/flow-diagram-guide.md`), the stage table (number, name, review-intensity, data boundary, Layer-3 status), the **Workflow-wide requirements** list (WR entries: each rule that spans stages, with where it is set, where it is checked and its source), the **Runtime block** (WR entries plus the setup-profile and harvest needs of a run), and links. An engine that runs the flow carries both for the whole run, so a rule survives a stage file that was not retrieved.
 - **One numbered folder per stage** (`01-<slug>/` …), each with a `CONTEXT.md` per [`templates/stage-context-template.md`](templates/stage-context-template.md) — the six-field contract:
   - **Inputs / Process / Outputs / Verify** — the ICM stage contract (§3.3).
   - **Review** — who reviews this stage's output, at what intensity (from the U-curve mapping), and what evidence the review leaves.
@@ -76,7 +76,7 @@ When the scaffold, Layer-3 triage, and agent-side pre-checks are complete, the f
 
 A flowspace promotes `to-review` → `verified` when three gates pass (checklist form in [`templates/validation-checklist.md`](templates/validation-checklist.md)):
 
-1. **Structural completeness** — every `CONTEXT.md` fully populated (no placeholders), `HUB.md` frontmatter valid with the stage table matching the folders one-for-one, source-repo mapping declared, Stage Flow Diagram present and matching the stage table (per the checklist in `references/flow-diagram-guide.md`) with rendering confirmed on GitLab.
+1. **Structural completeness** — every `CONTEXT.md` fully populated (no placeholders), `HUB.md` frontmatter valid with the stage table matching the folders one-for-one, source-repo mapping declared, Stage Flow Diagram present and matching the stage table (per the checklist in `references/flow-diagram-guide.md`) with rendering confirmed on GitLab, and the WR list and Runtime block present and populated, with every WR entry's set and checked stages existing in the stage table.
 2. **Layer-3 status declared** — every stage explicitly: referenced skill (with id), inlined one-off, or flagged gap (with brief id).
 3. **Human dry-run** — the operator walks the contracts in order and confirms: Inputs concretely scoped, Process actionable, Outputs specific enough to write the next Inputs from, Verify a real cross-stage check, Review and Data boundary consistent with the sanctioned-tool matrix.
 
@@ -98,6 +98,7 @@ On demand or on a schedule, gate 1 re-runs against any existing flowspace. Outpu
 
 ## Changelog
 
+- **1.6** (2026-12-12) — §3 and gate 1 now require the HUB's Workflow-wide requirements list and Runtime block, which five HUBs already carried but the method did not (audit H4).
 - **1.5** (2026-07-16) — Aligned with the architecture correction (GitLab as sole source of truth, `source-repo-protocol.md` 2.0). Setup questionnaire's "primary surface mapping" (Confluence space + git mirror) is now "source-repo mapping" (the instance's GitLab repo/path + external systems touched — "source-repo" is the operator-confirmed house term); the scaffold's `## Surfaces` section becomes `## Source-repo`; gate 1 and re-validation drop the Confluence rendering fallback and the mirror drift check (one surface — GitLab renders Mermaid natively; nothing to drift). Decision: `decision-log/2026-07-16-gitlab-sole-source-of-truth.md`.
 - **1.4** (2026-07-03) — Setup questionnaire gains a ninth question: stakeholder
   register availability for the target domain, with the ungrounded-mode

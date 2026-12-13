@@ -12,11 +12,11 @@ description: >
 # --- provenance (house layer) ---
 id: contract-reviewer
 type: skill
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
-truth-level: verified
+truth-level: to-review
 created: 2026-07-07
-updated: 2026-07-07
+updated: 2026-12-12
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -41,7 +41,8 @@ flowchart LR
     Start(["Trigger: flowspace stage<br/>contracts, pre-review needed"]):::start --> Read["Step 1 — Read contracts<br/>Load each stage's six-field CONTEXT.md"]:::process
     Read --> Test["Step 2 — Test six fields<br/>Inputs/Process/Outputs/Verify/<br/>Review/Data boundary"]:::process
     Test --> Draft["Step 3 — Attempt the handoff<br/>Draft next stage's Inputs from<br/>this stage's Outputs"]:::process
-    Draft --> Report["Step 4 — Emit findings<br/>Severity-ranked, quoting failing text"]:::process
+    Draft --> WR["Step 3a — Check the HUB<br/>WR list and Runtime block"]:::process
+    WR --> Report["Step 4 — Emit findings<br/>Severity-ranked, quoting failing text"]:::process
     Report --> Output(["Output: pre-review findings report<br/>(warm-up only, not gate 3)"]):::output
 
     classDef start fill:#1e293b,stroke:#94a3b8,color:#f1f5f9
@@ -90,6 +91,13 @@ flowchart LR
    "a validated schema" fails the draft attempt (validated how? which schema
    variant?); an Outputs field reading "the confirmed `work-item-schema.md`
    with `solution_epic` fields validated per Stage 05's checklist" passes it.
+3a. **Check the HUB's runtime contract.** `HUB.md` has a **Workflow-wide
+   requirements** list and a **Runtime block**. Every WR entry names where
+   it is set, where it is checked, and its source, and those stages exist in
+   the stage table. Every rule a stage applies across stage boundaries
+   appears as a WR entry. The Runtime block names the WR range and the
+   profile keys the run needs. A missing block or an entry with no set or
+   checked stage is `blocking`.
 4. **Emit the findings report, headed as a pre-review.** One entry per
    failing field, severity-ranked (`blocking` — the six-field test itself
    fails; `advisory` — passes the test but reads weak), every entry quoting
@@ -141,7 +149,10 @@ deliberately weak field of each of the six kinds:
 3. Every finding names which of the six fields it is and the stage it's in.
 4. The report's header states explicitly that this is a pre-review, not gate
    3.
+5. A seeded HUB with no Runtime block, or with a WR entry that names no
+   checked stage, is flagged `blocking`.
 
 ## Changelog
 
+- **1.1** (2026-12-12) — Step 3a checks the HUB's WR list and Runtime block (audit H4). Content change, so `to-review` until the gate is re-run.
 - **1.0** (2026-07-07) — Initial build from `sp-contract-reviewer`.

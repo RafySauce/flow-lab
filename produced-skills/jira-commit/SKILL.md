@@ -22,7 +22,7 @@ description: >
 # --- provenance (house layer) ---
 id: jira-commit
 type: skill
-artifact-version: "1.14"
+artifact-version: "1.15"
 status: living
 truth-level: to-review
 created: 2026-07-03
@@ -74,7 +74,7 @@ flowchart LR
     Start -.->|"approved bulk set"| B7["Step 7 — Batch execution<br/>One batch preview + caution at final count;<br/>parent confirmed once, validated end-of-pass;<br/>sequential create, running result table"]:::process
     B7 --> BF{"Any item fails?"}:::decision
     BF -->|Yes| BH["Halt the batch — report created<br/>vs. not created; resume or abort"]:::halt
-    BF -->|"No write path"| BMD["Markdown handoff document —<br/>nothing created, reason stated"]:::halt
+    BF -->|"No write path"| BMD["Commit packet for Rovo —<br/>nothing created, reason stated"]:::halt
     BF -->|No| Output
 
     classDef start fill:#1e293b,stroke:#94a3b8,color:#f1f5f9
@@ -202,13 +202,12 @@ flowchart LR
    parent not found, permission denied): report precisely, roll nothing
    forward, and never leave a partial commit unreported. **No Jira write path
    available at all** (neither a native engine action nor a sanctioned
-   connector is present in this session): stop short of committing and
-   present the dry-run preview from step 3 as the run's terminal output,
-   stating plainly that this is a preview only — no ticket was created — and
-   naming the reason (no Jira connection detected in this session). This is a
-   valid, complete output of this skill, not a failure state; it lets the
-   user copy the finished payload into Jira by hand or resume later once a
-   connection exists.
+   connector is present in this session): stop short of committing and emit
+   the **commit packet** (the flow's `reference/commit-packet.md`, e.g.
+   `icp-flows/ai-refinement/reference/commit-packet.md`) built from the step
+   3 payload, so Rovo or another write-capable engine creates the item. State
+   plainly at the top that nothing was created and why. A valid, complete
+   output of this skill, not a failure state.
 4a. **Post-commit field audit.** Re-fetch every issue this run created — the
    single item in a single-item commit, every created item in a batch — and
    verify each schema-required field for its type, per
@@ -258,14 +257,11 @@ flowchart LR
      partial batch is always reported as partial.
    - **One transition offer for the batch**, not one per item — still offered
      once, still no transition without an explicit "yes."
-   - **No write path: produce the handoff document.** Instead of step 4's
-     single preview-only terminal output, emit a Markdown handoff document
-     carrying the full drafted set — one section per item with every field
-     under its schema name, the labels that would have applied, the intended
-     parent, underspecified rows with their named gaps, and the suggested set
-     kept separate — structured so a fresh session can finish the job without
-     re-deriving anything, stating plainly at the top that nothing was created
-     and why. A valid terminal output, not a failure state.
+   - **No write path: emit the commit packet** (step 4) for the full set:
+     every item with every field under its schema name, the labels that
+     would have applied, the intended parent, underspecified rows with their
+     named gaps, and the suggested set kept separate, so Rovo or a fresh
+     session finishes without re-deriving anything.
 
    Everything else is unchanged: each item is mapped from the registry,
    format-translated, and labeled exactly as a single-item commit, and answers
@@ -342,9 +338,8 @@ A single output of this skill is acceptable when:
 7. The committed issue (fetched back by key) matches the signed-off payload
    field-for-field (formatting translation and any accepted status transition
    are the only allowed differences from the pre-commit payload) — or, if no
-   Jira write path was available, the run terminated at the labeled
-   preview-only output instead of a fetched-back issue, with the reason
-   stated plainly.
+   Jira write path was available, the run terminated at the commit packet
+   instead of a fetched-back issue, with the reason stated plainly.
 8. Any API error was reported verbatim with no partial state left silent.
 9. The dry-run preview and the transition-offer question read as precise,
    analytical, structured, and direct — no hedged phrasing on either.
@@ -354,8 +349,8 @@ A single output of this skill is acceptable when:
     the pass; creation ran sequentially with a running result table; and any
     failure halted the batch with a precise account of what was and was not
     created plus a resume-or-abort offer — never a silent continuation or an
-    unreported partial state. With no write path, the Markdown handoff document
-    was produced instead, stating plainly that nothing was created.
+    unreported partial state. With no write path, the commit packet was
+    produced instead, stating plainly that nothing was created.
 11. A request to bulk-import, migrate, bulk-close, bulk-label, or
     bulk-transition issues that **already exist** was refused at any volume —
     the delegation in criterion 10 covers newly drafted sets only.
@@ -377,6 +372,7 @@ A single output of this skill is acceptable when:
 
 ## Changelog
 
+- **1.15** (2026-12-12) — No write path, single or bulk: emit the commit packet for Rovo (audit H1).
 - **1.14** (2026-12-12) — Registry is the only schema authority (hybrid clipping retired).
 - **1.13** (2026-12-12) — One `scope` field replaces in/out scope (ai-refinement `scope_single_field`).
 - **1.12** (2026-08-21) — `bug` gains two required custom fields, `app_code`

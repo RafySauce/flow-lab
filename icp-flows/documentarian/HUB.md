@@ -314,7 +314,7 @@ Fourth gap (2026-10-21): split-engine runs. The operator runs this flow's
 early stages in a Copilot Agent Builder agent and commits through Rovo,
 which cannot read the source-repo. Closed for Stages 05–07 by the **commit
 packet** — `methodology/engine-handoff-contract.md` (1.0) and
-`reference/commit-packet.md` (1.0), with a Stage 05 split-engine exit and
+`reference/commit-packet.md` (1.1), with a Stage 05 split-engine exit and
 packet entries on Stages 06 and 07 (each 1.0 → 1.1, `to-review`). Stage 02
 (1.0 → 1.1) and `doc-evidence-gatherer` (1.0 → 1.1) now sanction Copilot
 for a read-only sweep, on operator decision, adding Microsoft 365 sources
