@@ -10,7 +10,7 @@ updated: YYYY-MM-DD
 owner: <accountable human>
 source: <human | human+ai>
 generated-by: <flow-foundry, if this brief comes from a Layer-3 gap; omit if hand-raised>
-data-class: <class name from your scheme; public in this repo>
+data-class: public   # this repo; in your tenancy, a class name from your scheme
 related: ["[[<flowspace-id>]] (if filed from a flowspace gap)"]
 ---
 

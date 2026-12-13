@@ -287,12 +287,12 @@ test per skill against its spec's seeded Review-criteria scenario;
 had a true on-engine invocation. Evidence:
 `skill-foundry/decision-log/2026-08-01-documentarian-skill-batch-promotion.md`.
 
-- **`doc-evidence-gatherer`.** Primer brief: `sp-doc-evidence-gatherer`. Target stage: 2. Status: verified — 1.1, operator promotion 2026-12-12 (Copilot sanctioned for read-only sweeps incl. Microsoft 365 sources, 2026-10-21); previously built and gated 2026-08-01; on-engine test pending.
+- **`doc-evidence-gatherer`.** Primer brief: `sp-doc-evidence-gatherer`. Target stage: 2. Status: verified — 1.2, operator promotion 2026-12-12 (Copilot sanctioned for read-only sweeps incl. Microsoft 365 sources, 2026-10-21); previously built and gated 2026-08-01; on-engine test pending.
 - **`doc-planner`.** Primer brief: `sp-doc-planner`. Target stage: 3. Status: verified — built and gated 2026-08-01; on-engine test pending.
 - **`doc-drafter`.** Primer brief: `sp-doc-drafter`. Target stage: 4. Status: verified — built and gated 2026-08-01; on-engine test pending.
 - **`sad-diagram-maintainer`.** Primer brief: `sp-sad-diagram-maintainer`. Target stage: 4 (sad-update jobs). Status: verified — built standalone (merge into `doc-drafter` declined), gated 2026-08-01; on-engine test pending.
 - **`doc-standards-validator`.** Primer brief: `sp-doc-standards-validator`. Target stage: 5. Status: verified — built and gated 2026-08-01; on-engine test pending.
-- **`confluence-page-commit`.** Primer brief: `sp-confluence-page-commit`. Target stage: 6. Status: verified — 1.1 (provenance label, 2026-10-21); built and gated 2026-08-01, re-promoted 2026-10-28 on operator instruction (`flow-foundry/decision-log/2026-10-28-operator-re-promotion.md`); on-engine test pending.
+- **`confluence-page-commit`.** Primer brief: `sp-confluence-page-commit`. Target stage: 6. Status: verified — 1.2 (provenance label 2026-10-21; handling roles 2026-12-13); built and gated 2026-08-01, re-promoted 2026-10-28 on operator instruction (`flow-foundry/decision-log/2026-10-28-operator-re-promotion.md`); on-engine test pending.
 - **`doc-custodian`.** Primer brief: `sp-doc-custodian`. Target stage: 7. Status: verified — built and gated 2026-08-01; on-engine test pending.
 - **`servicenow-kb-commit`.** Primer brief: `sp-servicenow-kb-commit`. Target stage: 6 (ServiceNow path). Status: **deferred** — designed-for gap; no sanctioned ServiceNow integration exists; brief filed 2026-07-15 so the gap stays registry-visible.
 

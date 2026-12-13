@@ -2,7 +2,7 @@
 id: accomplishments-digest
 title: "Accomplishments Digest — Multi-Source Performance-Review Prep"
 type: flowspace
-artifact-version: "2.3"
+artifact-version: "2.4"
 status: living
 truth-level: verified
 created: 2026-07-08
@@ -71,9 +71,9 @@ flowchart LR
 - **Stage 1: Frame.** Review intensity: heavy. Handling role: ceiling. Sanctioned engines: Rovo, Copilot. Layer-3: inline — human judgment + capability probe, no skill.
 - **Stage 2: Gather — Jira.** Review intensity: light. Handling role: ceiling. Sanctioned engines: Rovo (Copilot if sanctioned). Layer-3: `jira-accomplishments-gatherer` (verified — 1.2, `produced-skills/`).
 - **Stage 3: Gather — Confluence & Collaboration.** Review intensity: light. Handling role: ceiling. Sanctioned engines: Rovo (Copilot if sanctioned). Layer-3: `confluence-contribution-gatherer` (verified — 1.2, `produced-skills/`).
-- **Stage 4: Gather — Microsoft 365.** Review intensity: light. Handling role: ceiling (after screen). Sanctioned engines: runtime — any engine sanctioned for Graph. Layer-3: `m365-accomplishments-gatherer` (1.0, to-review, `skill-foundry/review-skills/`).
-- **Stage 5: Gather — ServiceNow.** Review intensity: light. Handling role: ceiling. Sanctioned engines: runtime — any engine sanctioned for ServiceNow; export mode on any. Layer-3: `servicenow-accomplishments-gatherer` (1.0, to-review, `skill-foundry/review-skills/`).
-- **Stage 6: Correlate.** Review intensity: heavy. Handling role: ceiling. Sanctioned engines: any whose ceiling covers it. Layer-3: `accomplishments-correlator` (1.0, to-review, `skill-foundry/review-skills/`).
+- **Stage 4: Gather — Microsoft 365.** Review intensity: light. Handling role: ceiling (after screen). Sanctioned engines: runtime — any engine sanctioned for Graph. Layer-3: `m365-accomplishments-gatherer` (1.1, to-review, `skill-foundry/review-skills/`).
+- **Stage 5: Gather — ServiceNow.** Review intensity: light. Handling role: ceiling. Sanctioned engines: runtime — any engine sanctioned for ServiceNow; export mode on any. Layer-3: `servicenow-accomplishments-gatherer` (1.2, to-review, `skill-foundry/review-skills/`).
+- **Stage 6: Correlate.** Review intensity: heavy. Handling role: ceiling. Sanctioned engines: any whose ceiling covers it. Layer-3: `accomplishments-correlator` (1.1, to-review, `skill-foundry/review-skills/`).
 - **Stage 7: Draft.** Review intensity: light. Handling role: ceiling. Sanctioned engines: any whose ceiling covers it. Layer-3: `accomplishments-drafter` (verified — 2.1, `produced-skills/`).
 - **Stage 8: Align & Publish.** Review intensity: heavy. Handling role: ceiling. Sanctioned engines: Rovo, Copilot. Layer-3: inline — human judgment, no skill.
 - **Stage 9: Word Output (optional).** Review intensity: light. Handling role: ceiling. Sanctioned engines: runtime — any that can produce `.docx`. Layer-3: `accomplishments-docx-stylizer` (verified — 2.1, `produced-skills/`).
@@ -103,7 +103,7 @@ retrieved.
   1. Checked: Stages 2 to 5, Stage 7 (mechanically), Stage 8 (human read),
   Stage 9.
 - **WR-03 Data class and screen.** At the engine's ceiling at most (per the operator's classification binding) after screening. Mail
-  and chat get the strictest screen, and anything above internal halts the
+  and chat get the strictest screen, and anything above-ceiling halts the
   run for re-scoping. Never a whole-mailbox sweep. Applies: Stages 4 and 5.
 - **WR-04 Other people.** Colleagues appear only as context (thankers,
   requesters, collaborators). Never evaluate a colleague, never compare the
@@ -186,13 +186,13 @@ Correlate stage, runtime engine selection, and Word styling as a stage
 skill. It also retires the companion `accomplishments-docx-finisher` flow.
 Rationale: `decision-log/2026-10-27-m365-servicenow-revision.md`.
 
-- **`jira-accomplishments-gatherer`.** Brief: `sp-jira-accomplishments-gatherer`. Target stage: 2. Status: verified — 1.1 (chat-session degrade path, 2026-07-27); re-promoted 2026-10-28 on operator instruction (`flow-foundry/decision-log/2026-10-28-operator-re-promotion.md`); deployment pending.
-- **`confluence-contribution-gatherer`.** Brief: `sp-confluence-contribution-gatherer`. Target stage: 3. Status: verified — 1.1 (chat-session degrade path, 2026-07-27); re-promoted 2026-10-28 on operator instruction (`flow-foundry/decision-log/2026-10-28-operator-re-promotion.md`); deployment pending.
-- **`m365-accomplishments-gatherer`.** Brief: `sp-m365-accomplishments-gatherer`. Target stage: 4. Status: built 1.0 — staged to-review, awaiting gate.
-- **`servicenow-accomplishments-gatherer`.** Brief: `sp-servicenow-accomplishments-gatherer`. Target stage: 5. Status: built 1.0 — staged to-review, awaiting gate.
-- **`accomplishments-correlator`.** Brief: `sp-accomplishments-correlator`. Target stage: 6. Status: built 1.0 — staged to-review, awaiting gate.
-- **`accomplishments-drafter`.** Brief: `sp-accomplishments-drafter-revision`. Target stage: 7. Status: verified — 2.0 (promoted 2026-12-12).
-- **`accomplishments-docx-stylizer`.** Brief: `sp-accomplishments-docx-stylizer-revision`. Target stage: 9. Status: verified — 2.0 (promoted 2026-12-12).
+- **`jira-accomplishments-gatherer`.** Brief: `sp-jira-accomplishments-gatherer`. Target stage: 2. Status: verified — 1.2 (chat-session degrade path 2026-07-27; handling roles 2026-12-13); re-promoted 2026-10-28 on operator instruction (`flow-foundry/decision-log/2026-10-28-operator-re-promotion.md`); deployment pending.
+- **`confluence-contribution-gatherer`.** Brief: `sp-confluence-contribution-gatherer`. Target stage: 3. Status: verified — 1.2 (chat-session degrade path 2026-07-27; handling roles 2026-12-13); re-promoted 2026-10-28 on operator instruction (`flow-foundry/decision-log/2026-10-28-operator-re-promotion.md`); deployment pending.
+- **`m365-accomplishments-gatherer`.** Brief: `sp-m365-accomplishments-gatherer`. Target stage: 4. Status: built 1.1 — staged to-review, awaiting gate.
+- **`servicenow-accomplishments-gatherer`.** Brief: `sp-servicenow-accomplishments-gatherer`. Target stage: 5. Status: built 1.2 — staged to-review, awaiting gate.
+- **`accomplishments-correlator`.** Brief: `sp-accomplishments-correlator`. Target stage: 6. Status: built 1.1 — staged to-review, awaiting gate.
+- **`accomplishments-drafter`.** Brief: `sp-accomplishments-drafter-revision`. Target stage: 7. Status: verified — 2.1 (2.0 promoted 2026-12-12).
+- **`accomplishments-docx-stylizer`.** Brief: `sp-accomplishments-docx-stylizer-revision`. Target stage: 9. Status: verified — 2.1 (2.0 promoted 2026-12-12).
 
 All five skills were built on 2026-10-27 and staged in
 `skill-foundry/review-skills/` at `to-review`; build rationale is in

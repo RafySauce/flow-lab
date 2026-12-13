@@ -2,11 +2,11 @@
 id: source-repo-protocol
 title: "Source-Repo Protocol — GitLab as the Sole Source of Truth"
 type: specification
-artifact-version: "3.2"
+artifact-version: "3.3"
 status: living
 truth-level: verified
 created: 2026-07-02
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 data-class: public
@@ -110,6 +110,7 @@ While engines cannot reach the source-repo, a flow runs from a **published copy*
 - `flow-foundry/` and `skill-foundry/`, except the shared skills a live flow calls from `skill-foundry/review-skills/` (each HUB's stage list names them)
 - every `decision-log/` folder
 - every `reference/*-history.md` file
+- `2603.16021v2.pdf` (the ICM paper; it is method background, not a runtime file)
 
 Rules:
 
@@ -118,29 +119,11 @@ Rules:
 - **Published by hand, after merge.** Publishing is a manual step the operator takes once a change merges. Nothing syncs automatically.
 - **Stale is visible, not silent.** At run time, the commit packet's version check (`engine-handoff-contract.md`, executor brief rule 1) catches a copy that is behind before anything is written.
 
----|---|---|
-| The source-repo | Humans; agents with repo access | GitLab — the only editable copy |
-| Static document copy | Copilot (e.g. an Agent Builder agent's knowledge source) | Files uploaded to a SharePoint/OneDrive location |
-| Confluence page copy | Rovo | A page tree reproducing a flow's HUB, stages, and references |
-
-Rules:
-
-- **Read-only.** A published copy is never edited in place. A fix found while running from a copy goes back to the source-repo as a change, then is republished.
-- **Version-stamped.** Every published copy shows the `artifact-version` of the flow's `HUB.md` it was made from, at the top, where the reading engine and the human both see it.
-- **Published by hand, after merge.** Publishing is a manual step the operator takes once a change merges in the source-repo. Nothing syncs automatically, and nothing here pretends to.
-- **Stale is visible, not silent.** Compare each copy's stamped version with the source `HUB.md` when publishing, and keep the note below current. At run time, the commit packet's version check (`engine-handoff-contract.md`, executor brief rule 1) catches a copy that is behind before anything is written.
-
-**Version note** — the operator updates this by hand on each publish. Surface types and versions only: no URLs, space keys, site names, or anything else that identifies a tenant belongs in this public repository.
-
-| Flow | Source-repo | Static document copy (Copilot) | Confluence copy (Rovo) | Last checked |
-|---|---|---|---|---|
-| `ai-refinement` | 1.26 | *(operator to record)* | 1.21 — behind | 2026-10-21 |
-| `documentarian` | 1.3 | *(operator to record)* | none | 2026-10-21 |
-
 ---
 
 ## Changelog
 
+- **3.3** (2026-12-13) — Removed the pre-3.2 Rules list and version table left below §6's new text, and added the ICM paper PDF to the delete list. Log: `2026-12-13-post-fix-sweep`.
 - **3.2** (2026-12-12) — §6 describes the current practice: a whole-repo zip with build history deleted, for Copilot, and the commit packet for Rovo. The hand-kept version table is dropped because HUB frontmatter carries the version (2026-12-12 audit, M8 and S1).
 - **3.1** (2026-10-21) — **Renamed** `mirroring-protocol.md` → `source-repo-protocol.md`, `id` `mirroring-protocol` → `source-repo-protocol`. Section numbers unchanged. Citing documents swept in the same change: handoff citations that read §5 now read §4; documents describing the retired structure mapping, sync, drift check, and "mirror" were rewritten to the source-repo / published-copy model. Decision logs are append-only and keep the old name. Rationale: `flow-foundry/decision-log/2026-10-21-source-repo-protocol-rename-and-citation-sweep.md`.
 - **3.0** (2026-10-21) — **Interim operating mode recorded.** Engines cannot yet reach the source-repo; flows run from hand-published copies, and Rovo commits work produced by a Copilot Agent Builder agent. §1 now separates the target state (engines ground on GitLab) from the interim (published copies); §4 splits into same-repo handoffs (state only, unchanged) and the **commit packet** for blind executors (new `engine-handoff-contract.md`); new §6 defines published copies — read-only, version-stamped, published by hand after merge — with a version note. Section numbers 1–5 kept stable for existing citations; filename and `id` kept, rename queued. Raised by the operator. Rationale: `flow-foundry/decision-log/2026-10-21-engine-handoff-contract-and-published-copies.md`.
