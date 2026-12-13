@@ -2,11 +2,11 @@
 id: ai-refinement-rules
 title: "AI Refinement — Rules"
 type: specification
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: verified
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -44,7 +44,7 @@ guardrails:
   data_safety:
     prohibit:
       - PII
-      - confidential data
+      - above-ceiling data (per the operator's classification binding)
 ```
 
 ## Persona contract

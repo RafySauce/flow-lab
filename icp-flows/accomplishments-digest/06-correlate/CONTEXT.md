@@ -4,11 +4,11 @@ title: "accomplishments-digest · Stage 06 — Correlate"
 type: stage-context
 stage: 6
 review-intensity: heavy
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: verified
 created: 2026-10-27
-updated: 2026-10-28
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -104,10 +104,10 @@ Result recorded as a one-line entry in the run's decision log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** `internal`, carried from the
+- **Handling role this stage works at:** `ceiling`, carried from the
   digests. There is no new external query here.
-- **Sanctioned engines for this stage:** any engine sanctioned for
-  `internal` content. This stage is pure synthesis of already-gathered
+- **Sanctioned engines for this stage:** any engine whose ceiling
+  covers this content. This stage is pure synthesis of already-gathered
   material.
 - A handoff into this stage from an engine outside this boundary is invalid —
   stop and re-route.

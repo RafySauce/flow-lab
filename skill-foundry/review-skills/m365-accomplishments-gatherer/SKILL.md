@@ -17,11 +17,11 @@ description: >
 # --- provenance (house layer) ---
 id: m365-accomplishments-gatherer
 type: skill
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -50,7 +50,7 @@ flowchart LR
     Probe -->|No| Skip(["Output: one-line declared skip<br/>(work/04-m365-digest.md)"]):::halt
     Probe -->|Yes| Scope["Step 2 — Build search plan<br/>Keys, identities, opt-ins;<br/>exclusion filters applied first"]:::process
     Scope --> Search["Step 3 — Targeted search<br/>Outlook, Teams, SharePoint/OneDrive,<br/>period-bound, never a sweep"]:::process
-    Search --> Class{"Confidential or restricted<br/>content surfaced?"}:::decision
+    Search --> Class{"Above-ceiling<br/>content surfaced?"}:::decision
     Class -->|Yes| Halt["Halt; flag and re-scope<br/>with the engineer"]:::halt
     Class -->|No| Distill["Step 4 — Classify and distill<br/>Recognition / resolution / ownership;<br/>paraphrase, cite by reference"]:::process
     Distill --> Trace["Step 5 — Trace-check<br/>Top items found or flagged;<br/>filters match Stage 1 one-for-one"]:::process
@@ -141,8 +141,7 @@ flowchart LR
      rather than explicit, add a confidence note ("inferred from the INC
      number in the subject; thread does not name the engineer's step").
 5. **Screen as you go; halt on high-class content.** Mail and chat get the
-   strictest screen of any source. If any item surfaces `confidential` or
-   `restricted` content (customer data, credentials, security architecture
+   strictest screen of any source. If any item surfaces above-ceiling content (customer data, credentials, security architecture
    detail), stop, flag it without repeating the content, and re-scope with
    the engineer before continuing. A pulled-in HR or personal thread is a
    filter failure: drop it, record that the filter missed, and tell the
@@ -182,9 +181,9 @@ nothing outside the confirmed search plan is read.
 
 ## Data boundary
 
-- Max data-class: `internal`, after screening. Raw mail and chat may hold
+- Handling role: `ceiling`, after screening. Raw mail and chat may hold
   higher-class content, which is why the exclusion filters run before
-  reading and why anything above `internal` triggers the halt. The digest
+  reading and why anything above the ceiling triggers the halt. The digest
   itself carries only paraphrased work facts and references.
 - Other people appear only as thankers, requesters, or collaborators. This
   skill never evaluates a colleague.
@@ -236,5 +235,6 @@ a synthetic credential string), a run is acceptable when:
 
 ## Changelog
 
+- **1.1** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.0** (2026-10-27) — Initial build from `sp-m365-accomplishments-gatherer`,
   the Layer-3 brief filed by `accomplishments-digest` 2.0 Stage 4.

@@ -2,11 +2,11 @@
 id: portfolio-rationalization
 title: "Jira Portfolio Rationalization — Hygiene & Objective Alignment Review"
 type: flowspace
-artifact-version: "1.6"
+artifact-version: "1.7"
 status: living
 truth-level: verified
 created: 2026-07-28
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -96,13 +96,13 @@ set, not one item at a time.
 
 ## Stage table
 
-- **Stage 1: Intake & Source Binding.** Review intensity: heavy. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `jira-portfolio-ingest` (verified, `produced-skills/`).
-- **Stage 2: Portfolio Profiling.** Review intensity: light. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `portfolio-profiler` (verified, `produced-skills/`).
-- **Stage 3: Objective Mapping.** Review intensity: heavy¹. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `objective-keyword-mapper` (verified, `produced-skills/`).
-- **Stage 3P: Current State Analysis (pivot)².** Review intensity: heavy. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: inline (one-off).
-- **Stage 4: Rationalization Scoring.** Review intensity: light. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `closure-scorer` (verified, `produced-skills/`).
-- **Stage 5: Recommendation & Disposition Packet.** Review intensity: light. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `disposition-packet-builder` (verified, `produced-skills/`).
-- **Stage 6: Review & Disposition Capture.** Review intensity: heavy. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: inline (one-off — the disposition taxonomy and capture protocol are specific to this flowspace).
+- **Stage 1: Intake & Source Binding.** Review intensity: heavy. Handling role: ceiling. Sanctioned engines: Rovo, Copilot. Layer-3: `jira-portfolio-ingest` (verified, `produced-skills/`).
+- **Stage 2: Portfolio Profiling.** Review intensity: light. Handling role: ceiling. Sanctioned engines: Rovo, Copilot. Layer-3: `portfolio-profiler` (verified, `produced-skills/`).
+- **Stage 3: Objective Mapping.** Review intensity: heavy¹. Handling role: ceiling. Sanctioned engines: Rovo, Copilot. Layer-3: `objective-keyword-mapper` (verified, `produced-skills/`).
+- **Stage 3P: Current State Analysis (pivot)².** Review intensity: heavy. Handling role: ceiling. Sanctioned engines: Rovo, Copilot. Layer-3: inline (one-off).
+- **Stage 4: Rationalization Scoring.** Review intensity: light. Handling role: ceiling. Sanctioned engines: Rovo, Copilot. Layer-3: `closure-scorer` (verified, `produced-skills/`).
+- **Stage 5: Recommendation & Disposition Packet.** Review intensity: light. Handling role: ceiling. Sanctioned engines: Rovo, Copilot. Layer-3: `disposition-packet-builder` (verified, `produced-skills/`).
+- **Stage 6: Review & Disposition Capture.** Review intensity: heavy. Handling role: ceiling. Sanctioned engines: Rovo, Copilot. Layer-3: inline (one-off — the disposition taxonomy and capture protocol are specific to this flowspace).
 
 ¹ Stage 3 breaks the U-curve default (heavy at the ends, light in the middle)
 with stated cause: objective mapping is the highest-judgment content in the
@@ -133,7 +133,7 @@ retrieved.
   only the exact parent keys that the bound set already references, after
   the operator elects to resolve them, and never runs a second whole-project
   or JQL query. Set: Stage 01.
-- **WR-03 Data class.** Internal at most, and anything above it halts the
+- **WR-03 Data class.** At the engine's ceiling at most (per the operator's classification binding), and anything above it halts the
   run instead of being redacted and carried forward. Set: Stage 01. Applies:
   every item, including resolved parents.
 - **WR-04 Assignee data.** Assignee names are the flow's only sustained

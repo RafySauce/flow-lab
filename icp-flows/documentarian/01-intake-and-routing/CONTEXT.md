@@ -4,11 +4,11 @@ title: "documentarian · Stage 01 — Intake & Routing"
 type: stage-context
 stage: 1
 review-intensity: heavy
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: verified
 created: 2026-07-15
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -43,13 +43,13 @@ content below is specific to this flowspace; the registry itself lives at
    > "You, the user, are responsible for the documentation this process
    > produces and for what it publishes to shared platforms."
    > Policy reference: `<internal policy link — set at instantiation; redacted from this public design copy>`
-3. **Data-safety screen** — state the PII / confidential-data prohibition,
+3. **Data-safety screen** — state the PII / above-ceiling-data prohibition,
    then screen any source material before it enters the session. Meeting
    transcripts get the strictest screen of the set: they routinely carry
    names, attributions, and verbatim quotes — have the user strip or approve
    them explicitly (decisions may be attributed only where the user confirms
    attribution belongs in the record). Incident-adjacent runbook material is
-   screened for customer detail. Anything `confidential` or above halts the
+   screened for customer detail. Anything above the ceiling halts the
    run per the sanctioned-tool matrix.
 4. **Job-type selection** — if source material is available, propose one of
    the five job types with a stated rationale (a closed item key reads as
@@ -124,9 +124,9 @@ check leaves a one-line result in the run's decision log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** internal
+- **Handling role this stage works at:** `ceiling`
 - **Sanctioned engines for this stage:** Rovo, Copilot
-- No PII or confidential data enters the session at this stage; if it appears
+- No PII or above-ceiling data enters the session at this stage; if it appears
   in source material, halt per the data-safety screen — transcripts do not
   advance with names and attributions the user has not explicitly approved.
 - A handoff into this stage from an engine outside this boundary is invalid —

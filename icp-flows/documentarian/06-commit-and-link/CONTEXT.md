@@ -4,11 +4,11 @@ title: "documentarian · Stage 06 — Commit & Link"
 type: stage-context
 stage: 6
 review-intensity: heavy
-artifact-version: "1.3"
+artifact-version: "1.4"
 status: living
 truth-level: verified
 created: 2026-07-15
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -156,14 +156,14 @@ log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** internal
+- **Handling role this stage works at:** `ceiling`
 - **Sanctioned engines for this stage:** Rovo — the write path uses native
   Atlassian actions and the content stays in Atlassian. A Copilot-driven run
   hands off to Rovo (or to the human) at this boundary through the commit
   packet (`../reference/commit-packet.md`,
   `methodology/engine-handoff-contract.md`); Copilot does not hold
   Confluence write credentials.
-- Page URLs and links are `internal` — shareable within the organization.
+- Page URLs and links are work content at the ceiling — shareable within the organization.
 - API credentials are handled by the platform — never included in flowspace
   artifacts.
 - A handoff into this stage from an engine outside this boundary is invalid —

@@ -2,11 +2,11 @@
 id: sp-comms-drafter
 title: "Skill Primer Brief — Comms Drafter"
 type: skill-primer-brief
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-11-07
-updated: 2026-11-07
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -49,7 +49,7 @@ on its own for a quick one-off email.
 
 ## Inputs and data boundary
 
-Upstream work files or, standalone, the user's answers. Max `internal`.
+Upstream work files or, standalone, the user's answers. Handling role `ceiling`.
 Engine: Copilot (drafts land in chat for the user to paste into Outlook or
 Teams).
 

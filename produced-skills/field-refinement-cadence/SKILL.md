@@ -14,11 +14,11 @@ description: >
 # --- provenance (house layer) ---
 id: field-refinement-cadence
 type: skill
-artifact-version: "1.8"
+artifact-version: "1.9"
 status: living
 truth-level: verified
 created: 2026-07-03
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -163,7 +163,7 @@ citation is treated the same as fabrication.
 
 ## Data boundary
 
-- Max data-class: internal (field values may reference internal systems; no
+- Handling role: ceiling (field values may reference internal systems; no
   credentials, tokens, or PII in any field value).
 - Sanctioned engines: Rovo and Copilot, per the employer matrix.
 
@@ -209,6 +209,7 @@ A single output of this skill is acceptable when:
 
 ## Changelog
 
+- **1.9** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.8** (2026-12-12) — Rule citations point to `ai-refinement-rules.md`; the hybrid clipping is retired.
 - **1.7** (2026-12-12) — Maturity paths supersede fast-track mode
   (ai-refinement HUB 1.28). Cadence now follows the path: drafted with

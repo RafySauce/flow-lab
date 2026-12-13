@@ -14,11 +14,11 @@ description: >
 # --- provenance (house layer) ---
 id: executive-slide-pptx-stylizer
 type: skill
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-08-06
-updated: 2026-08-06
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -108,7 +108,7 @@ is reported, never fabricated from assumption.
 
 ## Data boundary
 
-- Max data-class: internal (inherits Stage 4's classification; pure
+- Handling role: ceiling (inherits Stage 4's classification; pure
   formatting, no new content sourced).
 - Sanctioned engine: Copilot only — file generation of this kind is not a
   Rovo-native action, matching the `accomplishments-docx-stylizer`
@@ -146,4 +146,5 @@ A single output of this skill is acceptable when:
 
 ## Changelog
 
+- **1.1** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.0** (2026-08-06) — Initial build from `sp-executive-slide-pptx-stylizer`.

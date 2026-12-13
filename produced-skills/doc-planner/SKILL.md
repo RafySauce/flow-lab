@@ -13,11 +13,11 @@ description: >
 # --- provenance (house layer) ---
 id: doc-planner
 type: skill
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: verified
 created: 2026-07-15
-updated: 2026-08-01
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -128,9 +128,9 @@ open section is unknown, ask — never assign a guessed owner.
 
 ## Data boundary
 
-- Max data-class: internal. The work order references evidence by link; it
-  does not duplicate confidential content. A proposed document that would
-  require content above `internal` is flagged and re-scoped, not planned.
+- Handling role: ceiling. The work order references evidence by link; it
+  does not duplicate above-ceiling content. A proposed document that would
+  require content above the ceiling is flagged and re-scoped, not planned.
 - Sanctioned engines: **Rovo or Copilot** — planning works from
   already-gathered material; no platform writes.
 
@@ -165,4 +165,5 @@ questions), a run is acceptable when:
 
 ## Changelog
 
+- **1.1** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.0** (2026-07-15) — Initial build from `sp-doc-planner`.

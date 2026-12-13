@@ -2,11 +2,11 @@
 id: sp-context-harvest
 title: "Skill Primer Brief — Context Harvest"
 type: skill-primer-brief
-artifact-version: "0.2"
+artifact-version: "0.3"
 status: living
 truth-level: to-review
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: ecosystemic-thinking-partner
@@ -217,7 +217,7 @@ planning cadence.
 
 ## Inputs and data boundary
 
-- Max data-class: internal. Confidential content halts the sweep, as in
+- Handling role: ceiling. Above-ceiling content halts the sweep, as in
   `doc-evidence-gatherer`.
 - Read-only on every surface. A run that wrote anything has failed.
 - Engines: Copilot first (Work IQ memory read, Microsoft 365 reach, Jira and

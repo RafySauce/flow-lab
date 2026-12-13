@@ -4,11 +4,11 @@ title: "accomplishments-digest · Stage 01 — Frame"
 type: stage-context
 stage: 1
 review-intensity: heavy
-artifact-version: "2.0"
+artifact-version: "2.1"
 status: living
 truth-level: verified
 created: 2026-07-08
-updated: 2026-10-28
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -99,7 +99,7 @@ in the run's decision log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** `internal` (the engineer's own
+- **Handling role this stage works at:** `ceiling` (the engineer's own
   self-assessment framing; may reference sensitive exclusions).
 - **Sanctioned engines for this stage:** per the employer's sanctioned-tool
   matrix, whichever engine the engineer is using (Rovo or Copilot). The

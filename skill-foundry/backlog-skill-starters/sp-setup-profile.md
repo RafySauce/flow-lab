@@ -2,11 +2,11 @@
 id: sp-setup-profile
 title: "Skill Primer Brief — Setup Profile (Copilot memory)"
 type: skill-primer-brief
-artifact-version: "0.4"
+artifact-version: "0.5"
 status: living
 truth-level: to-review
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 data-class: public
@@ -189,7 +189,7 @@ the same source tag.
 ### 9. Registry upkeep
 
 - A new key needs a PR to this brief (later the skill's spec) and to the skill text.
-- To qualify, a key must be light internal, change less often than once a
+- To qualify, a key must sit within Copilot memory's ceiling, change less often than once a
   quarter, and be required by at least one HUB or used by at least two.
 - When a key is retired, review mode flags its lines for deletion.
 
@@ -205,7 +205,7 @@ the same source tag.
 ## Inputs and data boundary
 
 - Inputs: the Work IQ memory read and the HUB runtime block.
-- Max data-class: light internal (team codes, project keys, preferences).
+- Handling role: `ceiling` for Copilot memory (team codes, project keys, preferences).
 - Engine: the Copilot agent only (Work IQ). Rovo gets the values through the commit packet.
 - Size: Copilot skills take up to 20,000 characters of instructions plus
   bundled files that load on demand (per T5's check of Microsoft docs). The

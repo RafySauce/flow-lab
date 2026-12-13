@@ -17,11 +17,11 @@ description: >
 # --- provenance (house layer) ---
 id: cab-change-manifest
 type: skill
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: to-review
 created: 2026-10-28
-updated: 2026-10-28
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -52,7 +52,7 @@ flowchart LR
     Scope --> Pull["Step 2 — Pull changes, read-only<br/>Permitted fields only, plus<br/>overlapping changes for check A"]:::process
     Pull --> Checks["Step 3 — Screen<br/>A overlap, B blackout,<br/>D emergency or late"]:::process
     Checks --> Gather["Step 4 — Gather context<br/>Probe each source; filters first;<br/>Jira, Confluence, mail, Teams"]:::process
-    Gather --> Class{"Confidential or restricted<br/>content surfaced?"}:::decision
+    Gather --> Class{"Above-ceiling<br/>content surfaced?"}:::decision
     Class -->|Yes| Drop["Drop the item; flag it<br/>without repeating it"]:::halt
     Class -->|No| Distill["Step 5 — Distill entries<br/>Paraphrase, cite, label<br/>explicit or inferred"]:::process
     Drop -.->|"continue"| Distill
@@ -176,9 +176,9 @@ flowchart LR
      mailbox, a longer window) is proposed and confirmed with the manager
      first.
    - **Screen as you go.** Mail and Teams get the strictest screen. If any
-     item surfaces `confidential` or `restricted` content (customer data,
+     item surfaces above-ceiling content (customer data,
      credentials, security architecture detail), drop it, flag it without
-     repeating any of it ("one Teams recap dropped: restricted content"),
+     repeating any of it ("one Teams recap dropped: above-ceiling content"),
      and tell the manager. A pulled-in HR or personal item is a filter
      failure: drop it, and say the filter missed.
 
@@ -302,10 +302,10 @@ Grounding rules:
   reference (working copy; Jira and Confluence also in the CAB copy).
 - **Context sources, never shown:** pasted body text, mail or transcript
   quotes, attachments, any content of the excluded kinds above, and
-  anything screened out as confidential or restricted.
-- **Max data-class:** `internal`, after screening. Raw mail, Teams, Jira,
+  anything screened out as above-ceiling.
+- **Handling role:** `ceiling`, after screening. Raw mail, Teams, Jira,
   and Confluence content may hold higher-class material. That is why the
-  filters run before reading and why anything above `internal` is dropped
+  filters run before reading and why anything above the ceiling is dropped
   and flagged. The skill stores nothing beyond the remembered defaults.
 - **Sanctioned engine:** Microsoft Copilot (agent), in employer tenancy
   only. ServiceNow is reachable (operator-confirmed). Mail and Teams are
@@ -389,6 +389,7 @@ none of their real concerns were missed.
 
 ## Changelog
 
+- **1.2** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.1** (2026-10-28) — Operator-instructed: step 1 validates read access
   to every source (ServiceNow, Jira, Confluence, mail, Teams) with one
   minimal test call each, before anything is read, and reports confirmed,

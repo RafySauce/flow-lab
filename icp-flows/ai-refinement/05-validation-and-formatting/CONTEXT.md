@@ -4,11 +4,11 @@ title: "ai-refinement · Stage 05 — Validation & Formatting"
 type: stage-context
 stage: 5
 review-intensity: light
-artifact-version: "1.11"
+artifact-version: "1.12"
 status: living
 truth-level: verified
 created: 2026-07-03
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -223,9 +223,9 @@ keep their own light-review passes instead.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** internal
+- **Handling role this stage works at:** `ceiling`
 - **Sanctioned engines for this stage:** Rovo, Copilot
-- Validated payload is `internal` — ready for Jira but not for external sharing.
-- Validation report may reference field values — same `internal` classification.
+- Validated payload sits at the ceiling — ready for Jira but not for external sharing.
+- Validation report may reference field values — same ceiling.
 - A handoff into this stage from an engine outside this boundary is invalid —
   stop and re-route.

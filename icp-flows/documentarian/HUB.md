@@ -2,11 +2,11 @@
 id: documentarian
 title: "Documentarian — Documentation Production & Custody Pipeline"
 type: flowspace
-artifact-version: "1.4"
+artifact-version: "1.5"
 status: living
 truth-level: verified
 created: 2026-07-15
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -89,13 +89,13 @@ flowchart LR
 
 ## Stage table
 
-- **Stage 1: Intake & Routing.** Review intensity: heavy¹. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: inline — guardrails, job-type routing, registry pointers (`reference/doc-type-registry.md`, `reference/documentation-standards.md`).
-- **Stage 2: Evidence Gathering.** Review intensity: light. Max data-class: internal. Sanctioned engines: Rovo, Copilot (read-only). Layer-3: `doc-evidence-gatherer` (verified — 1.1, Copilot sanctioned 2026-10-21, `produced-skills/`).
-- **Stage 3: Doc Plan & Template Match.** Review intensity: heavy². Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `doc-planner` (verified, `produced-skills/`).
-- **Stage 4: Draft & Update.** Review intensity: light. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `doc-drafter` (verified, `produced-skills/`); `sad-diagram-maintainer` (verified, `produced-skills/`) for the sad-update job type.
-- **Stage 5: Standards Validation.** Review intensity: light. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `doc-standards-validator` (verified, `produced-skills/`); `provenance-stamper` (verified — 1.1, `produced-skills/`) referenced for source-repo artifact stamping.
-- **Stage 6: Commit & Link.** Review intensity: heavy¹. Max data-class: internal. Sanctioned engines: Rovo. Layer-3: `confluence-page-commit` (verified — 1.1, `produced-skills/`); ServiceNow write path deferred (`sp-servicenow-kb-commit`); ai-refinement handoff packaging inline per `reference/ai-refinement-handoff-contract.md`.
-- **Stage 7: Custody & Close.** Review intensity: heavy³. Max data-class: internal. Sanctioned engines: Rovo. Layer-3: `doc-custodian` (verified, `produced-skills/`); archive-confirmation dialogue inline.
+- **Stage 1: Intake & Routing.** Review intensity: heavy¹. Handling role: ceiling. Sanctioned engines: Rovo, Copilot. Layer-3: inline — guardrails, job-type routing, registry pointers (`reference/doc-type-registry.md`, `reference/documentation-standards.md`).
+- **Stage 2: Evidence Gathering.** Review intensity: light. Handling role: ceiling. Sanctioned engines: Rovo, Copilot (read-only). Layer-3: `doc-evidence-gatherer` (verified — 1.2, Copilot sanctioned 2026-10-21, `produced-skills/`).
+- **Stage 3: Doc Plan & Template Match.** Review intensity: heavy². Handling role: ceiling. Sanctioned engines: Rovo, Copilot. Layer-3: `doc-planner` (verified, `produced-skills/`).
+- **Stage 4: Draft & Update.** Review intensity: light. Handling role: ceiling. Sanctioned engines: Rovo, Copilot. Layer-3: `doc-drafter` (verified, `produced-skills/`); `sad-diagram-maintainer` (verified, `produced-skills/`) for the sad-update job type.
+- **Stage 5: Standards Validation.** Review intensity: light. Handling role: ceiling. Sanctioned engines: Rovo, Copilot. Layer-3: `doc-standards-validator` (verified, `produced-skills/`); `provenance-stamper` (verified — 1.2, `produced-skills/`) referenced for source-repo artifact stamping.
+- **Stage 6: Commit & Link.** Review intensity: heavy¹. Handling role: ceiling. Sanctioned engines: Rovo. Layer-3: `confluence-page-commit` (verified — 1.2, `produced-skills/`); ServiceNow write path deferred (`sp-servicenow-kb-commit`); ai-refinement handoff packaging inline per `reference/ai-refinement-handoff-contract.md`.
+- **Stage 7: Custody & Close.** Review intensity: heavy³. Handling role: ceiling. Sanctioned engines: Rovo. Layer-3: `doc-custodian` (verified, `produced-skills/`); archive-confirmation dialogue inline.
 
 ¹ First stage and commit boundary — heavy per the U-curve default,
 unconditionally; never compressed.
@@ -124,8 +124,8 @@ retrieved.
 - **WR-02 Responsibility acknowledgment.** An explicit act by the user at
   Stage 01. Nothing reaches a shared platform without it. Source: Stage 01
   step 2.
-- **WR-03 Data class and strictest screen.** Internal at most, and anything
-  confidential halts the run. Meeting transcripts, mail and chat get the
+- **WR-03 Data class and strictest screen.** At the engine's ceiling at most (per the operator's classification binding), and anything
+  above it halts the run. Meeting transcripts, mail and chat get the
   strictest screen: names and attributions are stripped unless the user
   confirms they belong in the record. Set: Stage 01. Checked: Stage 02 on
   every source. Source: Stage 01 step 3, Stage 02.

@@ -4,11 +4,11 @@ title: "statik-adoption · Stage 01 — Service Framing & Source Binding"
 type: stage-context
 stage: 1
 review-intensity: heavy
-artifact-version: "1.2"
+artifact-version: "1.3"
 status: living
 truth-level: verified
 created: 2026-08-01
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -141,14 +141,14 @@ run's decision log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** `internal`
+- **Handling role this stage works at:** `ceiling`
 - **Sanctioned engines for this stage:** Rovo, Copilot — per the employer
   sanctioned-tool matrix.
 - This stage is the flow's classification gate. Exports are the higher-risk
   carrier: a raw Jira export pulls every column including comments and custom
   fields, which routinely carry names, customer references, hostnames, and
   occasionally credentials pasted into a ticket. Screen before the data is typed
-  further; halt on anything above `internal` and route it to the employer-side
+  further; halt on anything above the ceiling and route it to the employer-side
   instance rather than continuing.
 - Customer group names are recorded as *groups* ("the field operations teams"),
   not as named individuals, from this stage onward.

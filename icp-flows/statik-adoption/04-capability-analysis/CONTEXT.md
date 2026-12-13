@@ -4,11 +4,11 @@ title: "statik-adoption · Stage 04 — Capability Analysis"
 type: stage-context
 stage: 4
 review-intensity: light
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: verified
 created: 2026-08-01
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -134,7 +134,7 @@ decision log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** `internal`
+- **Handling role this stage works at:** `ceiling`
 - **Sanctioned engines for this stage:** Rovo, Copilot — per the employer
   sanctioned-tool matrix.
 - **This stage produces no per-person metric of any kind.** Lead time, throughput,

@@ -4,11 +4,11 @@ title: "accomplishments-digest · Stage 08 — Align & Publish"
 type: stage-context
 stage: 8
 review-intensity: heavy
-artifact-version: "2.1"
+artifact-version: "2.2"
 status: living
 truth-level: verified
 created: 2026-07-08
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -73,7 +73,7 @@ the run's closing entry.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** `internal` (the finished document
+- **Handling role this stage works at:** `ceiling` (the finished document
   may be shared beyond the immediate team once published — confirm the
   audience matches what Stage 1 authorized before that happens).
 - **Sanctioned engines for this stage:** Rovo or Copilot for the edit pass.

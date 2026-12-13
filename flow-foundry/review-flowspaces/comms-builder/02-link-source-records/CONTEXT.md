@@ -4,11 +4,11 @@ title: "comms-builder · Stage 02 — Link Source Records"
 type: stage-context
 stage: 2
 review-intensity: light
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-11-07
-updated: 2026-11-07
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -72,8 +72,8 @@ result in the run's decision log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** `confidential` on read (security
-  and incident records); `internal` on output — nothing above `internal`
+- **Handling role this stage works at:** `ceiling` of the read engine on read
+  (security and incident records, which may sit above the output ceiling); `ceiling` on output — nothing above the ceiling
   leaves this stage.
 - **Sanctioned engines for this stage:** Copilot, read-only.
 - A handoff into this stage from an engine outside this boundary is invalid —

@@ -4,11 +4,11 @@ title: "portfolio-rationalization · Stage 04 — Rationalization Scoring"
 type: stage-context
 stage: 4
 review-intensity: light
-artifact-version: "1.2"
+artifact-version: "1.3"
 status: living
 truth-level: verified
 created: 2026-07-28
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -153,7 +153,7 @@ decision log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** internal
+- **Handling role this stage works at:** `ceiling`
 - **Sanctioned engines for this stage:** Rovo, Copilot
 - Purely computational over Stages 01–03 outputs. No external queries, no new
   data entering the cycle.

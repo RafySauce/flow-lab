@@ -13,11 +13,11 @@ description: >
 # --- provenance (house layer) ---
 id: doc-drafter
 type: skill
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: verified
 created: 2026-07-15
-updated: 2026-08-01
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -119,7 +119,7 @@ marker.
 
 ## Data boundary
 
-- Max data-class: internal. Drafts contain only content already screened at
+- Handling role: ceiling. Drafts contain only content already screened at
   Stages 01–02.
 - Sanctioned engines: **Rovo or Copilot** — Copilot for repo-adjacent
   `sad-update` content, Rovo for Confluence-native material.
@@ -156,6 +156,7 @@ remediation; escalation path planned open) and a seeded SOP `update` line
 
 ## Changelog
 
+- **1.1** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.0** (2026-07-15) — Initial build from `sp-doc-drafter`. Diagram-source
   editing kept out: `sp-sad-diagram-maintainer` built standalone (see the
   batch decision-log entry) — this spec's boundary names the handoff.

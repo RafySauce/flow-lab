@@ -2,11 +2,11 @@
 id: statik-adoption
 title: "STATIK Adoption — Evidence-Grounded Kanban System Design"
 type: flowspace
-artifact-version: "1.4"
+artifact-version: "1.5"
 status: living
 truth-level: verified
 created: 2026-08-01
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -86,14 +86,14 @@ flowchart LR
 
 ## Stage table
 
-- **Stage 1: Service Framing & Source Binding.** Review intensity: heavy. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `jira-portfolio-ingest` (verified, `produced-skills/`) or `servicenow-ticket-ingest` (verified — 1.1, `produced-skills/`) for board/ticket binding + inline service framing and fitness-criteria elicitation.
-- **Stage 2: Sources of Dissatisfaction.** Review intensity: heavy¹. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `fitness-and-dissatisfaction-profiler` (verified, `produced-skills/`).
-- **Stage 3: Demand Analysis.** Review intensity: light. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `demand-profiler` (verified, `produced-skills/`).
-- **Stage 4: Capability Analysis.** Review intensity: light. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `flow-capability-analyzer` (verified, `produced-skills/`).
-- **Stage 5: Workflow Modeling.** Review intensity: heavy². Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `workflow-modeler` (verified, `produced-skills/`).
-- **Stage 6: Classes of Service.** Review intensity: light. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `class-of-service-designer` (verified, `produced-skills/`).
-- **Stage 7: Kanban System Design.** Review intensity: light. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: `kanban-system-designer` (verified, `produced-skills/`).
-- **Stage 8: Socialization & Rollout.** Review intensity: heavy. Max data-class: internal. Sanctioned engines: Rovo, Copilot. Layer-3: inline (one-off) — structure in `reference/rollout-and-socialization-guide.md`.
+- **Stage 1: Service Framing & Source Binding.** Review intensity: heavy. Handling role: ceiling. Sanctioned engines: Rovo, Copilot. Layer-3: `jira-portfolio-ingest` (verified, `produced-skills/`) or `servicenow-ticket-ingest` (verified — 1.2, `produced-skills/`) for board/ticket binding + inline service framing and fitness-criteria elicitation.
+- **Stage 2: Sources of Dissatisfaction.** Review intensity: heavy¹. Handling role: ceiling. Sanctioned engines: Rovo, Copilot. Layer-3: `fitness-and-dissatisfaction-profiler` (verified, `produced-skills/`).
+- **Stage 3: Demand Analysis.** Review intensity: light. Handling role: ceiling. Sanctioned engines: Rovo, Copilot. Layer-3: `demand-profiler` (verified, `produced-skills/`).
+- **Stage 4: Capability Analysis.** Review intensity: light. Handling role: ceiling. Sanctioned engines: Rovo, Copilot. Layer-3: `flow-capability-analyzer` (verified, `produced-skills/`).
+- **Stage 5: Workflow Modeling.** Review intensity: heavy². Handling role: ceiling. Sanctioned engines: Rovo, Copilot. Layer-3: `workflow-modeler` (verified, `produced-skills/`).
+- **Stage 6: Classes of Service.** Review intensity: light. Handling role: ceiling. Sanctioned engines: Rovo, Copilot. Layer-3: `class-of-service-designer` (verified, `produced-skills/`).
+- **Stage 7: Kanban System Design.** Review intensity: light. Handling role: ceiling. Sanctioned engines: Rovo, Copilot. Layer-3: `kanban-system-designer` (verified, `produced-skills/`).
+- **Stage 8: Socialization & Rollout.** Review intensity: heavy. Handling role: ceiling. Sanctioned engines: Rovo, Copilot. Layer-3: inline (one-off) — structure in `reference/rollout-and-socialization-guide.md`.
 
 ¹ **Breaks the U-curve default with cause.** Every fitness criterion the rest of
 the flow measures against originates here. A missed source of dissatisfaction is
@@ -124,7 +124,7 @@ retrieved.
   whether that step is evidence-grounded or conversation-only. No later
   stage claims empirical support the declaration does not give it. Set:
   Stage 01. Checked: every stage's Verify.
-- **WR-04 Data class and attribution.** Internal at most, screened at Stage
+- **WR-04 Data class and attribution.** At the engine's ceiling at most (per the operator's classification binding), screened at Stage
   01. Dissatisfaction is attributed to a source, never to a person, and
   internal and external sources are kept separate. Set: Stage 01. Applies:
   Stage 02 onward.

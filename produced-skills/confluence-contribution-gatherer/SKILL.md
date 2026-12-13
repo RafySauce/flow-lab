@@ -15,11 +15,11 @@ description: >
 # --- provenance (house layer) ---
 id: confluence-contribution-gatherer
 type: skill
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: verified
 created: 2026-07-14
-updated: 2026-10-28
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -122,7 +122,7 @@ output, not a gap to paper over.
 
 ## Data boundary
 
-- Max data-class: internal. Pages may name co-authors or reviewers; the
+- Handling role: ceiling. Pages may name co-authors or reviewers; the
   skill must not quote review comments in ways that read as evaluating a
   colleague rather than the requesting engineer's own work.
 - Sanctioned engines: Rovo, native Confluence access, when the employer's
@@ -167,6 +167,7 @@ A single output of this skill is acceptable when:
 
 ## Changelog
 
+- **1.2** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.1** (2026-07-27) — Method step 1 gains an explicit degrade path for
   running in a chat session referencing this repo directly, per
   `START-HERE.md`: with no live Confluence query path available at all

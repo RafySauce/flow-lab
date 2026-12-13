@@ -2,11 +2,11 @@
 id: ai-refinement-confluence-instantiation-guide
 title: "Confluence Instantiation Guide — AI Refinement"
 type: specification
-artifact-version: "1.4"
+artifact-version: "1.5"
 status: living
 truth-level: verified
 created: 2026-07-03
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 data-class: public
@@ -118,7 +118,7 @@ notice) at this step — it is safe only in employer tenancy.
       originally-approved list — the recency default can surface spaces or
       projects outside whatever was pre-approved at instantiation. Confirm
       with the operator whether a ceiling or allowlist on searchable spaces
-      is required, or whether the existing read-only/`internal`-ceiling/
+      is required, or whether the existing read-only/ceiling-bound/
       user-confirmed-before-query controls (Stage 01's Data boundary
       section) are sufficient on their own.
 - [ ] Confirm the target Jira project's board configuration actually

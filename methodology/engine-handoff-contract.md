@@ -2,11 +2,11 @@
 id: engine-handoff-contract
 title: "Engine Handoff Contract — Commit Packets for a Blind Executor"
 type: specification
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: verified
 created: 2026-10-21
-updated: 2026-10-21
+updated: 2026-12-13
 owner: operator
 source: human+ai
 data-class: public
@@ -73,7 +73,7 @@ One Markdown file (or one pasted block), self-contained, in this order:
 | Part | Shared or per-flow | Holds |
 |---|---|---|
 | A. Executor brief | Shared — verbatim, every flow | What this is, and the commit rules (below) |
-| B. Header | Shared shape | Packet id, flow + version, schema/registry version, producing and executing engine, owner, data-class, stages complete, "nothing created" |
+| B. Header | Shared shape | Packet id, flow + version, schema/registry version, producing and executing engine, owner, data-class (or `scheme: not bound`), stages complete, "nothing created" |
 | C. Payload | Per flow | The signed-off content under the flow's own schema names, plus the commit-stage specifics the executor needs — defined in each flow's `reference/commit-packet.md` |
 | D. Decisions left to the user | Per run | Anything the executor must ask rather than decide |
 | E. Return slip | Shared shape, per-flow columns | A blank table the executor fills and the user carries back |
@@ -151,7 +151,7 @@ type: clipping            # records state for one run; not itself reviewed work
 truth-level: claimed
 source: human+ai
 owner: <human who signed off and is carrying this packet>
-data-class: internal
+data-class: <the run's ceiling, as a class name from your scheme>
 ---
 
 # Commit packet: <flow> → <target system(s)>   (<n> of <N>)
@@ -202,7 +202,7 @@ belong in the run's decision log.
 - **The executor's user approves again at the preview.** Upstream sign-off
   approved the content; the commit-stage preview approves the *write*. Both
   are required; neither substitutes for the other.
-- **`data-class: internal`**, matching the flows. A filled packet is a run
+- **`data-class`: the run's ceiling, as a class name from the operator's scheme**, matching the flows. A filled packet is a run
   artifact: it never enters this public repository, and in an instance it
   lives (if kept at all) with the run, not in the method tree.
 - **One packet, one commit unit.** One single item, one bulk set (or one
@@ -220,6 +220,7 @@ belong in the run's decision log.
 
 ## Changelog
 
+- **1.1** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.0** (2026-10-21) — Initial build. Raised by the operator: a Copilot
   Agent Builder flow agent with read-only Atlassian access runs Stages 01–05,
   and Rovo must commit without access to the source-repo. Generalizes

@@ -20,11 +20,11 @@ description: >
 # --- provenance (house layer) ---
 id: class-of-service-designer
 type: skill
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: verified
 created: 2026-08-01
-updated: 2026-08-01
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -225,7 +225,7 @@ undocumented expedite policy lives.
 
 ## Data boundary
 
-- **Max data-class:** `internal`
+- **Handling role:** `ceiling`
 - **Sanctioned engines:** Rovo, Copilot — per the employer matrix.
 - **Expedite invocation policy names roles, never individuals.** The policy
   outlives the postholder, and naming individuals in a governance artifact is both
@@ -266,4 +266,5 @@ A human judges one output acceptable when:
 
 ## Changelog
 
+- **1.1** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.0** (2026-08-01) — Initial build from `sp-class-of-service-designer`.

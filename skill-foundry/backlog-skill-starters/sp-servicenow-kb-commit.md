@@ -2,11 +2,11 @@
 id: sp-servicenow-kb-commit
 title: "Skill Primer Brief — ServiceNow KB Commit (DEFERRED)"
 type: skill-primer-brief
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-07-15
-updated: 2026-07-15
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -67,7 +67,7 @@ currently stages on Confluence with the `servicenow-pending` label.
 
 Receives the validated `kb-article` document and its registry row; writes
 one `kb_knowledge` record via the sanctioned integration (to be named on
-this brief when it exists). Max data-class: `internal`, and subject to the
+this brief when it exists). Handling role: `ceiling`, and subject to the
 sanctioned-tool matrix's ruling on ServiceNow at that time. Engine:
 undetermined — depends entirely on which integration is sanctioned
 (Rovo-side connector, MCP-style integration, or an intermediate export);

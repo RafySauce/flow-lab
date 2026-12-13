@@ -4,11 +4,11 @@ title: "documentarian · Stage 02 — Evidence Gathering"
 type: stage-context
 stage: 2
 review-intensity: light
-artifact-version: "1.2"
+artifact-version: "1.3"
 status: living
 truth-level: verified
 created: 2026-07-15
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -84,7 +84,7 @@ everything, flag confidence), only the sweep differs:
    standard as a meeting transcript. Distill to decisions, outcomes, and
    facts about the work; never quote personal or off-topic content; carry no
    names or attributions the Stage 01 screen did not approve; cite by link
-   or message reference rather than pasting. Anything `confidential` — HR or
+   or message reference rather than pasting. Anything above the ceiling — HR or
    personnel matters, customer detail, credentials — stops the sweep per the
    data boundary below.
 5. **Dossier assembly** — every entry carries its source link (Jira key,
@@ -137,7 +137,7 @@ in the run's decision log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** internal
+- **Handling role this stage works at:** `ceiling`
 - **Sanctioned engines for this stage:** Rovo, Copilot — **read-only on
   every surface, for both.** Rovo reads Jira and Confluence natively.
   Copilot reads Jira and Confluence through read-only connectors, the
@@ -148,7 +148,7 @@ in the run's decision log.
   page crosses from one platform into another. The per-entry source surface
   is what lets Stage 05's PII and attribution check see where each fact came
   from.
-- If gathered evidence surfaces `confidential` content (customer detail in an
+- If gathered evidence surfaces above-ceiling content (customer detail in an
   incident record, credentials in a comment), stop the sweep, flag it, and
   re-scope with the user before continuing.
 - A handoff into this stage from an engine outside this boundary is invalid —

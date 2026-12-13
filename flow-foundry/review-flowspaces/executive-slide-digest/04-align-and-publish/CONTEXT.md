@@ -4,11 +4,11 @@ title: "executive-slide-digest · Stage 04 — Align & Publish"
 type: stage-context
 stage: 4
 review-intensity: heavy
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-08-06
-updated: 2026-08-06
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -61,7 +61,7 @@ run's decision log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** `internal` (inherits Stage 3's
+- **Handling role this stage works at:** `ceiling` (inherits Stage 3's
   classification).
 - **Sanctioned engines for this stage:** Rovo or Copilot, whichever the
   manager is using.

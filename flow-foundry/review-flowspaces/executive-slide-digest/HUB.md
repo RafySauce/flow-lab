@@ -2,11 +2,11 @@
 id: executive-slide-digest
 title: "Executive Slide Digest — Jira & Confluence Status to Executive .pptx"
 type: flowspace
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-08-06
-updated: 2026-08-06
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -57,7 +57,7 @@ flowchart LR
 
 ## Stage table
 
-| # | Stage | Review intensity | Max data-class | Sanctioned engines | Layer-3 |
+| # | Stage | Review intensity | Handling role | Sanctioned engines | Layer-3 |
 |---|---|---|---|---|---|
 | 1 | Frame | heavy | internal | Rovo, Copilot | inline — human judgment, no skill |
 | 2 | Gather | light | internal | Rovo | inline — engine-native Jira/Confluence search (deliberately not a dedicated skill; see Known gaps) |

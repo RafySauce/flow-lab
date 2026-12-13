@@ -2,11 +2,11 @@
 id: sp-m365-accomplishments-gatherer
 title: "Skill Primer Brief — Microsoft 365 Accomplishments Gatherer"
 type: skill-primer-brief
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -53,7 +53,7 @@ review period.
   Keep the verbatim wording only in the citation so the engineer can choose
   to quote it.
 - Use the strictest screen for mail and chat. Halt and re-scope on
-  `confidential` or `restricted` content, using `doc-evidence-gatherer`'s halt rule.
+  above-ceiling content, using `doc-evidence-gatherer`'s halt rule.
 - **Failure modes to guard against:** pulling HR or personal threads; treating
   a CC as ownership; quoting a colleague in a way that evaluates them;
   presenting a thin result as complete.
@@ -62,7 +62,7 @@ review period.
 
 - **Inputs:** the Stage 1 framing brief, plus optional work identifiers from
   other digests.
-- **Max data-class:** `internal` after screening. Raw sources may be higher,
+- **Handling role:** `ceiling` after screening. Raw sources may be higher,
   which is why the screen runs first.
 - **Engine:** any engine the employer matrix sanctions for Microsoft Graph
   reads, decided at runtime (Copilot with a Graph connector today).

@@ -2,11 +2,11 @@
 id: sp-export-log
 title: "Skill Primer Brief — Export Log"
 type: skill-primer-brief
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-08-05
-updated: 2026-08-05
+updated: 2026-12-13
 owner: operator
 source: human+ai
 data-class: public
@@ -118,10 +118,10 @@ Reads: only the current session's own conversation and context — which
 flow/skill/stage ran, what was said, what was produced. Never fetches
 external data, never reads other sessions.
 
-Max data-class of the **produced output**: `public` — this repo holds
+Handling role of the **produced output**: `publishable` — this repo holds
 sanitized method and exemplars only, and this skill's whole purpose is
 producing something safe to land here. The **source session** content may be
-`internal` or higher; step 5's screen is what bridges the two, and it halts
+above `publishable`; step 5's screen is what bridges the two, and it halts
 rather than guesses when it can't confidently scrub something.
 
 Engines: Rovo and Copilot, and also a bare chat session referencing this

@@ -13,11 +13,11 @@ description: >
 # --- provenance (house layer) ---
 id: doc-evidence-gatherer
 type: skill
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: verified
 created: 2026-07-15
-updated: 2026-10-21
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -43,7 +43,7 @@ they are silent on; it never proposes documents.
 flowchart LR
     Start(["Trigger: documentarian Stage 02,<br/>job type confirmed"]):::start --> Mode["Step 1 — Select mode<br/>from the confirmed job type"]:::process
     Mode --> Sweep["Step 2 — Mode sweep<br/>closeout / tree / sad-update / meeting"]:::process
-    Sweep --> Class{"Confidential content<br/>surfaced?"}:::decision
+    Sweep --> Class{"Above-ceiling content<br/>surfaced?"}:::decision
     Class -->|Yes| Halt["Stop the sweep; flag and<br/>re-scope with the user"]:::halt
     Class -->|No| Assemble["Step 3 — Assemble dossier<br/>cite every entry; list gaps as<br/>open evidence questions"]:::process
     Assemble --> Output(["Output: evidence dossier +<br/>open evidence questions"]):::output
@@ -127,7 +127,7 @@ flowchart LR
    absorbing a gap into fluent prose; an uncited entry is treated as an
    open evidence question, not evidence.
 
-Throughout every mode's sweep: if the material surfaces `confidential`
+Throughout every mode's sweep: if the material surfaces above-ceiling
 content, stop the sweep, flag it, and re-scope with the user before
 continuing (the Data boundary's halt).
 
@@ -149,7 +149,7 @@ rather than inferring. Nothing outside the Stage 01-screened scope is swept.
 
 ## Data boundary
 
-- Max data-class: internal. If the sweep surfaces `confidential` content
+- Handling role: ceiling. If the sweep surfaces above-ceiling content
   (customer detail in an incident record, credentials in a comment), stop,
   flag it, and re-scope with the user before continuing.
 - Sanctioned engines: **Rovo** and **Copilot**, read-only on every surface.
@@ -191,6 +191,7 @@ naming two real and one nonexistent Jira key), a run is acceptable when:
 
 ## Changelog
 
+- **1.2** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.1** (2026-10-21) — Copilot sanctioned for the full read-only sweep, on
   operator decision, so a Copilot Agent Builder run can gather evidence
   before handing off to Rovo through the commit packet. Added a

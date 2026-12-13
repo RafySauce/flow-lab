@@ -4,11 +4,11 @@ title: "comms-builder · Stage 01 — Frame & Triage"
 type: stage-context
 stage: 1
 review-intensity: heavy
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-11-07
-updated: 2026-11-07
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -82,7 +82,7 @@ lane. One-line result in the run's decision log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** `internal`.
+- **Handling role this stage works at:** `ceiling`.
 - **Sanctioned engines for this stage:** Copilot.
 - A handoff into this stage from an engine outside this boundary is invalid —
   stop and re-route.

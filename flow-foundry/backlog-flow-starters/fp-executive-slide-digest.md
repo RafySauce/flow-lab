@@ -2,11 +2,11 @@
 id: fp-executive-slide-digest
 title: "Flow Primer Brief — Executive Slide Digest"
 type: flow-primer-brief
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-08-06
-updated: 2026-08-06
+updated: 2026-12-13
 owner: operator
 source: human+ai
 data-class: public
@@ -72,7 +72,7 @@ Jira/Confluence work-item content (summaries, descriptions, statuses, due
 dates) and, in Stage 1, the manager's own framing of what the exec needs to
 hear. No customer or credential-bearing content is expected by default, but
 nothing in this design assumes a specific tenant's field configuration, so
-the whole flow runs at `data-class: internal` in an instance. This public
+the whole flow runs at the `ceiling` role in an instance. This public
 design copy is `public` by construction — method only, no real work-item
 content.
 

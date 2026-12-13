@@ -2,11 +2,11 @@
 id: board-evidence-requirements
 title: "Board Evidence Requirements — Fields, History, Floors, and Parity"
 type: specification
-artifact-version: "1.2"
+artifact-version: "1.3"
 status: living
 truth-level: verified
 created: 2026-08-01
-updated: 2026-08-01
+updated: 2026-12-13
 owner: operator
 source: human+ai
 data-class: public
@@ -146,7 +146,7 @@ Exports are the higher-risk carrier and Stage 01 screens accordingly. A raw Jira
 export pulls every column, including comments and custom fields, which routinely
 carry names, customer references, hostnames, and occasionally credentials pasted
 into a ticket. Screen before the data is typed further; halt on anything above
-`internal`.
+the ceiling.
 
 Two export-specific failure modes worth naming: **truncation** (an export capped
 at a row limit silently produces a biased sample — `jira-portfolio-ingest` halts

@@ -21,11 +21,11 @@ description: >
 # --- provenance (house layer) ---
 id: bulk-child-creation
 type: skill
-artifact-version: "1.5"
+artifact-version: "1.6"
 status: living
 truth-level: verified
 created: 2026-07-31
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -168,7 +168,7 @@ flowchart LR
    - **Pasted content.** Tables, numbered lists, bulleted lists — same
      normalization, count confirmed the same way.
    - **Vendor URLs and documentation.** Third-party material: vet before
-     ingesting and confirm safe at data-class `internal`, per the source-input
+     ingesting and confirm safe at the run's ceiling, per the source-input
      taxonomy's handling of vendor bulletins. Prescribed actions are
      solution-shaped — they name tasks, not problems, which is exactly the
      shape this skill serves, but the internal owning stakeholder is tagged,
@@ -347,7 +347,7 @@ Grounding rules, in force order:
 
 ## Data boundary
 
-- Max data-class: **internal**, matching the rest of the `ai-refinement`
+- Handling role: **`ceiling`**, matching the rest of the `ai-refinement`
   pipeline. Exports are the higher-risk carrier and are screened before rows
   are typed further; content above the ceiling halts the run rather than being
   redacted, because redaction at batch volume is not reliably verifiable.
@@ -427,6 +427,7 @@ A single output of this skill is acceptable when:
 
 ## Changelog
 
+- **1.6** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.5** (2026-12-12) — Rule citations point to `ai-refinement-rules.md`; the hybrid clipping is retired.
 - **1.4** (2026-12-12) — Maturity paths supersede fast-track mode (ai-refinement HUB 1.28): bulk now composes with the maturity path, and a bulk Scaffold fills every required field with open questions where allowed. See `icp-flows/ai-refinement/decision-log/2026-12-12-maturity-paths-supersede-fast-track.md`.
 - **1.3** (2026-12-12) — In scope and out of scope are now one `scope` field with two labeled parts (ai-refinement `scope_single_field`; work-item-schemas 1.9). See `icp-flows/ai-refinement/decision-log/2026-12-12-sharepoint-ready-restructure.md`.

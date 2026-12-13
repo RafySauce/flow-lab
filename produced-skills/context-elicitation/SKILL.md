@@ -12,11 +12,11 @@ description: >
 # --- provenance (house layer) ---
 id: context-elicitation
 type: skill
-artifact-version: "1.9"
+artifact-version: "1.10"
 status: living
 truth-level: verified
 created: 2026-07-03
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -167,9 +167,9 @@ without a citation is treated the same as fabrication.
 
 ## Data boundary
 
-- Max data-class: internal
+- Handling role: ceiling
 - Sanctioned engines: Rovo and Copilot, per the employer matrix. If PII or
-  confidential data appears in the conversation, halt and invoke the flowspace's
+  above-ceiling data appears in the conversation, halt and invoke the flowspace's
   Stage 01 data-safety guardrail.
 
 ## What this skill is not
@@ -215,6 +215,7 @@ A single output of this skill is acceptable when:
 
 ## Changelog
 
+- **1.10** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.9** (2026-12-12) — Rule citations point to `ai-refinement-rules.md`; the hybrid clipping is retired.
 - **1.8** (2026-12-12) — Maturity paths supersede fast-track mode
   (ai-refinement HUB 1.28). Drafting from the anchor and sources with

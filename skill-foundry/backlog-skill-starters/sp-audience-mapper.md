@@ -2,11 +2,11 @@
 id: sp-audience-mapper
 title: "Skill Primer Brief — Audience Mapper"
 type: skill-primer-brief
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-11-07
-updated: 2026-11-07
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -51,7 +51,7 @@ theirs.
 
 ## Inputs and data boundary
 
-Framing brief and context sheet. Max `internal`. Engine: Copilot.
+Framing brief and context sheet. Handling role `ceiling`. Engine: Copilot.
 
 ## Demand source
 

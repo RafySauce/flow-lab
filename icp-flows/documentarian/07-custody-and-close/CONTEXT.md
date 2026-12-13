@@ -4,11 +4,11 @@ title: "documentarian · Stage 07 — Custody & Close"
 type: stage-context
 stage: 7
 review-intensity: heavy
-artifact-version: "1.2"
+artifact-version: "1.3"
 status: living
 truth-level: verified
 created: 2026-07-15
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -124,7 +124,7 @@ Running these checks leaves a one-line result in the run's decision log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** internal
+- **Handling role this stage works at:** `ceiling`
 - **Sanctioned engines for this stage:** Rovo — registry rows, page
   properties, and archive actions are all Atlassian-side writes.
 - Archive actions move content within the tenant; nothing leaves the

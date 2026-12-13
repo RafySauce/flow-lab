@@ -16,11 +16,11 @@ description: >
 # --- provenance (house layer) ---
 id: export-log
 type: skill
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: to-review
 created: 2026-08-05
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -146,8 +146,8 @@ Grounding rules, in force order:
 
 ## Data boundary
 
-- Max data-class of the **produced output**: `public`.
-- The **source session** may carry `internal` or higher content; the step 5
+- Handling role of the **produced output**: `publishable`.
+- The **source session** may carry content above `publishable`; the step 5
   screen is what bridges the two — it halts on content it cannot confidently
   scrub rather than guessing.
 - Reads only the current session's own context — no external fetch, no
@@ -199,6 +199,7 @@ A single output of this skill is acceptable when:
 
 ## Changelog
 
+- **1.2** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.1** (2026-12-12) — Rule citations point to `ai-refinement-rules.md`; the hybrid clipping is retired.
 - **1.0** (2026-08-05) — Initial build from `sp-export-log`. Staged at
   `truth-level: to-review` in `skill-foundry/review-skills/export-log/`; the

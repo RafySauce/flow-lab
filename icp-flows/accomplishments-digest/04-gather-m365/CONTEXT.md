@@ -4,11 +4,11 @@ title: "accomplishments-digest · Stage 04 — Gather — Microsoft 365"
 type: stage-context
 stage: 4
 review-intensity: light
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: verified
 created: 2026-10-27
-updated: 2026-10-28
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -61,8 +61,7 @@ by reference (message, recap, or file reference). Don't paste the original. Para
 recognition by default, for example "recognized by the network team for the
 cutover." Keep the verbatim wording only in the digest's citation, so the
 engineer can choose to quote it at Stage 6 or 8. Mail and chat get the
-strictest screen of any source. If an item surfaces `confidential` or
-`restricted` content (customer data, credentials, security architecture),
+strictest screen of any source. If an item surfaces above-ceiling content (customer data, credentials, security architecture),
 halt, flag it, and re-scope with the engineer before continuing.
 `Layer-3: m365-accomplishments-gatherer` (1.0, `to-review`, staged in
 `skill-foundry/review-skills/m365-accomplishments-gatherer/`; until it passes the gate,
@@ -99,9 +98,9 @@ decision log.
 
 ## Data boundary
 
-- **Max data-class this stage handles:** `internal`, after screening. Raw
+- **Handling role this stage works at:** `ceiling`, after screening. Raw
   mail and chat may contain higher-class content, which is why the screen
-  runs before distillation and anything above `internal` triggers the halt.
+  runs before distillation and anything above the ceiling triggers the halt.
   Other people appear only as thankers, requesters, or collaborators. Never
   evaluate a colleague, and never quote a colleague's words in a way that
   reads as judging them.

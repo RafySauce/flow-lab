@@ -21,11 +21,11 @@ description: >
 # --- provenance (house layer) ---
 id: portfolio-profiler
 type: skill
-artifact-version: "1.2"
+artifact-version: "1.3"
 status: living
 truth-level: verified
 created: 2026-07-28
-updated: 2026-08-01
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -199,7 +199,7 @@ dropped to make the arithmetic tidy.
 
 ## Data boundary
 
-- **Max data-class: internal** — this skill handles assignee names for the
+- **Handling role: `ceiling`** — this skill handles assignee names for the
   workload distribution.
 - **The distribution-not-ranking rule is a data-handling constraint, not a
   presentation preference.** Named individuals paired with a performance
@@ -265,6 +265,7 @@ A single output of this skill is acceptable when:
 
 ## Changelog
 
+- **1.3** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.2** (2026-08-01) — Field-completion denominator redesigned upstream in
   `jira-portfolio-ingest` (now the count of canonical fields resolved this
   cycle, not the source's raw column count); worked examples here updated to

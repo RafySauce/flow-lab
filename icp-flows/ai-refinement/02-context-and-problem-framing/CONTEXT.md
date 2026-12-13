@@ -4,11 +4,11 @@ title: "ai-refinement · Stage 02 — Context & Problem Framing"
 type: stage-context
 stage: 2
 review-intensity: heavy
-artifact-version: "1.12"
+artifact-version: "1.13"
 status: living
 truth-level: verified
 created: 2026-07-03
-updated: 2026-12-12
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -202,7 +202,7 @@ instead. Running these checks leaves a one-line result in the run's decision log
 - [ ] The stakeholder sweep (step 2) ran and was never skipped: a named
       confirm for Feature and above, an inferred line shown to the user
       for smaller types
-- [ ] No PII or confidential data was introduced
+- [ ] No PII or above-ceiling data was introduced
 - [ ] Context-remaining marker was stated at stage exit, with the correct
       threshold advisory (or handoff, past 80%) attached if usage warranted it
 
@@ -218,9 +218,9 @@ instead. Running these checks leaves a one-line result in the run's decision log
 
 ## Data boundary
 
-- **Max data-class this stage handles:** internal
+- **Handling role this stage works at:** `ceiling`
 - **Sanctioned engines for this stage:** Rovo, Copilot
-- User-provided context may contain operational details — classify as `internal`.
+- User-provided context may contain operational details — treat as at the ceiling.
 - The AI must not store or log conversation content beyond session scope.
 - If the user introduces PII, halt and invoke the data-safety guardrail from
   Stage 01.

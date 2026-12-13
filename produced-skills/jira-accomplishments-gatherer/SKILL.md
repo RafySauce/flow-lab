@@ -17,11 +17,11 @@ description: >
 # --- provenance (house layer) ---
 id: jira-accomplishments-gatherer
 type: skill
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: verified
 created: 2026-07-14
-updated: 2026-10-28
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -129,7 +129,7 @@ required output, not a failure to hide.
 
 ## Data boundary
 
-- Max data-class: internal. Ticket content may name other engineers as
+- Handling role: ceiling. Ticket content may name other engineers as
   collaborators; the skill must not expand scope to characterizing their
   individual performance — collaborator names may appear only as context for
   the requesting engineer's own contribution.
@@ -174,6 +174,7 @@ A single output of this skill is acceptable when:
 
 ## Changelog
 
+- **1.2** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.1** (2026-07-27) — Method step 1 gains an explicit degrade path for
   running in a chat session referencing this repo directly, per
   `START-HERE.md`: with no live Jira query path available, ask the user to

@@ -2,11 +2,11 @@
 id: export-and-field-requirements
 title: "Export & Field Requirements — Live/Export Parity Contract"
 type: specification
-artifact-version: "1.2"
+artifact-version: "1.3"
 status: living
 truth-level: verified
 created: 2026-07-28
-updated: 2026-08-01
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -173,10 +173,10 @@ credentials pasted into a ticket by someone in a hurry.
 
 - The screen runs **before the data is typed further** — before profiling,
   before mapping.
-- Content above the instance's sanctioned ceiling (`internal` by default) halts
+- Content above the instance's sanctioned ceiling (set by the operator's classification binding) halts
   the run. It is not redacted and carried forward: redaction at this volume is
   not reliably verifiable.
-- Assignee names are expected and permitted at `internal`. They are the flow's
+- Assignee names are expected and permitted at the ceiling. They are the flow's
   only sustained personal-data surface, and the reason Stage 02 outputs a
   distribution rather than a named ranking.
 - **Nothing from a real portfolio ever enters this public repo** — instance

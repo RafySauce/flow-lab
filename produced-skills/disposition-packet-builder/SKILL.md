@@ -18,11 +18,11 @@ description: >
 # --- provenance (house layer) ---
 id: disposition-packet-builder
 type: skill
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: verified
 created: 2026-07-28
-updated: 2026-08-01
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -177,7 +177,7 @@ item's own signal pattern, never from a template list.
 
 ## Data boundary
 
-- **Max data-class: internal.** The outreach list pairs **named individuals
+- **Handling role: `ceiling`.** The outreach list pairs **named individuals
   with recommendations about their work** — a combination more sensitive than
   either part alone, and the most sensitive artifact this flow produces.
 - **Per-assignee distribution is a data-handling constraint, not a courtesy.**
@@ -235,4 +235,5 @@ A single output of this skill is acceptable when:
 
 ## Changelog
 
+- **1.1** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.0** (2026-07-28) — Initial build from `sp-disposition-packet-builder`.

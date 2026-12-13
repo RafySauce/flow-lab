@@ -2,11 +2,11 @@
 id: sp-comms-plan-builder
 title: "Skill Primer Brief — Comms Plan Builder"
 type: skill-primer-brief
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-11-07
-updated: 2026-11-07
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -49,7 +49,7 @@ and slide that usually stand in for a comms plan.
 
 ## Inputs and data boundary
 
-Framing brief, context sheet, audience map, binding config. Max `internal`.
+Framing brief, context sheet, audience map, binding config. Handling role `ceiling`.
 Engine: Copilot. Open question: whether the operator's Copilot can render
 Mermaid to an image; if not, raw plus table is the output.
 

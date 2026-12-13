@@ -26,11 +26,11 @@ description: >
 # --- provenance (house layer) ---
 id: servicenow-ticket-ingest
 type: skill
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: verified
 created: 2026-08-01
-updated: 2026-10-28
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -142,10 +142,10 @@ flowchart LR
    carrier: every column comes along, and work notes and custom fields
    routinely carry personal names, customer references, hostnames, and
    occasionally credentials pasted into a ticket by someone in a hurry.
-   Content above the instance's sanctioned ceiling (`internal` by default)
+   Content above the instance's sanctioned ceiling (set by the operator's classification binding)
    **halts the run.** It is not redacted and carried forward — redaction at
    volume is not reliably verifiable. `assignment_group` values are expected
-   and permitted at `internal` — they name a group, never a person (§5's
+   and permitted at the ceiling — they name a group, never a person (§5's
    aggregate-only constraint applies from this skill forward, same as
    `jira-portfolio-ingest`'s Assignee handling).
 5. **Confirm the record count** against the operator's stated expectation. A
@@ -231,7 +231,7 @@ skill.
 
 ## Data boundary
 
-- **Max data-class: internal.** This skill is the ServiceNow half of Stage
+- **Handling role: `ceiling`.** This skill is the ServiceNow half of Stage
   01's classification gate — it screens before anything else touches the
   data, and content above the instance's sanctioned ceiling halts the run
   rather than being redacted and carried forward.
@@ -320,6 +320,7 @@ branch on source system.
 
 ## Changelog
 
+- **1.2** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.1** (2026-10-21) — Corrected the `source-repo-protocol.md` §2 citation: ServiceNow is an external system skills may read from in principle, not "already sanctioned".
 - **1.0** (2026-08-01) — Initial build from `sp-servicenow-ticket-ingest`,
   mirroring `jira-portfolio-ingest`'s trust-boundary discipline and output

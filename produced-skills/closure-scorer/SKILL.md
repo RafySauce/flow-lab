@@ -19,11 +19,11 @@ description: >
 # --- provenance (house layer) ---
 id: closure-scorer
 type: skill
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: verified
 created: 2026-07-28
-updated: 2026-08-01
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -194,7 +194,7 @@ with the score.
 
 ## Data boundary
 
-- **Max data-class: internal.** Purely computational — no external access, no
+- **Handling role: `ceiling`.** Purely computational — no external access, no
   new data enters the cycle here.
 - **Comment bodies must not travel into this skill's outputs.** It reads
   comment *timestamps* only, for the human-touch staleness refinement. Comment
@@ -248,4 +248,5 @@ A single output of this skill is acceptable when:
 
 ## Changelog
 
+- **1.1** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.0** (2026-07-28) — Initial build from `sp-closure-scorer`.

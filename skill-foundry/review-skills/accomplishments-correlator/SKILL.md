@@ -21,11 +21,11 @@ description: >
 # --- provenance (house layer) ---
 id: accomplishments-correlator
 type: skill
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -199,15 +199,15 @@ this skill works only on material already gathered.
 
 ## Data boundary
 
-- Max data-class: `internal`, carried from the digests. No external queries.
+- Handling role: `ceiling`, carried from the digests. No external queries.
 - Digests may contain work-fact paraphrases of mail, chat, and ServiceNow
   records. The skill adds no new content beyond working titles. It does not
   expand a paraphrase into a direct quote, and it names colleagues only as
   they appear in the digests (as thankers, collaborators, or requesters).
-  If an entry looks like `confidential` or `restricted` content, or matches
+  If an entry looks like above-ceiling content, or matches
   the exclusion list, if one was supplied, stop, flag it, and ask the engineer before
   grouping it.
-- Sanctioned engines: any engine sanctioned for `internal` content, per the
+- Sanctioned engines: any engine whose ceiling covers this content, per the
   employer matrix. This is pure synthesis; no source connector is needed.
 
 ## What this skill is not
@@ -257,4 +257,5 @@ A single output of this skill is acceptable when:
 
 ## Changelog
 
+- **1.1** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.0** (2026-10-27) — Initial build, context-agnostic (same behavior fed by the flow or called standalone); identifier types are operator-selectable (step 2) per review feedback.

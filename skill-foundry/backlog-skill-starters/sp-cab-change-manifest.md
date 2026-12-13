@@ -2,11 +2,11 @@
 id: sp-cab-change-manifest
 title: "Skill Primer Brief — CAB Change Manifest"
 type: skill-primer-brief
-artifact-version: "2.0"
+artifact-version: "2.1"
 status: living
 truth-level: to-review
 created: 2026-10-28
-updated: 2026-10-28
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: ecosystemic-thinking-partner
@@ -67,7 +67,7 @@ Do **not** invoke on (near-misses):
    - **The excluded-field list follows the content.** If a Jira issue, page, mail, or transcript carries implementation, backout, or test steps, work notes, IPs, hostnames, or configurations, the paraphrase names what the item is, never what it says. A runbook page is cited as "runbook page for the service."
    - **A decision needs a decider.** "Approved" or "agreed" is recorded only where a recap or mail shows who agreed (by role). Attendance or a CC is not approval.
    - **Colleagues appear by role or team only**, as owners, requesters, or approvers. Never characterize or evaluate anyone.
-   - **Screen strictest on mail and Teams; halt on high-class content.** If an item surfaces `confidential` or `restricted` content (customer data, credentials, security architecture detail), drop it, flag it without repeating it, and tell the manager. A pulled-in HR or personal item is a filter failure: drop it and say the filter missed.
+   - **Screen strictest on mail and Teams; halt on high-class content.** If an item surfaces above-ceiling content (customer data, credentials, security architecture detail), drop it, flag it without repeating it, and tell the manager. A pulled-in HR or personal item is a filter failure: drop it and say the filter missed.
    - **Context informs, it never decides.** Context never adds, removes, or changes a check result.
 6. **Manager review (the gate before anything leaves).** Present the **working manifest** in Copilot chat. The manager confirms, edits, or drops each context line. Inferred items are unconfirmed by default.
 7. **Produce the CAB-ready copy** only after review. It carries ServiceNow fields, check results, and confirmed context lines. Mail- and Teams-derived lines appear as the manager-confirmed paraphrase with the source named only by kind ("per change-owner email, 10/24"), with no references, because CAB cannot open a manager's mailbox or meetings and should not see their contents. Jira and Confluence lines keep their references. Unconfirmed and inferred-but-unreviewed lines never appear. Output as a Word document the manager saves and shares. [Default taken: Word, since the audience is at the employer]
@@ -103,9 +103,9 @@ Known failure modes: false "all clear" when a source is missing; overlap noise f
   - Jira, Confluence, the running manager's Outlook mailbox, and Teams meetings they attended (each optional; used only where the tenancy connects it to the engine; declared skip otherwise). The skill validates its own read access to every source at the start of each run and reports confirmed, denied, or no connector (decided 2026-10-28).
 - **ServiceNow permitted fields:** number, short description, type, state, planned start/end, CI and business service, assignment group, assignee, risk, impact, CAB date, submitted date. Blackout schedules: name, window, and scope.
 - **ServiceNow excluded, never read or quoted:** implementation plan, backout plan, test plan, work notes, justification text, attachments, and CI attributes (hostnames beyond the CI name, IPs, configurations). Decided 2026-10-28: plans stay out of the manifest, including the CAB copy.
-- **Context sources, what may be shown:** title or subject, type, status, owner by role or team, date, a one-line paraphrase, and (working copy, plus Jira/Confluence in the CAB copy) a reference. Never shown: pasted body text, transcript quotes, mail quotes, attachments, content of the excluded kinds above, and anything screened out as confidential or restricted.
+- **Context sources, what may be shown:** title or subject, type, status, owner by role or team, date, a one-line paraphrase, and (working copy, plus Jira/Confluence in the CAB copy) a reference. Never shown: pasted body text, transcript quotes, mail quotes, attachments, content of the excluded kinds above, and anything screened out as above-ceiling.
 - **Short descriptions** pass through as written.
-- **Max data-class handled:** internal, after screening. Raw mail, Teams, Jira, and Confluence content may hold confidential material; it is screened out before anything is shown, and never stored by the skill.
+- **Handling role:** `ceiling`, after screening. Raw mail, Teams, Jira, and Confluence content may hold above-ceiling material; it is screened out before anything is shown, and never stored by the skill.
 - **Engine:** Microsoft Copilot (agent). Copilot can reach ServiceNow at the employer (operator, 2026-10-28). Mail and Teams through Microsoft 365; Jira and Confluence only through sanctioned connectors. Runs only in employer tenancy.
 - **Writes:** none to any source system. Nothing is commented, linked, flagged, moved, or sent. The only file is the CAB-ready Word copy, which the manager saves and shares themselves.
 
@@ -142,7 +142,7 @@ Context:
 - A seeded mail and a seeded Teams recap naming the change number appear as paraphrase with references in the working copy; an HR-tagged thread and a meeting the manager did not attend, both naming it, do not appear, and the excluded count shows the thread.
 - A seeded recap where an attendee says nothing does not produce an approval; one where a role states agreement does.
 - A seeded runbook page with a hostname and backout steps is cited by kind only.
-- A seeded confidential item is dropped and flagged without repeating it.
+- A seeded above-ceiling item is dropped and flagged without repeating it.
 - With Confluence absent, the status line says it was not searched, and no entry reads "nothing found" for Confluence.
 - A seeded "on hold" Jira epic does not create a problem flag.
 
@@ -162,6 +162,7 @@ CAB copy:
 
 ## Changelog
 
+- **2.1** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **2.0** (2026-10-28) — Operator widened the goal to a fully fleshed-out change manifest usable by CAB: run-time scope (window, keywords, assignee, group), Teams meetings added as a source, keyword search across sources, a manifest entry structure, a manager review gate, and a CAB-ready Word copy. Boundary, failure modes, decisions, and definition of done rewritten.
 - **1.1** (2026-10-28) — Four open items answered; Jira/Confluence/email correlation added as optional enrichment.
 - **1.0** (2026-10-28) — First draft from the brainstorm.

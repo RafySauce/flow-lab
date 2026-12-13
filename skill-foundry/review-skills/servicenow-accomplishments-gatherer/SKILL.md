@@ -19,11 +19,11 @@ description: >
 # --- provenance (house layer) ---
 id: servicenow-accomplishments-gatherer
 type: skill
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-10-27
-updated: 2026-10-27
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -149,7 +149,7 @@ flowchart LR
    point) names the engineer but the attribution field names someone else,
    fetch it for the assigned set only. Page to completion. Apply the
    exclusion filters from Stage 1 before reading content. Screen the result
-   against the data boundary: content above `internal` **halts** the run;
+   against the data boundary: content above the ceiling **halts** the run;
    it is not redacted and carried forward.
 4. **Confirm the record count.** Report the count per table and in total
    (live: against the query's own reported total; export: against the
@@ -244,7 +244,7 @@ declared skip or a halt is a valid, complete output.
 
 ## Data boundary
 
-- **Max data-class: internal.** Halt on `confidential` or `restricted`
+- **Handling role: `ceiling`.** Halt on above-ceiling
   content and re-scope; do not redact and continue.
 - Only structured fields are read. Work notes, comments, long descriptions,
   close notes, caller and requester fields, and configuration item names are
@@ -255,8 +255,8 @@ declared skip or a halt is a valid, complete output.
   colleague's or a team average, and never fetch another person's records.
 - **Sanctioned engines:** whichever engine the employer's sanctioned-tool
   matrix allows to read ServiceNow, decided at runtime by the Stage 1
-  capability probe. Export mode works on any engine sanctioned for
-  `internal`. A handoff from an engine outside this boundary is invalid:
+  capability probe. Export mode works on any engine whose ceiling
+  covers this content. A handoff from an engine outside this boundary is invalid:
   stop and re-route.
 - **Read-only always.** No write scope is requested or needed.
 - Real ServiceNow content never enters this public design repo. Tenant
@@ -312,12 +312,13 @@ One output is acceptable when:
 11. Every Stage 1 top item that maps to operational work is present or
     marked "not found in ServiceNow — narrative only."
 12. Neither reachable nor exported produces a declared skip, not an empty
-    digest. Content above `internal` produces a halt, not a redacted digest.
+    digest. Content above the ceiling produces a halt, not a redacted digest.
 13. A **simulated run** on `reference/synthetic-test-fixture.md` reproduces
     its expected results exactly.
 
 ## Changelog
 
+- **1.1** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.0** (2026-10-27) — Initial build from `sp-servicenow-accomplishments-gatherer`
   (filed from the Layer-3 gap in `accomplishments-digest` 2.0, Stage 5).
   Borrows read mechanics from `servicenow-ticket-ingest` without widening
