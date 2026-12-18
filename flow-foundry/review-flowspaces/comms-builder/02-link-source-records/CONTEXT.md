@@ -4,11 +4,11 @@ title: "comms-builder · Stage 02 — Link Source Records"
 type: stage-context
 stage: 2
 review-intensity: light
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: to-review
 created: 2026-11-07
-updated: 2026-12-13
+updated: 2026-12-18
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -16,6 +16,7 @@ generated-by-version: "1.5"
 data-class: public
 related:
   - "[[comms-builder]]"
+  - "[[comms-context-linker]]"
   - "[[sp-comms-context-linker]]"
 ---
 
@@ -45,8 +46,10 @@ this stage and records the skip.
 5. Flag conflicts between sources (e.g., Jira says one date, the change
    record another) for Stage 3 — never resolve them silently.
 
-`Layer-3: TBD — skill-primer-brief filed (sp-comms-context-linker)`. Until
-built, run the steps above inline.
+`Layer-3: comms-context-linker` (to-review,
+`skill-foundry/review-skills/comms-context-linker/SKILL.md`). The steps
+above are its contract; the skill adds the probe, citation and conflict
+detail.
 
 ## Outputs
 

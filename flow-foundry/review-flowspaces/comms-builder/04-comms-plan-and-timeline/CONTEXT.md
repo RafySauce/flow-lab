@@ -4,11 +4,11 @@ title: "comms-builder · Stage 04 — Comms Plan & Timeline"
 type: stage-context
 stage: 4
 review-intensity: light
-artifact-version: "1.2"
+artifact-version: "1.3"
 status: living
 truth-level: to-review
 created: 2026-11-07
-updated: 2026-12-13
+updated: 2026-12-18
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -16,6 +16,7 @@ generated-by-version: "1.5"
 data-class: public
 related:
   - "[[comms-builder]]"
+  - "[[comms-plan-builder]]"
   - "[[sp-comms-plan-builder]]"
   - "[[timeline-and-validation-tracker]]"
   - "[[design-system-binding-template]]"
@@ -38,8 +39,9 @@ records the skip.
 1. Lay the default touchpoint set for the comms type against the key date
    (e.g., T-14 announce, T-3 reminder, day-of, all-clear; delay/rollback
    notice held in reserve). Adjust with the user.
-2. For each touchpoint: date, segments, channel, sender, and the message it
-   needs (a Stage 5 draft id).
+2. For each touchpoint: date, segments, channel, sender, touchpoint kind
+   (an `id:` from `reference/default-message-templates.md`, so Stage 5 can
+   match a template), and the message it needs (a Stage 5 draft id).
 3. Build the validation tracker from segments marked "validates": what is
    validated, by which team, by when, status (default "not started").
 4. Write the Mermaid `gantt` per the reference conventions; map touchpoint
@@ -50,12 +52,13 @@ records the skip.
    Confluence page body, or Jira comment (Jira gets the table fallback and
    a link, never Mermaid).
 
-`Layer-3: TBD — skill-primer-brief filed (sp-comms-plan-builder)`. Until
-built, run the steps above inline.
+`Layer-3: comms-plan-builder` (to-review,
+`skill-foundry/review-skills/comms-plan-builder/SKILL.md`). The steps above
+are its contract.
 
 ## Outputs
 
-`work/04-comms-plan.md` (touchpoint table, validation tracker, legend, the
+`work/04-comms-plan.md` (touchpoint table with kinds and draft ids, validation tracker, legend, the
 raw Mermaid in a fenced block, and the table fallback), `work/04-timeline.png`
 when rendered, and a render-status line (rendered / raw only, with reason).
 

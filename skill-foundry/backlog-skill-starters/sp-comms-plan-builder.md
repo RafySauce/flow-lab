@@ -2,11 +2,11 @@
 id: sp-comms-plan-builder
 title: "Skill Primer Brief — Comms Plan Builder"
 type: skill-primer-brief
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: to-review
 created: 2026-11-07
-updated: 2026-12-13
+updated: 2026-12-18
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -18,6 +18,9 @@ related: ["[[comms-builder]]", "[[sp-deck-stylizer]]"]
 
 > Filed from a Layer-3 gap in the `comms-builder` flowspace
 > (`flow-foundry/review-flowspaces/comms-builder/`), Stage 4 (Comms Plan & Timeline).
+>
+> **Built 2026-12-18** as `review-skills/comms-plan-builder/` (to-review). Adds a touchpoint kind to each plan row so the drafter can match templates. This
+> brief stays here as the intake record until promotion.
 
 ## Purpose
 

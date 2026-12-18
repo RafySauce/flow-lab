@@ -2,11 +2,11 @@
 id: design-system-binding-template
 title: "Design-System Binding — Template"
 type: template
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-18
 owner: operator
 source: human+ai
 data-class: public
@@ -34,7 +34,7 @@ error: the run says "neutral default" at its first stage and continues.
 | Timeline images (Mermaid gantt) | Color roles only | Read at a glance; color carries status. |
 | Wiki or plan pages | Structure and voice; color only where the page allows | Page styling is limited. |
 | Work-item comments | No | Plain table and a link. |
-| Emails and chat posts | Voice rules only | Recipients' clients strip styling, and the messages must read as the organization's own internal comms. |
+| Emails and chat posts | Voice rules only, unless the operator supplies a template | Recipients' clients strip styling, and the messages must read as the organization's own internal comms. An operator template in `template-path` keeps its own layout (§6); the flow adds none. |
 
 ## 2. The keys a binding fills
 
@@ -44,7 +44,7 @@ brand-kit:                 # where decks get their look; see §3
   name: <the Brand Kit's name as the deck tool shows it, or empty>
   kind: <official | personal | file | none>
   template: <path to a .potx or .pptx the agent and the user can open, or empty>
-template-path: <folder the agent can read for message and deck templates, or empty>
+template-path: <folder the agent can read for message and page templates (§6), or empty>
 themes:
   present: <theme for decks and screen-shared frames>
   read: <theme for pages and printed handouts>
@@ -112,8 +112,37 @@ voice-rules:
 
 - A binding is instance configuration, never committed to this public repo.
 - When `template-path` is set, its templates win over a flow's default
-  message templates for every touchpoint kind they cover.
+  message templates for every touchpoint kind they cover (matching rule in
+  §6). A run can name a different template or folder for that run only;
+  the run override wins over `template-path`.
 - When `brand-kit.template` is set, it wins over the token values for decks;
   the tokens still drive timelines and pages.
 - Logos, wordmarks and imagery come only from the brand kit or template.
   A flow never draws, fetches or approximates a logo.
+
+## 6. Template folder rule
+
+`template-path` names one folder. The operator designs the templates; a
+flow only fills them.
+
+- **File names say what a template is for:** `<kind>.<channel>.<ext>` or
+  `<kind>.<ext>`. The flow lists its kind ids (for `comms-builder`, the
+  headings of `reference/default-message-templates.md`). `<channel>` is
+  `email`, `teams` or `page`. `<ext>` is `html`, `txt` or `md`.
+- **Matching, most specific first:** `<kind>.<channel>`, then `<kind>`,
+  then the flow's default for that kind. A file that matches no kind is
+  reported as unused, never guessed at.
+- **Placeholders are `{{name}}`**, from the flow's placeholder list. A
+  placeholder the run cannot fill from cited facts shows as
+  `[NEEDS INPUT: name]`.
+- **Layout is the operator's.** Everything outside the placeholders is
+  copied exactly. Filled text is escaped for HTML; the flow adds no tags,
+  styles, images or scripts.
+- **Safe templates only.** A template with a script, a form, or an image or
+  stylesheet fetched from outside the tenancy is not used; the run reports
+  it and uses the default.
+- **Run override.** Stage 1 of a flow may record `template-override:` (a
+  file or folder) for one run. It wins over `template-path` for that run
+  and is not saved to the binding.
+- **Templates are read, never changed.** A flow never writes into the
+  template folder.
