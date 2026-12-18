@@ -2,11 +2,11 @@
 id: sp-comms-drafter
 title: "Skill Primer Brief — Comms Drafter"
 type: skill-primer-brief
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: to-review
 created: 2026-11-07
-updated: 2026-12-13
+updated: 2026-12-18
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -18,6 +18,9 @@ related: ["[[comms-builder]]"]
 
 > Filed from a Layer-3 gap in the `comms-builder` flowspace
 > (`flow-foundry/review-flowspaces/comms-builder/`), Stage 5 (Draft Messages).
+>
+> **Built 2026-12-18** as `review-skills/comms-drafter/` (to-review). Adds the operator-requested template rule: templates matched by file name, `{{placeholders}}`, HTML templates kept as laid out, and a per-run override (`methodology/design-system-binding-template.md` §6). This
+> brief stays here as the intake record until promotion.
 
 ## Purpose
 

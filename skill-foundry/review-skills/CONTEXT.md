@@ -31,6 +31,10 @@ All at `truth-level: to-review`. Each `SKILL.md` frontmatter is authoritative; t
 | [`servicenow-accomplishments-gatherer`](servicenow-accomplishments-gatherer/SKILL.md) | 1.2 | `accomplishments-digest` Stage 5 | `sp-servicenow-accomplishments-gatherer` |
 | [`accomplishments-correlator`](accomplishments-correlator/SKILL.md) | 1.1 | `accomplishments-digest` Stage 6 | `sp-accomplishments-correlator` |
 | [`executive-slide-drafter`](executive-slide-drafter/SKILL.md) | 1.1 | `executive-slide-digest` Stage 3 | `sp-executive-slide-drafter` |
+| [`comms-context-linker`](comms-context-linker/SKILL.md) | 1.0 | `comms-builder` Stage 2 (also standalone) | `sp-comms-context-linker` |
+| [`audience-mapper`](audience-mapper/SKILL.md) | 1.0 | `comms-builder` Stage 3 (also standalone) | `sp-audience-mapper` |
+| [`comms-plan-builder`](comms-plan-builder/SKILL.md) | 1.0 | `comms-builder` Stage 4 (also standalone) | `sp-comms-plan-builder` |
+| [`comms-drafter`](comms-drafter/SKILL.md) | 1.0 | `comms-builder` Stage 5 (also standalone; reads operator templates by file name) | `sp-comms-drafter` |
 | [`deck-stylizer`](deck-stylizer/SKILL.md) | 1.0 | `executive-slide-digest` Stage 5 and `comms-builder` Stage 6 (shared; styles from the design-system binding and brand kit) | `sp-deck-stylizer` |
 | [`executive-slide-pptx-stylizer`](executive-slide-pptx-stylizer/SKILL.md) | 1.2 | Replaced by `deck-stylizer` (`status: replaced`); kept for the record | `sp-executive-slide-pptx-stylizer` |
 | [`process-decomposition`](process-decomposition/SKILL.md) | 1.1 | `ai-refinement` Stage 01 (repetitive, procedure-driven parents) | `sp-process-decomposition` |

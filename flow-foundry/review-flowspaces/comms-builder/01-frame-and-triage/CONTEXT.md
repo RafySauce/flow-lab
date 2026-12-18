@@ -4,11 +4,11 @@ title: "comms-builder · Stage 01 — Frame & Triage"
 type: stage-context
 stage: 1
 review-intensity: heavy
-artifact-version: "1.2"
+artifact-version: "1.3"
 status: living
 truth-level: to-review
 created: 2026-11-07
-updated: 2026-12-13
+updated: 2026-12-18
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -51,6 +51,10 @@ assumed.
    kind, and a template folder set
    (`methodology/design-system-binding-template.md`); if not, say the run
    will use plain defaults.
+8. Ask once whether this run should use a different template or template
+   folder. If the user names one, record it as `template-override`; it wins
+   over the binding's `template-path` for this run only (rule in
+   `methodology/design-system-binding-template.md` §6).
 
 `Layer-3: inline (one-off, described above)` — human judgment, steered by
 the reference rules.
@@ -62,7 +66,7 @@ driving signal; lane with the campaign signals that fired or did not, and
 any user override with reason; audience as described by the user; key date
 (or "ASAP" with an update cadence for a response plan); linked record
 numbers by system; whether actions, validation, or an implementation event
-exist (each yes/no); binding and template-folder status; the data rule
+exist (each yes/no); binding and template-folder status; `template-override` (or "none"); the data rule
 statement when the type is response plan.
 
 ## Verify

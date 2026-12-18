@@ -2,11 +2,11 @@
 id: comms-builder
 title: "Comms Builder — Stakeholder Communications from Ask to Ready-to-Send Pack"
 type: flowspace
-artifact-version: "1.2"
+artifact-version: "1.3"
 status: living
 truth-level: to-review
 created: 2026-11-07
-updated: 2026-12-13
+updated: 2026-12-18
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -15,10 +15,10 @@ data-class: public
 related:
   - "[[fp-comms-builder]]"
   - "[[executive-slide-digest]]"
-  - "[[sp-comms-context-linker]]"
-  - "[[sp-audience-mapper]]"
-  - "[[sp-comms-plan-builder]]"
-  - "[[sp-comms-drafter]]"
+  - "[[comms-context-linker]]"
+  - "[[audience-mapper]]"
+  - "[[comms-plan-builder]]"
+  - "[[comms-drafter]]"
   - "[[deck-stylizer]]"
   - "[[comms-builder-commit-packet]]"
   - "[[design-system-binding-template]]"
@@ -58,9 +58,9 @@ flowchart LR
     classDef gap fill:#7f1d1d,stroke:#f87171,color:#fee2e2
 ```
 
-> Stages 2–6 carry the `gap` color: Stages 2–5 depend on skills whose
-> primer briefs are filed but not built, and Stage 6's `deck-stylizer` is
-> built but not promoted. The Stage table carries their real
+> Stages 2–6 carry the `gap` color: their skills (`comms-context-linker`,
+> `audience-mapper`, `comms-plan-builder`, `comms-drafter`, `deck-stylizer`)
+> are built and staged in `skill-foundry/review-skills/` but not promoted. The Stage table carries their real
 > review intensity. Lanes (below) decide which stages a run executes; the
 > diagram shows the full campaign path.
 
@@ -68,14 +68,14 @@ flowchart LR
 
 | # | Stage | Review intensity | Handling role | Sanctioned engines | Layer-3 |
 |---|---|---|---|---|---|
-| 1 | Frame & Triage | heavy | internal | Copilot | inline — human judgment, lane and type proposal per `reference/comms-types-and-lanes.md` |
-| 2 | Link Source Records | light | ceiling (read engine) / ceiling (output) | Copilot | TBD — brief filed (`sp-comms-context-linker`) |
-| 3 | Audience Design | heavy | internal | Copilot | TBD — brief filed (`sp-audience-mapper`) |
-| 4 | Comms Plan & Timeline | light | internal | Copilot | TBD — brief filed (`sp-comms-plan-builder`) |
-| 5 | Draft Messages | light | internal | Copilot | TBD — brief filed (`sp-comms-drafter`) |
-| 6 | Meeting Materials | light | internal | Copilot; deck tool's assistant on the brand-kit rung | `deck-stylizer` (to-review, `skill-foundry/review-skills/`) for the deck; agenda and run-of-show inline |
-| 7 | Align & Approve | heavy | internal | Copilot | inline — human judgment |
-| 8 | Publish & Hand Off | heavy | internal | Copilot (producer); Rovo (executor of packets) | inline — packet emission per `reference/commit-packet.md`; executor runs `confluence-page-commit` |
+| 1 | Frame & Triage | heavy | ceiling | Copilot | inline — human judgment, lane and type proposal per `reference/comms-types-and-lanes.md` |
+| 2 | Link Source Records | light | ceiling (read engine) / ceiling (output) | Copilot | `comms-context-linker` (to-review, `skill-foundry/review-skills/`) |
+| 3 | Audience Design | heavy | ceiling | Copilot | `audience-mapper` (to-review, `skill-foundry/review-skills/`) |
+| 4 | Comms Plan & Timeline | light | ceiling | Copilot | `comms-plan-builder` (to-review, `skill-foundry/review-skills/`) |
+| 5 | Draft Messages | light | ceiling | Copilot | `comms-drafter` (to-review, `skill-foundry/review-skills/`); templates per `methodology/design-system-binding-template.md` §6 |
+| 6 | Meeting Materials | light | ceiling | Copilot; deck tool's assistant on the brand-kit rung | `deck-stylizer` (to-review, `skill-foundry/review-skills/`) for the deck; agenda and run-of-show inline |
+| 7 | Align & Approve | heavy | ceiling | Copilot | inline — human judgment |
+| 8 | Publish & Hand Off | heavy | ceiling | Copilot (producer); Rovo (executor of packets) | inline — packet emission per `reference/commit-packet.md`; executor runs `confluence-page-commit` |
 
 ### Lanes
 
@@ -110,8 +110,9 @@ or steers. Stage 2 pulls the linked records into a cited context sheet under
 the response-plan data rule. Stage 3 designs segments and what each needs
 to know and do. On a campaign, Stage 4 lays touchpoints against the key date
 and produces the validation tracker and the timeline (rendered image plus
-raw Mermaid). Stage 5 drafts every message from the operator's templates or
-the plain defaults. Stage 6 builds meeting materials when an implementation
+raw Mermaid). Stage 5 drafts every message from the run's chosen template, the
+operator's template folder, or the plain defaults, matched by file name;
+an operator template keeps its own layout. Stage 6 builds meeting materials when an implementation
 event exists. Stage 7 is the user's review of the whole pack against Stage
 1's framing. Stage 8 delivers the pack in chat and emits a commit packet for
 anything bound for Rovo. Each boundary is a human check — that is the
@@ -125,18 +126,19 @@ the agent emits, then read back and traced.
 > Per `methodology/governance-and-audit.md` §5a: each entry is a pointer —
 > 1–3 sentences plus the decision-log citation.
 
-Four Layer-3 skills are filed as primer briefs in
-`skill-foundry/backlog-skill-starters/` and not built, and `deck-stylizer`
-is built and staged in `skill-foundry/review-skills/`; until they are, a
-direct run follows each stage's Process field inline. Building them is a
-separate operator go-ahead. See `decision-log/2026-11-07-scaffold-triage.md`.
+All five Layer-3 skills are built and staged at `to-review` in
+`skill-foundry/review-skills/`; none is promoted. Each stage's Process
+field is the skill's contract, so a direct run still works if a skill is
+not deployed. Promotion is the operator's gate. See
+`decision-log/2026-11-07-scaffold-triage.md` and
+`skill-foundry/decision-log/2026-12-18-comms-builder-skills-build.md`.
 
 | Skill | Primer brief | Target stage | Status |
 |---|---|---|---|
-| `comms-context-linker` | `sp-comms-context-linker` | 2 | brief filed |
-| `audience-mapper` | `sp-audience-mapper` | 3 | brief filed |
-| `comms-plan-builder` | `sp-comms-plan-builder` | 4 | brief filed |
-| `comms-drafter` | `sp-comms-drafter` | 5 | brief filed |
+| `comms-context-linker` | `sp-comms-context-linker` | 2 | built 2026-12-18, staged `to-review` |
+| `audience-mapper` | `sp-audience-mapper` | 3 | built 2026-12-18, staged `to-review` |
+| `comms-plan-builder` | `sp-comms-plan-builder` | 4 | built 2026-12-18, staged `to-review` |
+| `comms-drafter` | `sp-comms-drafter` | 5 | built 2026-12-18, staged `to-review`; reads operator templates by file name |
 | `deck-stylizer` | `sp-deck-stylizer` | 6 | built 2026-12-13, staged `to-review`; also serves `executive-slide-digest` Stage 5 |
 
 Second gap: the binding contract now lives in
@@ -159,8 +161,9 @@ confirmed.
 | Comms Types and Lanes | `reference/comms-types-and-lanes.md` | Comms types, lane rule, default touchpoint set per type, response-plan data rule |
 | Audience Segment View | `reference/audience-segment-view.md` | Default segments and the per-segment view shape |
 | Timeline and Validation Tracker | `reference/timeline-and-validation-tracker.md` | Gantt conventions, color roles, legend, table fallback, tracker shape |
-| Default Message Templates | `reference/default-message-templates.md` | Plain defaults used when no operator template folder is set |
+| Default Message Templates | `reference/default-message-templates.md` | Kind ids, placeholders, and the plain defaults used when no operator template matches |
 | Design-System Binding Template | `methodology/design-system-binding-template.md` | The binding keys, brand-kit kinds, and the neutral default |
+| Stage skills (2–5) | `skill-foundry/review-skills/{comms-context-linker,audience-mapper,comms-plan-builder,comms-drafter}/SKILL.md` | Context sheet, audience map, plan and timeline, drafts |
 | Deck Stylizer | `skill-foundry/review-skills/deck-stylizer/SKILL.md` | Stage 6 deck styling, the build ladder, and the read-back trace |
 | Commit Packet | `reference/commit-packet.md` | Rovo handoff for the Confluence plan page and the Jira comment |
 | Engine Handoff Contract | `methodology/engine-handoff-contract.md` | Packet Parts A–E |

@@ -2,11 +2,11 @@
 id: sp-comms-context-linker
 title: "Skill Primer Brief — Comms Context Linker"
 type: skill-primer-brief
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: to-review
 created: 2026-11-07
-updated: 2026-12-13
+updated: 2026-12-18
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -18,6 +18,9 @@ related: ["[[comms-builder]]", "[[cab-change-manifest]]"]
 
 > Filed from a Layer-3 gap in the `comms-builder` flowspace
 > (`flow-foundry/review-flowspaces/comms-builder/`), Stage 2 (Link Source Records).
+>
+> **Built 2026-12-18** as `review-skills/comms-context-linker/` (to-review). This
+> brief stays here as the intake record until promotion.
 
 ## Purpose
 

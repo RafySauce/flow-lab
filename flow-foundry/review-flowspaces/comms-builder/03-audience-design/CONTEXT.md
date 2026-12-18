@@ -4,11 +4,11 @@ title: "comms-builder · Stage 03 — Audience Design"
 type: stage-context
 stage: 3
 review-intensity: heavy
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: to-review
 created: 2026-11-07
-updated: 2026-12-13
+updated: 2026-12-18
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -16,6 +16,7 @@ generated-by-version: "1.5"
 data-class: public
 related:
   - "[[comms-builder]]"
+  - "[[audience-mapper]]"
   - "[[sp-audience-mapper]]"
   - "[[audience-segment-view]]"
 ---
@@ -47,8 +48,9 @@ shape. A stakeholder register for the domain, if the instance has one.
 5. Resolve or escalate each conflict carried from Stage 2 with the user.
 6. One-off lane: one or two segments, steps 1–2 only.
 
-`Layer-3: TBD — skill-primer-brief filed (sp-audience-mapper)`. Until built,
-run the steps above inline.
+`Layer-3: audience-mapper` (to-review,
+`skill-foundry/review-skills/audience-mapper/SKILL.md`). The steps above
+are its contract; the requester still confirms the segment table.
 
 ## Outputs
 
