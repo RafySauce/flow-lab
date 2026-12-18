@@ -2,11 +2,11 @@
 id: timeline-and-validation-tracker
 title: "Timeline and Validation Tracker"
 type: specification
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-11-07
-updated: 2026-11-07
+updated: 2026-12-13
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -21,7 +21,7 @@ related:
 Stage 4 builds the campaign timeline as a Mermaid `gantt`, delivered as a
 **rendered image plus the raw Mermaid**, with colors that carry meaning and
 a legend. Colors come from the instance's design-system binding
-(`design-system-binding.md`); the values below are the brand-neutral
+(`methodology/design-system-binding-template.md`); the values below are the brand-neutral
 default.
 
 ## Color roles

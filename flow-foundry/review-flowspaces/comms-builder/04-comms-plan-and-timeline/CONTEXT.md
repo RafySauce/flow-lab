@@ -4,7 +4,7 @@ title: "comms-builder · Stage 04 — Comms Plan & Timeline"
 type: stage-context
 stage: 4
 review-intensity: light
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: to-review
 created: 2026-11-07
@@ -18,7 +18,7 @@ related:
   - "[[comms-builder]]"
   - "[[sp-comms-plan-builder]]"
   - "[[timeline-and-validation-tracker]]"
-  - "[[design-system-binding]]"
+  - "[[design-system-binding-template]]"
 ---
 
 # comms-builder · Stage 4 — Comms Plan & Timeline (`CONTEXT.md`)

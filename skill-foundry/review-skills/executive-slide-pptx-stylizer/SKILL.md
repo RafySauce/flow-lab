@@ -1,7 +1,7 @@
 ---
 name: executive-slide-pptx-stylizer
 description: >
-  Applies a house PowerPoint template/branding to Stage 4's human-approved
+  REPLACED by deck-stylizer; do not invoke. Applies a house PowerPoint template/branding to Stage 4's human-approved
   executive-slide content set and produces a final .pptx — preserving every
   initiative/section as its own slide or slide group, never re-authoring or
   merging content to fit a layout. Falls back to a clean minimal default
@@ -14,8 +14,9 @@ description: >
 # --- provenance (house layer) ---
 id: executive-slide-pptx-stylizer
 type: skill
-artifact-version: "1.1"
-status: living
+artifact-version: "1.2"
+status: replaced
+superseded-by: "deck-stylizer"
 truth-level: to-review
 created: 2026-08-06
 updated: 2026-12-13
@@ -32,6 +33,11 @@ related:
 ---
 
 # Executive Slide Pptx Stylizer
+
+> **Replaced by `deck-stylizer`** (`../deck-stylizer/SKILL.md`), which
+> styles from the operator's design-system binding and brand kit.
+> `executive-slide-digest` Stage 5 now calls `deck-stylizer`. Kept for the
+> record; do not wire new stages to this skill.
 
 Stage 5 of `executive-slide-digest` — the last automated step before the
 flow's own heavy final-review gate. It is pure formatting: it applies house
@@ -146,5 +152,6 @@ A single output of this skill is acceptable when:
 
 ## Changelog
 
+- **1.2** (2026-12-13) — Replaced by `deck-stylizer`. Log: `2026-12-13-deck-stylizer-skill-build`.
 - **1.1** (2026-12-13) — Data boundary in scheme-neutral roles. Log: `2026-12-13-data-class-sweep`.
 - **1.0** (2026-08-06) — Initial build from `sp-executive-slide-pptx-stylizer`.

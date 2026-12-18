@@ -2,7 +2,7 @@
 id: executive-slide-digest
 title: "Executive Slide Digest — Jira & Confluence Status to Executive .pptx"
 type: flowspace
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: to-review
 created: 2026-08-06
@@ -15,7 +15,8 @@ data-class: public
 related:
   - "[[fp-executive-slide-digest]]"
   - "[[sp-executive-slide-drafter]]"
-  - "[[sp-executive-slide-pptx-stylizer]]"
+  - "[[deck-stylizer]]"
+  - "[[design-system-binding-template]]"
   - "[[executive-slide-shape]]"
 ---
 
@@ -63,7 +64,7 @@ flowchart LR
 | 2 | Gather | light | internal | Rovo | inline — engine-native Jira/Confluence search (deliberately not a dedicated skill; see Known gaps) |
 | 3 | Draft | light | internal | Rovo, Copilot | `executive-slide-drafter` (to-review, `skill-foundry/review-skills/`) |
 | 4 | Align & Publish | heavy | internal | Rovo, Copilot | inline — human judgment, no skill |
-| 5 | Stylize to .pptx | light | internal | Copilot | `executive-slide-pptx-stylizer` (to-review, `skill-foundry/review-skills/`) |
+| 5 | Stylize to .pptx | light | internal | Copilot; deck tool's assistant on the brand-kit rung | `deck-stylizer` (to-review, `skill-foundry/review-skills/`) |
 | 6 | Final Review & Share | heavy | internal | Rovo, Copilot | inline — human judgment, no skill |
 
 ## Source-repo
@@ -92,10 +93,12 @@ Stage 2's gathered material against Stage 1's framing into the house
 single-initiative scope, a deck outline for portfolio scope. Stage 4 is the
 manager's own edit/approval pass against Stage 1's framing — the
 content-correctness gate, checking the RAG calls, the framing, and any
-stated asks, before any file is generated. Stage 5 applies the house
-PowerPoint template to the approved content and produces the `.pptx`,
-falling back to a clean minimal deck with an explicit missing-template note
-if no house template has been sourced for the instance. Stage 6 is the
+stated asks, before any file is generated. Stage 5 styles the approved content
+through `deck-stylizer` from the operator's design-system binding: with a
+brand kit or template, the agent hands the manager a deck build packet to
+paste into the deck tool's assistant and then reads the deck back; with no
+kit, it generates the `.pptx` from the binding's tokens or the neutral
+default, with a visible note. Stage 6 is the
 manager's own check that the generated deck reads correctly before sharing
 it — the flow's terminal artifact.
 
@@ -125,17 +128,15 @@ deployed; that is the operator's call per `skill-foundry/foundry-spec.md` §4.
 | Skill | Primer brief | Target stage | Status |
 |---|---|---|---|
 | `executive-slide-drafter` | `sp-executive-slide-drafter` | 3 | built — staged `to-review` in `skill-foundry/review-skills/`; promotion pending |
-| `executive-slide-pptx-stylizer` | `sp-executive-slide-pptx-stylizer` | 5 | built — staged `to-review` in `skill-foundry/review-skills/`; promotion pending |
+| `deck-stylizer` | `sp-deck-stylizer` | 5 | built 2026-12-13 — staged `to-review` in `skill-foundry/review-skills/`; replaces `executive-slide-pptx-stylizer`; promotion pending |
 
-Second gap: **no house PowerPoint template/branding asset exists in this
-public repo** — an instantiation-time, employer-specific asset, per the
-primer brief's open question 2. `executive-slide-pptx-stylizer`'s Method
-falls back to `reference/pptx-minimal-default-style.md` (a concrete,
-brand-neutral style: one title slide, one slide per initiative, neutral
-accent color, RAG-colored status chips, an explicit missing-template note)
-rather than leaving this undefined until someone sources a template — the
-same resolution `accomplishments-docx-finisher` used for its own equivalent
-gap.
+Second gap: **the look comes from the operator's design-system binding**
+(`methodology/design-system-binding-template.md`), never from this repo.
+With no binding, Stage 5 uses the neutral default and the layout rules in
+`reference/pptx-minimal-default-style.md`, with a visible note. Whether the
+instance's deck tool exposes brand kits, and whether its agent can create
+files, are tenant facts to confirm on the first run. See
+`decision-log/2026-12-13-brand-kit-binding.md`.
 
 Third gap: the primer brief's remaining open questions (whether Stage 2's
 native search needs structure at all; a portfolio-rollup slide-count
@@ -149,7 +150,8 @@ against, per the brief's own framing. Deferred, not dropped.
 |---|---|---|
 | Flow Primer Brief | `flow-foundry/backlog-flow-starters/fp-executive-slide-digest.md` | Original crystallized intent this flowspace was built from |
 | Executive Slide Shape | `reference/executive-slide-shape.md` | The house content-shape template Stage 3 drafts into and Stage 4 edits against |
-| Pptx Minimal Default Style | `reference/pptx-minimal-default-style.md` | Stage 5's brand-neutral fallback until a house PowerPoint template is sourced |
+| Pptx Minimal Default Style | `reference/pptx-minimal-default-style.md` | Stage 5's slide layout rules for the neutral default |
+| Design-System Binding Template | `methodology/design-system-binding-template.md` | The binding keys, brand-kit kinds, and the neutral default values |
 | Closest analog flowspace | `../../../icp-flows/accomplishments-digest/HUB.md` | The Jira/Confluence-to-document pattern this flow's stage shape and two-heavy-gate design borrow from |
 | Provenance spec | `methodology/provenance-spec.md` | Frontmatter rules for all artifacts |
 | Governance & Audit | `methodology/governance-and-audit.md` | Gate requirements |

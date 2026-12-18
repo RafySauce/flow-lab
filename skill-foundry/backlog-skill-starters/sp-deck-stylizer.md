@@ -2,7 +2,7 @@
 id: sp-deck-stylizer
 title: "Skill Primer Brief — Deck Stylizer"
 type: skill-primer-brief
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: to-review
 created: 2026-11-07
@@ -11,7 +11,7 @@ owner: operator
 source: human+ai
 generated-by: flow-foundry
 data-class: public
-related: ["[[comms-builder]]", "[[executive-slide-digest]]", "[[executive-slide-pptx-stylizer]]", "[[design-system-binding]]"]
+related: ["[[comms-builder]]", "[[executive-slide-digest]]", "[[executive-slide-pptx-stylizer]]", "[[design-system-binding-template]]"]
 ---
 
 # Skill Primer Brief — Deck Stylizer
@@ -19,8 +19,16 @@ related: ["[[comms-builder]]", "[[executive-slide-digest]]", "[[executive-slide-
 > Filed from a Layer-3 gap in the `comms-builder` flowspace
 > (`flow-foundry/review-flowspaces/comms-builder/`), Stage 6 (Meeting Materials).
 > Generalizes `executive-slide-pptx-stylizer` (staged in
-> `skill-foundry/review-skills/`, to-review), which this brief does not
-> change.
+> `skill-foundry/review-skills/`, to-review).
+>
+> **Built 2026-12-13** as `review-skills/deck-stylizer/` (to-review), with
+> an operator-requested addition: a brand-kit slot and a four-rung build
+> ladder. The binding contract moved to
+> `methodology/design-system-binding-template.md`, not into the skill,
+> because three comms-builder stages read it, not only the deck stage. The
+> migration for `executive-slide-digest` Stage 5 was applied on the
+> operator's instruction. This brief stays here as the intake record until
+> promotion.
 
 ## Purpose
 
@@ -39,8 +47,7 @@ editing one config, not a skill.
 
 ## Method sketch
 
-- Read the binding (flow reference `design-system-binding.md`; the contract
-  moves into this skill when built): themes for present vs. read, type
+- Read the binding (now `methodology/design-system-binding-template.md`): themes for present vs. read, type
   family, color roles, deck template path.
 - Apply the deck template if set; otherwise build from the binding's tokens;
   otherwise fall back to the neutral default with a visible note.

@@ -4,7 +4,7 @@ title: "comms-builder · Stage 06 — Meeting Materials"
 type: stage-context
 stage: 6
 review-intensity: light
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: to-review
 created: 2026-11-07
@@ -16,8 +16,8 @@ generated-by-version: "1.5"
 data-class: public
 related:
   - "[[comms-builder]]"
-  - "[[sp-deck-stylizer]]"
-  - "[[design-system-binding]]"
+  - "[[deck-stylizer]]"
+  - "[[design-system-binding-template]]"
 ---
 
 # comms-builder · Stage 6 — Meeting Materials (`CONTEXT.md`)
@@ -27,8 +27,9 @@ related:
 `work/01-framing-brief.md` (implementation event: yes), `work/02-context-sheet.md`
 (window, backout timing, owning groups), `work/03-audience-map.md`
 (segments that attend or validate), `work/04-comms-plan.md` (validation
-tracker, key date). The instance's design-system binding and deck template,
-if set. Runs only on a campaign with an implementation event; otherwise
+tracker, key date). The operator's design-system binding
+(`methodology/design-system-binding-template.md`), including its brand kit
+or template, if set. Runs only on a campaign with an implementation event; otherwise
 skipped and the skip recorded.
 
 ## Process
@@ -41,23 +42,31 @@ skipped and the skip recorded.
    are reported, and the all-clear or delay criteria.
 3. Draft a **short deck** (opener, what is changing and when, roles,
    validation asks by segment, checkpoints, contacts) as content.
-4. Style the deck through the design-system binding; with no binding, use
-   the neutral default.
+4. Once the requester approves the deck outline, style it through
+   `deck-stylizer`. With a brand kit or template, the agent emits a deck
+   build packet; the requester pastes it into the deck tool's assistant
+   with the brand selected and saves the deck where the agent can read it.
+   With no kit, the agent generates the deck from the binding's tokens, or
+   the neutral default with a visible note.
 
-`Layer-3: TBD — skill-primer-brief filed (sp-deck-stylizer)` for step 4;
-steps 1–3 inline (one-off to this flow).
+`Layer-3: deck-stylizer` (staged `to-review` in
+`skill-foundry/review-skills/deck-stylizer/`) for step 4; steps 1–3 inline
+(one-off to this flow).
 
 ## Outputs
 
 `work/06-meeting-pack.md` (run-of-show table, bridge agenda, deck content
 outline) and `work/06-implementation-deck.pptx` when styled, with a line
-naming the binding used (instance system or neutral default).
+naming the rung and binding used. On the brand-kit rung, the packet also
+lands as `work/06-deck-packet.md`.
 
 ## Verify
 
 Stage 6 → Stage 4 trace: every validation row in the Stage 4 tracker
 appears as a checkpoint or validator role in the run-of-show or agenda, and
 the run-of-show start time equals the key date in `work/04-comms-plan.md`.
+When a deck was styled, `deck-stylizer`'s read-back trace also passes: the
+deck's sections match the approved outline and carry no added text.
 One-line result in the run's decision log.
 
 ## Review
@@ -69,6 +78,7 @@ One-line result in the run's decision log.
 ## Data boundary
 
 - **Handling role this stage works at:** `ceiling`.
-- **Sanctioned engines for this stage:** Copilot.
+- **Sanctioned engines for this stage:** Copilot; the deck tool's own
+  assistant on the brand-kit rung, driven by the requester.
 - A handoff into this stage from an engine outside this boundary is invalid —
   stop and re-route.
