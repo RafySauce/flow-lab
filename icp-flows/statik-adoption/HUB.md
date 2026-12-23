@@ -245,13 +245,13 @@ end-to-end live-test pass. Still open: no on-engine invocation for any of
 the six. The flowspace design itself was promoted `verified` on 2026-12-12. Evidence:
 `skill-foundry/decision-log/2026-08-01-statik-adoption-skill-batch-promotion.md`.
 
-- **`fitness-and-dissatisfaction-profiler`.** Primer brief: `sp-fitness-and-dissatisfaction-profiler`. Target stage: 1–2. Status: verified — 1.0; gated 2026-08-01 on a simulated run; on-engine test pending.
-- **`demand-profiler`.** Primer brief: `sp-demand-profiler`. Target stage: 3. Status: verified — 1.0; gated 2026-08-01 on a simulated run; on-engine test pending.
-- **`flow-capability-analyzer`.** Primer brief: `sp-flow-capability-analyzer`. Target stage: 4. Status: verified — 1.0; gated 2026-08-01 on a simulated run; on-engine test pending.
-- **`workflow-modeler`.** Primer brief: `sp-workflow-modeler`. Target stage: 5. Status: verified — 1.0; gated 2026-08-01 on a simulated run; on-engine test pending.
-- **`class-of-service-designer`.** Primer brief: `sp-class-of-service-designer`. Target stage: 6. Status: verified — 1.0; gated 2026-08-01 on a simulated run; on-engine test pending.
-- **`kanban-system-designer`.** Primer brief: `sp-kanban-system-designer`. Target stage: 7. Status: verified — 1.0; gated 2026-08-01 on a simulated run; on-engine test pending.
-- **`servicenow-ticket-ingest`.** Primer brief: `sp-servicenow-ticket-ingest`. Target stage: 1 (ServiceNow-tracked services). Status: verified — 1.1; built and gated 2026-08-01 on a simulated run, re-promoted 2026-10-28 on operator instruction (`flow-foundry/decision-log/2026-10-28-operator-re-promotion.md`); on-engine test pending.
+- **`fitness-and-dissatisfaction-profiler`.** Primer brief: `sp-fitness-and-dissatisfaction-profiler`. Target stage: 1–2. Status: verified — 1.1; gated 2026-08-01 on a simulated run; on-engine test pending.
+- **`demand-profiler`.** Primer brief: `sp-demand-profiler`. Target stage: 3. Status: verified — 1.1; gated 2026-08-01 on a simulated run; on-engine test pending.
+- **`flow-capability-analyzer`.** Primer brief: `sp-flow-capability-analyzer`. Target stage: 4. Status: verified — 1.1; gated 2026-08-01 on a simulated run; on-engine test pending.
+- **`workflow-modeler`.** Primer brief: `sp-workflow-modeler`. Target stage: 5. Status: verified — 1.1; gated 2026-08-01 on a simulated run; on-engine test pending.
+- **`class-of-service-designer`.** Primer brief: `sp-class-of-service-designer`. Target stage: 6. Status: verified — 1.1; gated 2026-08-01 on a simulated run; on-engine test pending.
+- **`kanban-system-designer`.** Primer brief: `sp-kanban-system-designer`. Target stage: 7. Status: verified — 1.1; gated 2026-08-01 on a simulated run; on-engine test pending.
+- **`servicenow-ticket-ingest`.** Primer brief: `sp-servicenow-ticket-ingest`. Target stage: 1 (ServiceNow-tracked services). Status: verified — 1.2; built and gated 2026-08-01 on a simulated run, re-promoted 2026-10-28 on operator instruction (`flow-foundry/decision-log/2026-10-28-operator-re-promotion.md`); on-engine test pending.
 
 **ServiceNow ingest — built and promoted 2026-08-01.** Stage 01 now accepts
 a live-ServiceNow or export source mode (`reference/board-evidence-requirements.md`
