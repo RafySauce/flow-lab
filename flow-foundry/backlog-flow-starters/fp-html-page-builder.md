@@ -2,11 +2,11 @@
 id: fp-html-page-builder
 title: "Flow Primer Brief — HTML Page Builder"
 type: flow-primer-brief
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-18
 owner: operator
 source: human+ai
 data-class: public
@@ -85,13 +85,25 @@ external systems; the user places the file.
 - Publishing, hosting, or generating a site or URL.
 - PDF output, and styling emails or chat posts.
 
+## Answered (operator, 2026-12-18)
+
+- **Where a page can live:** the employer's SharePoint viewer opens `.html`
+  files cleanly and allows basic text edits, so a page can live in a
+  SharePoint library. This was the question that could have stopped the
+  flow; it is now worth scaffolding.
+- **File writing:** the instance's Copilot agent can create files, so
+  Stage 3 writes the page file itself rather than returning HTML text.
+- **Templates:** the operator designs the templates and adds them to the
+  template folder as `.html` files with structure and styling but no
+  content. The flow fills them and never designs one (method pattern 1).
+  Which page types come first is the operator's call as templates are
+  added; the manifest (pattern 4) records them.
+
 ## Open questions
 
-- [NEEDS INPUT] Where an HTML file can live at the employer and still open
-  (SharePoint often downloads `.html` rather than previewing it); this may
-  decide whether the flow is worth building at all.
-- [NEEDS INPUT] Whether the instance's Copilot agent can write a file, or
-  only return HTML text for the user to save.
-- [NEEDS INPUT] Which page types recur enough to earn a template first.
-- Whether a wiki page or a Copilot Page meets the same need with less
-  effort; Stage 1 of a scaffold would have to answer this before building.
+- [NEEDS INPUT] How an empty template marks where content goes (named
+  placeholders, `data-slot` attributes, or section ids), so Stage 3 can
+  fill it without guessing. Settle this in Stage 1 of the scaffold,
+  alongside the first template.
+- Whether a SharePoint text edit after hand-off should be traced back to
+  the source artifact, or the page simply becomes the user's copy.
