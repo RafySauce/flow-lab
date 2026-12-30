@@ -2,11 +2,11 @@
 id: start-here
 title: "Start Here — Running a Flow or Skill Right Now"
 type: specification
-artifact-version: "1.4"
+artifact-version: "1.5"
 status: living
 truth-level: draft
 created: 2026-07-27
-updated: 2026-12-13
+updated: 2026-12-30
 owner: operator
 source: human+ai
 data-class: public
@@ -51,6 +51,7 @@ session context (don't ask the user to enumerate this themselves):
 | OneDrive/SharePoint read (Copilot only) | A live Microsoft Graph/OneDrive connector, present only when the host engine is Copilot | No live query; `ai-refinement`'s supporting-context research step skips the OneDrive/SharePoint surface and relies on the Confluence/Jira scope and the context prompt instead |
 | GitLab/GitHub repo write | Repo write access in this session (e.g., a connected repo the agent can commit to) | No commit; produce file content as chat output for the user to save/commit themselves |
 | Write path to Jira or Confluence | Derived from the two rows above: absent when neither has write access | No write; at the flow's commit stage, offer the commit packet (`methodology/engine-handoff-contract.md`, the flow's `reference/commit-packet.md`) so a write-capable engine can finish the job, instead of a bare chat dump |
+| Shared runtime skills | Whether `setup-profile` and `context-harvest` are deployed on this engine (Copilot agents load them as skills) | A flow runs without them: profile keys are asked in the run, and the flow's own research fallback replaces the harvest (each HUB's Runtime block names it) |
 | Local file / chat output | Always available | This is the universal fallback — every flow can always produce a complete result this way |
 
 Do this once per session, not once per flow — carry the result forward so
@@ -140,7 +141,25 @@ Once the user names or picks one:
    requirements** list (WR entries) and a **Runtime block**, carry both for
    the whole run: every WR entry from where it is set to where it is
    checked, even when the stage file that applies it was not retrieved.
-2. Find the operator's **classification binding** through the agent's own
+2. Run the **shared runtime skills** the HUB's Runtime block calls for:
+   - **`setup-profile`** (where deployed) at run start: one memory read,
+     then it reports the HUB's *Profile requires* keys as found, missing,
+     stale or assumed. *Profile uses* keys are read if present and never
+     asked for. Profile values are starting points the user confirms,
+     never evidence on their own.
+   - **`context-harvest`** (where deployed) when the HUB declares a
+     *Harvest profile*: it starts from what the user has open, sweeps at
+     the declared default depth, and returns one snapshot (facts,
+     assumptions, unknowns) that later stages work from. A HUB that marks
+     the harvest "not adopted" keeps its own gathering stage.
+   - **Maturity path** (`ai-refinement` only): Stage 01 picks Explore,
+     Scaffold, Refine or Commit per `icp-flows/ai-refinement/reference/maturity-paths.md`,
+     which sets the checkpoints and how far the run goes.
+   - **Decomposition** (`ai-refinement` only): a parent the user wants
+     broken down routes by shape at Stage 01 step 7, to
+     `process-decomposition` for a procedure-driven rollout or
+     `value-decomposition` otherwise.
+3. Find the operator's **classification binding** through the agent's own
    configuration (its instructions or knowledge name where the corporate
    guidance lives). It turns each stage's data-handling role (`ceiling`,
    `publishable`) into real class names for the engine in use. This repo
@@ -148,7 +167,7 @@ Once the user names or picks one:
    in `methodology/provenance-spec.md`: every source is treated as
    above-ceiling until the user confirms it, and the run records
    `scheme: not bound`.
-3. Carry the Step 1 probe result in as context for the whole run. When a
+4. Carry the Step 1 probe result in as context for the whole run. When a
    stage or skill reaches a point that assumes a live external system
    (a Jira commit, a Confluence read, a repo write) and the probe found that
    system unavailable, use that skill's stated degrade path rather than
@@ -171,7 +190,7 @@ Once the user names or picks one:
    - Any skill without a stated degrade path and a hard dependency on an
      unavailable system: say so plainly and ask the user how they'd like to
      proceed, rather than silently skipping a step.
-4. Everything else about the flow — human confirmation at every stage
+5. Everything else about the flow — human confirmation at every stage
    boundary, the persona, the review criteria — runs exactly as documented.
    This entry point changes *what happens at an external-system touchpoint
    when that system isn't connected*; it does not relax any review or
