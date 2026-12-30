@@ -2,15 +2,15 @@
 id: design-system-binding-template
 title: "Design-System Binding — Template"
 type: template
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: to-review
 created: 2026-12-13
-updated: 2026-12-18
+updated: 2026-12-30
 owner: operator
 source: human+ai
 data-class: public
-related: ["[[deck-stylizer]]", "[[comms-builder]]", "[[executive-slide-digest]]", "[[classification-binding-template]]"]
+related: ["[[deck-stylizer]]", "[[comms-builder]]", "[[executive-slide-digest]]", "[[html-page-builder]]", "[[classification-binding-template]]"]
 ---
 
 # Design-System Binding — Template
@@ -32,6 +32,7 @@ error: the run says "neutral default" at its first stage and continues.
 |---|---|---|
 | Decks (`.pptx`) | Yes, fully | Presented, so they benefit most. Built through `deck-stylizer`. |
 | Timeline images (Mermaid gantt) | Color roles only | Read at a glance; color carries status. |
+| HTML pages (`html-page-builder`) | The operator's template sets the look; font and accent only where the template marks a token block | The page is one self-contained file, filled and never designed by the flow (§6). |
 | Wiki or plan pages | Structure and voice; color only where the page allows | Page styling is limited. |
 | Work-item comments | No | Plain table and a link. |
 | Emails and chat posts | Voice rules only, unless the operator supplies a template | Recipients' clients strip styling, and the messages must read as the organization's own internal comms. An operator template in `template-path` keeps its own layout (§6); the flow adds none. |
@@ -127,20 +128,37 @@ flow only fills them.
 
 - **File names say what a template is for:** `<kind>.<channel>.<ext>` or
   `<kind>.<ext>`. The flow lists its kind ids (for `comms-builder`, the
-  headings of `reference/default-message-templates.md`). `<channel>` is
+  headings of `reference/default-message-templates.md`; for
+  `html-page-builder`, the types in `reference/page-types.md`). `<channel>` is
   `email`, `teams` or `page`. `<ext>` is `html`, `txt` or `md`.
 - **Matching, most specific first:** `<kind>.<channel>`, then `<kind>`,
   then the flow's default for that kind. A file that matches no kind is
-  reported as unused, never guessed at.
+  reported as unused, never guessed at. A message flow skips
+  `*.page.html` files it has no kind for without reporting them; they
+  belong to page flows.
 - **Placeholders are `{{name}}`**, from the flow's placeholder list. A
   placeholder the run cannot fill from cited facts shows as
   `[NEEDS INPUT: name]`.
+- **Block placeholders are `{{block:name}}`**, for `page` templates only.
+  They take content of any length: headings, paragraphs, lists, tables,
+  links, bold, italic and code, as plain tags with no classes or styles. The
+  template styles those tags in its own CSS. Put each one on its own line
+  inside a `div`, `section` or `main`, never inside a paragraph, a table or
+  an attribute. `{{block:body}}` takes everything no other placeholder took.
 - **Layout is the operator's.** Everything outside the placeholders is
-  copied exactly. Filled text is escaped for HTML; the flow adds no tags,
-  styles, images or scripts.
+  copied exactly. Filled text is escaped for HTML; the flow adds no
+  styles, images or scripts, and no tags outside a block placeholder.
 - **Safe templates only.** A template with a script, a form, or an image or
   stylesheet fetched from outside the tenancy is not used; the run reports
-  it and uses the default.
+  it and uses the default. A `page` template must also be self-contained:
+  nothing loaded from outside the file, even from inside the tenancy, so it
+  opens offline. Images are embedded or left out.
+- **Fallback note.** A `default.page.html` must hold `{{fallback-note}}`, so
+  a page built on it can say so. Without it, the file is not used.
+- **Token block (optional, `page` only).** A template that wants the
+  binding's font and accent puts `--type-family` and `--accent` between
+  `/* binding-tokens:start */` and `/* binding-tokens:end */`. Without the
+  markers, its colors and fonts stay exactly as designed.
 - **Run override.** Stage 1 of a flow may record `template-override:` (a
   file or folder) for one run. It wins over `template-path` for that run
   and is not saved to the binding.
