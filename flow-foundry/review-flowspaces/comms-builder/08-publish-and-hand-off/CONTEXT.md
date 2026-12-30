@@ -4,11 +4,11 @@ title: "comms-builder · Stage 08 — Publish & Hand Off"
 type: stage-context
 stage: 8
 review-intensity: heavy
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: to-review
 created: 2026-11-07
-updated: 2026-12-13
+updated: 2026-12-30
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -36,7 +36,9 @@ capability probe result. `reference/commit-packet.md` for packet Parts B–E.
 2. For each Rovo-bound item (the Confluence plan page; the Jira
    plan-summary comment), emit a commit packet per
    `methodology/engine-handoff-contract.md` and `reference/commit-packet.md`
-   as a `.md` file the requester pastes into Rovo. Copilot never writes to
+   as a `.md` file the requester pastes into Rovo. Run
+   `commit-packet-check` on it first, and hand it over only on a pass or a
+   gap the requester accepts in Part D. Copilot never writes to
    Confluence or Jira itself.
 3. Tell the requester plainly what happens next: which drafts to send on
    which dates, which packet to paste where, and that nothing has been sent.

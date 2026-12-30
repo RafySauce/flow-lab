@@ -84,7 +84,7 @@ flowchart LR
 - **Stage 3: Scope & Dependencies.** Review intensity: light². Handling role: ceiling. Engines: Rovo, Copilot. Layer-3: `scope-dependency-mapper` (verified — 1.6, `produced-skills/`).
 - **Stage 4: Field-by-Field Refinement.** Review intensity: light². Handling role: ceiling. Engines: Rovo, Copilot. Layer-3: `field-refinement-cadence` (verified — 1.9, `produced-skills/`).
 - **Stage 5: Validation & Formatting.** Review intensity: light². Handling role: ceiling. Engines: Rovo, Copilot. Layer-3: `workitem-validation` (verified — 1.7, `produced-skills/`).
-- **Stage 6: Jira Commit & Close.** Review intensity: heavy¹. Handling role: ceiling. Engines: Rovo, Copilot. Layer-3: `jira-commit` (verified — 1.16, `produced-skills/`).
+- **Stage 6: Jira Commit & Close.** Review intensity: heavy¹. Handling role: ceiling. Engines: Rovo, Copilot. Layer-3: `jira-commit` (to-review — 1.17, `produced-skills/`).
 
 ¹ Stays heavy on every maturity path and in bulk, and is never folded into
 another stage's review. Stage 1's review is the intake confirm. Stage 2's is

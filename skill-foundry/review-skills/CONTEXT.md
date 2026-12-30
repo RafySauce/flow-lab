@@ -43,3 +43,4 @@ All at `truth-level: to-review`. Each `SKILL.md` frontmatter is authoritative; t
 | [`cab-change-manifest`](cab-change-manifest/SKILL.md) | 1.2 | Standalone — a change manifest for an upcoming CAB from ServiceNow | `sp-cab-change-manifest` |
 | [`context-harvest`](context-harvest/SKILL.md) | 1.1 | `ai-refinement` Stage 01 step 8 (shared; other flows adopt the snapshot shape only in v1) | `sp-context-harvest` |
 | [`setup-profile`](setup-profile/SKILL.md) | 1.1 | Shared — every flow's runtime block (`Profile requires` / `Profile uses`); first adopter `ai-refinement` | `sp-setup-profile` |
+| [`commit-packet-check`](commit-packet-check/SKILL.md) | 1.0 | Shared — any flow with a `reference/commit-packet.md` (`ai-refinement`, `documentarian`, `comms-builder` today), before a packet is carried to the executor | `sp-commit-packet-check` |
