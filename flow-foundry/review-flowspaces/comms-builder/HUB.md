@@ -2,11 +2,11 @@
 id: comms-builder
 title: "Comms Builder — Stakeholder Communications from Ask to Ready-to-Send Pack"
 type: flowspace
-artifact-version: "1.3"
+artifact-version: "1.4"
 status: living
 truth-level: to-review
 created: 2026-11-07
-updated: 2026-12-18
+updated: 2026-12-30
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -21,6 +21,7 @@ related:
   - "[[comms-drafter]]"
   - "[[deck-stylizer]]"
   - "[[comms-builder-commit-packet]]"
+  - "[[commit-packet-check]]"
   - "[[design-system-binding-template]]"
 ---
 
@@ -75,7 +76,7 @@ flowchart LR
 | 5 | Draft Messages | light | ceiling | Copilot | `comms-drafter` (to-review, `skill-foundry/review-skills/`); templates per `methodology/design-system-binding-template.md` §6 |
 | 6 | Meeting Materials | light | ceiling | Copilot; deck tool's assistant on the brand-kit rung | `deck-stylizer` (to-review, `skill-foundry/review-skills/`) for the deck; agenda and run-of-show inline |
 | 7 | Align & Approve | heavy | ceiling | Copilot | inline — human judgment |
-| 8 | Publish & Hand Off | heavy | ceiling | Copilot (producer); Rovo (executor of packets) | inline — packet emission per `reference/commit-packet.md`; executor runs `confluence-page-commit` |
+| 8 | Publish & Hand Off | heavy | ceiling | Copilot (producer); Rovo (executor of packets) | inline — packet emission per `reference/commit-packet.md`, checked by `commit-packet-check` (to-review, `skill-foundry/review-skills/`); executor runs `confluence-page-commit` |
 
 ### Lanes
 
@@ -87,6 +88,65 @@ flowchart LR
 The flow proposes the lane with its reasons; the user decides. A one-off can
 upgrade to a campaign at Stage 7 without restarting — the run re-enters at
 Stage 4 with Stages 1–3 outputs intact.
+
+## Workflow-wide requirements
+
+These rules apply across stages. Whatever runs this flow carries every
+entry for the whole run, from where it is set to where it is checked. A
+skipped entry is a defect, even when the stage file that applies it was not
+retrieved.
+
+- **WR-01 Type and lane.** One comms type and one lane per run, confirmed by
+  the user. They decide which stages run. Only a logged Stage 7 upgrade
+  changes the lane. Set: Stage 1. Checked: Stage 8. Source:
+  `reference/comms-types-and-lanes.md`.
+- **WR-02 Provenance label.** A Confluence plan page carries `comms-plan`
+  and `comms-builder-flow-v<version>`, where `<version>` is this HUB's
+  `artifact-version` (for this version, `comms-builder-flow-v1.4`). Emails,
+  chat posts and Jira comments carry no label. Set: known at session start.
+  Applied: Stage 8, in the packet header and on the page item. Source:
+  `reference/commit-packet.md`.
+- **WR-03 Data rule.** Exploit details, configurations, IP addresses,
+  hostnames beyond service names and control descriptions never leave
+  Stage 2. A response plan carries impact, timing and actions only. Set:
+  Stage 1. Applied: Stage 2. Checked: Stages 5, 7 and 8. Source:
+  `reference/comms-types-and-lanes.md`, "Response-plan data rule".
+- **WR-04 Cited facts only.** Every date, window, service and action traces
+  to the context sheet or the user's own words. A gap shows as
+  `[NEEDS INPUT: …]`. Set: Stage 2. Applied: Stage 5. Checked: Stage 7.
+  Source: `05-draft-messages/CONTEXT.md`.
+- **WR-05 Groups, not people.** Segments, owners and senders are roles,
+  groups or distribution lists, never named individuals. Set: Stage 3.
+  Checked: Stage 7. Source: `03-audience-design/CONTEXT.md`.
+- **WR-06 One key date.** The key date and its timezone are the same in the
+  plan, timeline, drafts and meeting pack. Set: Stage 1, confirmed against
+  the record at Stage 2. Checked: Stages 4, 6 and 7. Source:
+  `04-comms-plan-and-timeline/CONTEXT.md`.
+- **WR-07 Templates and look.** The run override wins, then the operator's
+  template folder, then the plain defaults. Decks and timelines follow the
+  design-system binding, and a fallback is named. Set: Stage 1. Applied:
+  Stages 4, 5 and 6. Checked: Stage 7. Source:
+  `methodology/design-system-binding-template.md` §6.
+- **WR-08 Approved means fixed.** Nothing is added or changed after
+  Stage 7 approval. Set: Stage 7. Checked: Stage 8. Source:
+  `07-align-and-approve/CONTEXT.md`.
+- **WR-09 Nothing is sent or written.** The user sends every message. The
+  plan page and Jira comment leave only as a commit packet
+  (`reference/commit-packet.md`) for an engine that can write. Set:
+  Stage 1. Checked: Stage 8. Source: `08-publish-and-hand-off/CONTEXT.md`.
+
+## Runtime block
+
+One place that says what a run of this flow needs, for any engine or
+shared skill that reads it.
+
+- **Workflow requires:** WR-01 to WR-09 above.
+- **Profile requires:** none. Subject, audience and key date are set per
+  run.
+- **Profile uses:** `role`, `jira-projects`, `confluence-spaces`,
+  `checkpoint-style`, `output-prefs`. Read if present, never asked for.
+- **Harvest profile:** not adopted. Stage 2 pulls only the linked records
+  through `comms-context-linker`.
 
 ## Source-repo
 

@@ -2,9 +2,9 @@
 id: db-copilot-engine-runtime-design
 title: "Copilot Flow-Agent Runtime Design — Decision Brief"
 type: specification
-artifact-version: "1.1"
+artifact-version: "1.2"
 created: 2026-12-12
-updated: 2026-12-13
+updated: 2026-12-30
 status: living
 truth-level: to-review
 owner: operator
@@ -142,11 +142,12 @@ Each becomes its own working thread.
   snapshot, Smart Context or Deep Discovery depth, and freshness shown
   without re-searching. Reusable by `ai-refinement`, `accomplishments-digest`,
   `documentarian`, and the CAB manifest.
-- [ ] **T5. Refresh the agent's shared skill set.** Build routing and
+- [x] **T5. Refresh the agent's shared skill set.** Build routing and
   requirement carry into the orchestrator, add a commit-packet check (shared
   with `documentarian`), budget the eight skill slots (proposed: orchestrator,
   manifest, setup profile, context harvest, and commit-packet check, leaving
-  three free), and add a skill-foundry intake prompt.
+  three free), and add a skill-foundry intake prompt. *Built 2026-12-30:
+  `skill-foundry/decision-log/2026-12-30-copilot-skill-set-refresh.md`.*
 
 Suggested order: T1 first, because everything reads through it. T2 and T4 in
 parallel. T3 builds on T4's snapshot. T5 pulls it all together.

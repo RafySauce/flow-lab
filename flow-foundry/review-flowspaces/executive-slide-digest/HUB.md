@@ -2,11 +2,11 @@
 id: executive-slide-digest
 title: "Executive Slide Digest — Jira & Confluence Status to Executive .pptx"
 type: flowspace
-artifact-version: "1.2"
+artifact-version: "1.3"
 status: living
 truth-level: to-review
 created: 2026-08-06
-updated: 2026-12-13
+updated: 2026-12-30
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -60,12 +60,58 @@ flowchart LR
 
 | # | Stage | Review intensity | Handling role | Sanctioned engines | Layer-3 |
 |---|---|---|---|---|---|
-| 1 | Frame | heavy | internal | Rovo, Copilot | inline — human judgment, no skill |
-| 2 | Gather | light | internal | Rovo | inline — engine-native Jira/Confluence search (deliberately not a dedicated skill; see Known gaps) |
-| 3 | Draft | light | internal | Rovo, Copilot | `executive-slide-drafter` (to-review, `skill-foundry/review-skills/`) |
-| 4 | Align & Publish | heavy | internal | Rovo, Copilot | inline — human judgment, no skill |
-| 5 | Stylize to .pptx | light | internal | Copilot; deck tool's assistant on the brand-kit rung | `deck-stylizer` (to-review, `skill-foundry/review-skills/`) |
-| 6 | Final Review & Share | heavy | internal | Rovo, Copilot | inline — human judgment, no skill |
+| 1 | Frame | heavy | ceiling | Rovo, Copilot | inline — human judgment, no skill |
+| 2 | Gather | light | ceiling | Rovo | inline — engine-native Jira/Confluence search (deliberately not a dedicated skill; see Known gaps) |
+| 3 | Draft | light | ceiling | Rovo, Copilot | `executive-slide-drafter` (to-review, `skill-foundry/review-skills/`) |
+| 4 | Align & Publish | heavy | ceiling | Rovo, Copilot | inline — human judgment, no skill |
+| 5 | Stylize to .pptx | light | ceiling | Copilot; deck tool's assistant on the brand-kit rung | `deck-stylizer` (to-review, `skill-foundry/review-skills/`) |
+| 6 | Final Review & Share | heavy | ceiling | Rovo, Copilot | inline — human judgment, no skill |
+
+## Workflow-wide requirements
+
+These rules apply across stages. Whatever runs this flow carries every
+entry for the whole run, from where it is set to where it is checked. A
+skipped entry is a defect, even when the stage file that applies it was not
+retrieved.
+
+- **WR-01 Scope mode.** Single-initiative or portfolio-rollup, confirmed by
+  the manager. It decides one slide or a deck outline. Set: Stage 1.
+  Applied: Stage 3. Checked: Stages 4 and 6. Source: `01-frame/CONTEXT.md`.
+- **WR-02 Every initiative appears.** Each initiative named in the framing
+  brief is in the gather, the draft and the deck, in the same order, even
+  when nothing was found for it. Never dropped or merged. Set: Stage 1.
+  Checked: Stages 2, 4, 5 and 6. Source: `02-gather/CONTEXT.md`,
+  `05-stylize-to-pptx/CONTEXT.md`.
+- **WR-03 Status calls cite a signal.** Every red, amber or green call names
+  the gathered signal behind it, and thin coverage is flagged. Set:
+  Stage 3. Checked: Stage 4. Source: `03-draft/CONTEXT.md`,
+  `reference/executive-slide-shape.md`.
+- **WR-04 No names by accident.** Assignee names that turn up in search
+  results stay out of the slides unless the framing brief calls for them.
+  Set: Stage 2. Checked: Stage 4. Source: `02-gather/CONTEXT.md`.
+- **WR-05 Approved means fixed.** Content is final at Stage 4. Styling adds,
+  drops and rewords nothing. Set: Stage 4. Checked: Stages 5 and 6. Source:
+  `04-align-and-publish/CONTEXT.md`.
+- **WR-06 The look comes from the binding.** Decks follow the operator's
+  design-system binding. The neutral default carries a visible note. Set:
+  Stage 5. Checked: Stage 6. Source:
+  `methodology/design-system-binding-template.md`.
+- **WR-07 Read-only.** No stage writes to Jira or Confluence, so this flow
+  has no commit packet. The manager shares the deck. Set: Stage 1. Checked:
+  Stage 6. Source: "Source-repo", below.
+
+## Runtime block
+
+One place that says what a run of this flow needs, for any engine or
+shared skill that reads it.
+
+- **Workflow requires:** WR-01 to WR-07 above.
+- **Profile requires:** none. Initiatives, audience and period are set per
+  run.
+- **Profile uses:** `jira-projects`, `confluence-spaces`, `cadence`,
+  `output-prefs`. Read if present, never asked for.
+- **Harvest profile:** not adopted. Stage 2 runs the engine's own search on
+  the initiatives named at Stage 1.
 
 ## Source-repo
 

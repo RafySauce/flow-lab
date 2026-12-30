@@ -11,6 +11,7 @@ skill-foundry/
 ├── skill-foundry-architecture.md # the method, drawn: one Mermaid build diagram
 ├── templates/
 │   ├── skill-primer-brief-template.md  # intake path 1: crystallized intent
+│   ├── skill-intake-prompt.md          # saved prompt: conversation → draft primer brief
 │   ├── skill-spec-template.md          # the engine-neutral core spec
 │   └── intake-vetting-checklist.md     # the foreign-material gate (shared with flow-foundry)
 ├── references/
