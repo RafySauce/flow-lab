@@ -34,8 +34,9 @@ All at `truth-level: to-review`. Each `SKILL.md` frontmatter is authoritative; t
 | [`comms-context-linker`](comms-context-linker/SKILL.md) | 1.0 | `comms-builder` Stage 2 (also standalone) | `sp-comms-context-linker` |
 | [`audience-mapper`](audience-mapper/SKILL.md) | 1.0 | `comms-builder` Stage 3 (also standalone) | `sp-audience-mapper` |
 | [`comms-plan-builder`](comms-plan-builder/SKILL.md) | 1.0 | `comms-builder` Stage 4 (also standalone) | `sp-comms-plan-builder` |
-| [`comms-drafter`](comms-drafter/SKILL.md) | 1.0 | `comms-builder` Stage 5 (also standalone; reads operator templates by file name) | `sp-comms-drafter` |
+| [`comms-drafter`](comms-drafter/SKILL.md) | 1.1 | `comms-builder` Stage 5 (also standalone; reads operator templates by file name) | `sp-comms-drafter` |
 | [`deck-stylizer`](deck-stylizer/SKILL.md) | 1.0 | `executive-slide-digest` Stage 5 and `comms-builder` Stage 6 (shared; styles from the design-system binding and brand kit) | `sp-deck-stylizer` |
+| [`html-page-renderer`](html-page-renderer/SKILL.md) | 1.0 | `html-page-builder` Stage 3 (fills operator `.html` templates from approved content) | `sp-html-page-renderer` |
 | [`executive-slide-pptx-stylizer`](executive-slide-pptx-stylizer/SKILL.md) | 1.2 | Replaced by `deck-stylizer` (`status: replaced`); kept for the record | `sp-executive-slide-pptx-stylizer` |
 | [`process-decomposition`](process-decomposition/SKILL.md) | 1.1 | `ai-refinement` Stage 01 (repetitive, procedure-driven parents) | `sp-process-decomposition` |
 | [`export-log`](export-log/SKILL.md) | 1.2 | Standalone — a sanitized record of a working session against any flow or skill | `sp-export-log` |

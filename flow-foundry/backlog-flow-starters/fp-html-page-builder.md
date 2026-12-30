@@ -2,11 +2,11 @@
 id: fp-html-page-builder
 title: "Flow Primer Brief — HTML Page Builder"
 type: flow-primer-brief
-artifact-version: "1.1"
+artifact-version: "1.2"
 status: living
 truth-level: to-review
 created: 2026-12-13
-updated: 2026-12-18
+updated: 2026-12-30
 owner: operator
 source: human+ai
 data-class: public
@@ -16,8 +16,9 @@ related: ["[[design-system-binding-template]]", "[[deck-stylizer]]", "[[comms-bu
 # Flow Primer Brief — HTML Page Builder
 
 > Intake path 1 for the flow-foundry. Filed 2026-12-13 on the operator's
-> instruction, alongside the `deck-stylizer` build. Not scaffolded: building
-> it is a separate go-ahead. Four method patterns below were carried in from
+> instruction, alongside the `deck-stylizer` build. **Built 2026-12-30** as
+> `review-flowspaces/html-page-builder/` (to-review); this brief stays here
+> as the intake record until promotion. Four method patterns below were carried in from
 > a private reference implementation on the operator's explicit decision;
 > no design, tokens, templates or code came with them.
 
@@ -99,11 +100,12 @@ external systems; the user places the file.
   Which page types come first is the operator's call as templates are
   added; the manifest (pattern 4) records them.
 
-## Open questions
+## Answered at the build (2026-12-30)
 
-- [NEEDS INPUT] How an empty template marks where content goes (named
-  placeholders, `data-slot` attributes, or section ids), so Stage 3 can
-  fill it without guessing. Settle this in Stage 1 of the scaffold,
-  alongside the first template.
-- Whether a SharePoint text edit after hand-off should be traced back to
-  the source artifact, or the page simply becomes the user's copy.
+- **Fill points:** `{{name}}` for text, the rule `comms-builder` already
+  uses, plus `{{block:name}}` for lists, tables and longer content
+  (`methodology/design-system-binding-template.md` §6).
+- **Edits after hand-off:** the page becomes the user's copy. Edits are not
+  traced back; a changed source means a new run.
+- **Manifest (pattern 4):** the page types are listed in the flow's
+  `reference/page-types.md`, and the template's file name does the mapping.

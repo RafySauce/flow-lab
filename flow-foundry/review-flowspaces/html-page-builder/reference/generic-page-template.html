@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<style>
+:root {
+  /* binding-tokens:start */
+  --type-family: Calibri, Arial, sans-serif;
+  --accent: #2C5282;
+  /* binding-tokens:end */
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #ffffff; color: #111827; font-family: var(--type-family); font-size: 1.0625rem; line-height: 1.55; overflow-wrap: break-word; }
+main, header, footer { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
+header { padding-top: 2.5rem; }
+h1, h2 { color: var(--accent); line-height: 1.2; text-wrap: balance; }
+h1 { font-size: 2rem; margin: 0 0 1rem; }
+h2 { font-size: 1.375rem; margin: 2.25rem 0 .5rem; }
+h3 { font-size: 1.125rem; margin: 1.5rem 0 .25rem; }
+h4 { font-size: 1rem; margin: 1.25rem 0 .25rem; }
+p, ul, ol { margin: 0 0 1rem; }
+li { margin-bottom: .3rem; }
+a { color: var(--accent); }
+table { display: block; overflow-x: auto; border-collapse: collapse; margin: 0 0 1.25rem; font-size: 1rem; }
+th, td { border: 1px solid #d1d5db; padding: .5rem .75rem; text-align: left; vertical-align: top; overflow-wrap: normal; }
+th { background: #f3f4f6; }
+pre { overflow-x: auto; background: #f3f4f6; padding: .75rem; }
+.note { background: #e6f0fa; padding: .75rem 1rem; margin: 0 0 1rem; }
+.note:empty { display: none; }
+footer { color: #4b5563; font-size: .9375rem; padding-top: 1.5rem; padding-bottom: 2.5rem; }
+footer p { margin: 0 0 .25rem; }
+@media print { body { font-size: 11pt; } table { display: table; } h2, h3 { break-after: avoid; } }
+</style>
+</head>
+<body>
+<header>
+<h1>{{title}}</h1>
+<p class="note">{{fallback-note}}</p>
+</header>
+<main>
+{{block:body}}
+</main>
+<footer>
+<p>For: {{audience}}</p>
+<p>Source: {{source}}</p>
+<p>Approved: {{approved}}</p>
+</footer>
+</body>
+</html>

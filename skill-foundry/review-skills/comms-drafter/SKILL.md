@@ -12,11 +12,11 @@ description: >
 # --- provenance (house layer) ---
 id: comms-drafter
 type: skill
-artifact-version: "1.0"
+artifact-version: "1.1"
 status: living
 truth-level: to-review
 created: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-30
 owner: operator
 source: human+ai
 generated-by: skill-foundry
@@ -96,6 +96,8 @@ folder, match by file name, most specific first:
 `rollback-notice`, `response-initial`, `response-update`,
 `response-resolved`, `follow-up`. A file whose name matches no kind is
 listed as "unused template" in the output, so the operator can rename it.
+Skip `*.page.html` files that match no kind without listing them; they
+belong to `html-page-builder`.
 
 ### Step 3 — Fill from cited inputs only
 
@@ -191,6 +193,8 @@ One output is acceptable when:
 
 ## Changelog
 
+- **1.1** (2026-12-30) — Step 2 skips page-flow templates in a shared
+  template folder (`design-system-binding-template` 1.2 §6).
 - **1.0** (2026-12-18) — Initial build from `sp-comms-drafter` (clean
   path), plus the operator-requested template rule: name matching,
   `{{placeholders}}`, HTML templates kept as laid out, per-run override.
