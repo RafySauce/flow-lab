@@ -79,7 +79,7 @@ flowchart LR
 
 ## Stage table
 
-- **Stage 1: Intake & Guardrails.** Review intensity: heavy¹. Handling role: ceiling. Engines: Rovo, Copilot. Layer-3: inline — guardrails, persona from `reference/ai-refinement-rules.md`; schemas from `reference/work-item-schemas.md` (registry for all seven refinable types); plus two conditional handoffs — to `value-decomposition` (verified, `produced-skills/`) when the user asks to decompose (or "break down") a selected parent-level item, and to `bulk-child-creation` (verified — 1.6, `produced-skills/`) when the input is set-shaped and the user accepts bulk creation mode. Shared skills where deployed: `setup-profile` (to-review — 1.1, `skill-foundry/review-skills/`) at session start, and `context-harvest` (to-review — 1.1, `skill-foundry/review-skills/`) for step 8. The maturity path is chosen here (`reference/maturity-paths.md`).
+- **Stage 1: Intake & Guardrails.** Review intensity: heavy¹. Handling role: ceiling. Engines: Rovo, Copilot. Layer-3: inline — guardrails, persona from `reference/ai-refinement-rules.md`; schemas from `reference/work-item-schemas.md` (registry for all seven refinable types); plus three conditional handoffs — to `value-decomposition` (verified, `produced-skills/`) when the user asks to decompose (or "break down") a selected value-shaped parent-level item, to `process-decomposition` (to-review — 1.1, `skill-foundry/review-skills/`, where deployed) when the whole parent is a process-shaped rollout, and to `bulk-child-creation` (verified — 1.6, `produced-skills/`) when the input is set-shaped and the user accepts bulk creation mode. Shared skills where deployed: `setup-profile` (to-review — 1.1, `skill-foundry/review-skills/`) at session start, and `context-harvest` (to-review — 1.1, `skill-foundry/review-skills/`) for step 8. The maturity path is chosen here (`reference/maturity-paths.md`).
 - **Stage 2: Context & Problem Framing.** Review intensity: heavy¹. Handling role: ceiling. Engines: Rovo, Copilot. Layer-3: `context-elicitation` (verified — 1.10, `produced-skills/`).
 - **Stage 3: Scope & Dependencies.** Review intensity: light². Handling role: ceiling. Engines: Rovo, Copilot. Layer-3: `scope-dependency-mapper` (verified — 1.6, `produced-skills/`).
 - **Stage 4: Field-by-Field Refinement.** Review intensity: light². Handling role: ceiling. Engines: Rovo, Copilot. Layer-3: `field-refinement-cadence` (verified — 1.9, `produced-skills/`).
@@ -446,8 +446,11 @@ Still open:
   operator ratification against the real Jira configuration at
   instantiation.
 - **Process decomposition (Twelfth gap).** Built: `process-decomposition`
-  1.1 is staged in `skill-foundry/review-skills/`. Not yet wired into
-  Stage 01's decompose branch.
+  1.1 is staged in `skill-foundry/review-skills/`. Wired 2026-12-30: Stage 01
+  step 7 decides the parent's shape and routes a process-shaped parent there
+  where deployed, otherwise to `value-decomposition`'s step-5 exception
+  (Stage 01 1.24, `to-review`). Not run on-engine. Rationale:
+  `decision-log/2026-12-30-process-decomposition-wiring.md`.
 - **SharePoint-ready restructure (2026-12-12).** History moved out, the
   WR and runtime blocks were added, Stage 01's research step moved to
   `reference/supporting-context-research.md`, and scope became one field.

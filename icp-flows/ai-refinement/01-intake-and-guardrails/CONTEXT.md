@@ -4,11 +4,11 @@ title: "ai-refinement · Stage 01 — Intake & Guardrails"
 type: stage-context
 stage: 1
 review-intensity: heavy
-artifact-version: "1.23"
+artifact-version: "1.24"
 status: living
-truth-level: verified
+truth-level: to-review
 created: 2026-07-03
-updated: 2026-12-13
+updated: 2026-12-30
 owner: operator
 source: human+ai
 generated-by: flow-foundry
@@ -21,6 +21,7 @@ related:
   - "[[context-harvest]]"
   - "[[work-item-schemas]]"
   - "[[value-decomposition]]"
+  - "[[process-decomposition]]"
   - "[[bulk-child-creation]]"
   - "[[platform-stakeholder-register]]"
 ---
@@ -51,10 +52,14 @@ related:
 `Layer-3: inline` (one-off — the guardrail and persona content below is
 from ../reference/ai-refinement-rules.md; the schema bullets
 transcribe ../reference/work-item-schemas.md, the registry that completes the
-refinable set. All of it is specific to this flowspace), plus two conditional
+refinable set. All of it is specific to this flowspace), plus three conditional
 handoffs: at step 7 to `value-decomposition` (skill spec in
 `produced-skills/value-decomposition/`, `verified` as of 1.1) when the user
-asks to decompose (or "break down") a selected parent-level item, and at step
+asks to decompose (or "break down") a selected parent-level item whose work
+is value-shaped; at step 7 to `process-decomposition` (skill spec in
+`skill-foundry/review-skills/process-decomposition/`, `to-review` as of 1.1,
+where the engine has it deployed) when the whole parent is a repetitive,
+procedure-driven rollout; and at step
 10b to `bulk-child-creation` (skill spec in
 `produced-skills/bulk-child-creation/`, `verified` as of 1.0) when the input
 is set-shaped and the user accepts bulk creation mode
@@ -126,12 +131,32 @@ is set-shaped and the user accepts bulk creation mode
    desire to decompose it into children — worded as "decompose," "break
    down," "break this into," "split this up," or equivalent; treat these as
    the same intent, not distinct triggers — rather than refine it directly
-   as a single item, hand off here to the `value-decomposition` skill
-   (`produced-skills/value-decomposition/`, `verified`; see its own
-   Triggering intent and Method). That skill proposes a candidate child set
+   as a single item, first decide the parent's shape, then hand off.
+
+   - **Process-shaped:** the whole parent is a repetitive, sequential,
+     procedure-driven rollout (a patch wave, certificate or credential
+     rotation, decommission, DR or failover drill, or migration), or its
+     grounding content is or points at a runbook or step-by-step
+     procedure. Hand off to `process-decomposition`
+     (`skill-foundry/review-skills/process-decomposition/`, `to-review`)
+     where the engine has it deployed. Where it isn't deployed, say so
+     and hand off to `value-decomposition`, which carries the work as
+     technical/project-driven children under its step-5 exception.
+   - **Value-shaped:** the children are distinguished by stakeholder
+     outcome, not execution order, including a set where only one child is
+     technical. Hand off to `value-decomposition`
+     (`produced-skills/value-decomposition/`, `verified`; see its own
+     Triggering intent and Method).
+   - **Unclear:** propose a shape with a one-line reason (operations
+     wording or a named runbook leans process), and let the user
+     confirm or override before the handoff. Record the choice.
+
+   Either skill proposes a candidate child set
    one hierarchy level down, walks the user through review (accept all /
    edit / reject some / stop), and hands each accepted child into its own
-   Stage 02 run pre-seeded with this item's context — this pass ends here
+   Stage 02 run pre-seeded with this item's context (`process-decomposition`
+   may instead offer one `bulk-child-creation` pass for a large accepted
+   set, and stops to point at `documentarian` when no runbook exists) — this pass ends here
    for the parent item itself; no fields are elicited for it directly, and a
    stop or reject-all verdict returns control here with nothing created.
    Ordinary single-item refinement — the user states no decomposition
@@ -308,7 +333,7 @@ is set-shaped and the user accepts bulk creation mode
 
 - Acknowledged responsibility flag. Consumed by: Stage 02. Format: boolean.
 - Selected work item type + loaded schema (+ agent rationale, if proposed). Consumed by: Stages 02–06. Format: YAML schema reference + text.
-- Decomposition handoff (if triggered): accepted children, each pre-seeded with parent context + drafted value statement. Consumed by: `value-decomposition` output, consumed by a Stage 02 run per accepted child. Format: list of pre-seeded run contexts.
+- Decomposition handoff (if triggered): accepted children, each pre-seeded with parent context + drafted value statement. Consumed by: `value-decomposition` or `process-decomposition` output (shape choice recorded), consumed by a Stage 02 run per accepted child, or by `bulk-child-creation` for a large accepted process set. Format: list of pre-seeded run contexts.
 - Active persona contract (communication_style binding). Consumed by: Stages 02–06. Format: persona object.
 - Screened source material + input-type tag (when provided). Consumed by: Stage 02. Format: text + type tag.
 - Work-focus classification (engineering/enhancement, operations, or mixed) + rationale. Consumed by: Stages 02, 03. Format: text.
@@ -351,7 +376,11 @@ Running this check leaves a one-line result in the run's decision log.
 - [ ] If the selected type was parent-level (`portfolio_epic`, `solution_epic`,
       `feature`) and the user stated a decomposition intent (however
       phrased — "decompose," "break down," "break this into," "split this
-      up," etc.), the `value-decomposition` skill was invoked rather than
+      up," etc.), the parent's shape was decided (process or value, with
+      the user's confirm or override recorded when it was unclear) and the
+      matching skill was invoked (`process-decomposition` for a
+      process-shaped parent where deployed, otherwise
+      `value-decomposition`) rather than
       proceeding to elicit fields for the parent item directly; the run's
       own pass ended cleanly on that skill's stop/reject-all verdict or on
       handing off accepted children to their own Stage 02 runs
